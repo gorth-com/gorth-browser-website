@@ -1,12 +1,5 @@
 export const nodeEnv = process.env.NODE_ENV;
 
-// Only the Node-side Vite dev server calls this; never expose these values via define.
-export function applyDevelopmentEnvironment(values: Record<string, string>) {
-  for (const [key, value] of Object.entries(values)) {
-    if (process.env[key] === undefined) process.env[key] = value;
-  }
-}
-
 export function resolveDatabaseUrl(values: Record<string, string>) {
   return process.env.DATABASE_URL || values.DATABASE_URL;
 }
@@ -20,7 +13,8 @@ export const releaseVersion = process.env.RELEASE_VERSION;
 export const downloadMacosArm64Url = process.env.DOWNLOAD_MACOS_ARM64_URL;
 export const downloadMacosX64Url = process.env.DOWNLOAD_MACOS_X64_URL;
 export const downloadWindowsX64Url = process.env.DOWNLOAD_WINDOWS_X64_URL;
-export const downloadWindowsX64MsiUrl = process.env.DOWNLOAD_WINDOWS_X64_MSI_URL;
+export const downloadWindowsX64MsiUrl =
+  process.env.DOWNLOAD_WINDOWS_X64_MSI_URL;
 export const downloadLinuxX64Url = process.env.DOWNLOAD_LINUX_X64_URL;
 export const downloadLinuxX64RpmUrl = process.env.DOWNLOAD_LINUX_X64_RPM_URL;
 
@@ -36,8 +30,7 @@ export const rateLimitEnabled = process.env.RATE_LIMIT_ENABLED === "true";
 export const oauthCookiePrefix = process.env.OAUTH_COOKIE_PREFIX ?? "";
 
 export const port = process.env.PORT;
-
-// Called by Vite build configuration; runtime environment stays deployment-owned.
-export function prepareProductionBuild() {
-  process.env.NODE_ENV = "production";
-}
+// Telemetry is Vercel-only; do not opt into a separately configured collector.
+export const vercelTelemetryEnabled = process.env.VERCEL === "1" &&
+  ![process.env.OTEL_EXPORTER_OTLP_ENDPOINT, process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+    process.env.OTEL_EXPORTER_OTLP_HEADERS, process.env.OTEL_EXPORTER_OTLP_TRACES_HEADERS].some(Boolean)

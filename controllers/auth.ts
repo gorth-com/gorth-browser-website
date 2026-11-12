@@ -1,21 +1,20 @@
-import "server-only";
-import type { Context } from "hono";
-import type { ApiEnv } from "@/utils/interface";
+import "@tanstack/react-start/server-only";
+import type { ServerRequest } from "@/types/http";
 import { verifyLogoutToken, endSsoSessions, AuthError } from "@/services/sso";
 
-export async function backchannelLogout(context: Context<ApiEnv>) {
-  const request = context.req.raw;
+export async function backchannelLogout(event: ServerRequest) {
+  const request = event.request;
   let verified = false;
-  context.header("Cache-Control", "no-store");
   try {
     if (
       !request.headers
         .get("content-type")
         ?.startsWith("application/x-www-form-urlencoded")
     )
-      return context.json({ error: "invalid_request" }, 400);
+      return Response.json({ error: "invalid_request" }, { status: 400 });
     const reader = request.body?.getReader();
-    if (!reader) return context.json({ error: "invalid_request" }, 400);
+    if (!reader)
+      return Response.json({ error: "invalid_request" }, { status: 400 });
     const chunks: Uint8Array[] = [];
     let size = 0;
     try {
@@ -25,7 +24,7 @@ export async function backchannelLogout(context: Context<ApiEnv>) {
         size += part.value.byteLength;
         if (size > 32768) {
           await reader.cancel();
-          return context.json({ error: "invalid_request" }, 413);
+          return Response.json({ error: "invalid_request" }, { status: 413 });
         }
         chunks.push(part.value);
       }
@@ -39,20 +38,20 @@ export async function backchannelLogout(context: Context<ApiEnv>) {
       form.getAll("logout_token").length !== 1 ||
       token.length > 16384
     )
-      return context.json({ error: "invalid_request" }, 400);
+      return Response.json({ error: "invalid_request" }, { status: 400 });
     const logout = await verifyLogoutToken(token);
     verified = true;
     await endSsoSessions(logout);
-    return context.body(null, 200);
+    return new Response(null, { status: 200 });
   } catch (error) {
     const unavailable =
       verified ||
       !(error instanceof AuthError) ||
       error.code === "unavailable" ||
       error.code === "invalid_configuration";
-    return context.json(
+    return Response.json(
       { error: unavailable ? "session_unavailable" : "invalid_logout_token" },
-      unavailable ? 503 : 400,
+      { status: unavailable ? 503 : 400 },
     );
   }
 }

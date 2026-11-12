@@ -1,16 +1,14 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { AuthError } from "@gorth/structure/modules/auth/server";
+import { AuthError } from "@gorth-io/structure/modules/auth/server";
 
-vi.mock("server-only", () => ({}));
+vi.mock("@tanstack/react-start/server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ getAuth: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ getAuth: fixture.getAuth }));
 vi.mock("@/controllers/auth", () => ({
   backchannelLogout: () => new Response(null, { status: 200 }),
 }));
-vi.mock("@/routes/sync", () => ({ createSyncRoutes: () => new Hono() }));
-import { Hono } from "hono";
 
-import { createApi } from "@/app/api";
+import { createTestApi as createApi } from "./server-api";
 
 beforeEach(() => {
   vi.resetAllMocks();

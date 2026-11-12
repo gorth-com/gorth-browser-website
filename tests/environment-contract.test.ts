@@ -26,8 +26,21 @@ it("reads every key declared in the maintained env example", async () => {
   for (const { key, value } of fixtures) {
     if (key === "RATE_LIMIT_ENABLED")
       expect(environment.rateLimitEnabled).toBe(false);
+    else if (key === "VERCEL" || key.startsWith("OTEL_"))
+      expect(environment.vercelTelemetryEnabled).toBe(false);
     else expect(Object.values(environment)).toContain(value);
   }
+});
+
+it("enables telemetry only in Vercel without an external collector", async () => {
+  vi.stubEnv("VERCEL", "1");
+  for (const key of ["OTEL_EXPORTER_OTLP_ENDPOINT", "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+    "OTEL_EXPORTER_OTLP_HEADERS", "OTEL_EXPORTER_OTLP_TRACES_HEADERS"]) vi.stubEnv(key, "");
+  vi.resetModules();
+  expect((await import("@/utils/environment")).vercelTelemetryEnabled).toBe(true);
+  vi.stubEnv("OTEL_EXPORTER_OTLP_ENDPOINT", "https://external.invalid");
+  vi.resetModules();
+  expect((await import("@/utils/environment")).vercelTelemetryEnabled).toBe(false);
 });
 
 it("restricts Vite automatic exposure and keeps server secrets out of define", async () => {
@@ -39,13 +52,16 @@ it("restricts Vite automatic exposure and keeps server secrets out of define", a
   vi.stubEnv("DATABASE_URL", "postgresql://private-fixture.invalid/database");
   vi.resetModules();
   const { default: config } = await import("../vite.config");
-  expect(config.envPrefix).toBeUndefined();
+  expect(config.envPrefix).toEqual(["VITE_PUBLIC_", "OAUTH_COOKIE_PREFIX"]);
   const resolved = await resolveConfig(
     { ...config, configFile: false, envDir: false },
     "serve",
     "test",
   );
-  const publicConfiguration = JSON.stringify(resolved.define);
+  const publicConfiguration = JSON.stringify({
+    define: resolved.define,
+    env: resolved.env,
+  });
   expect(publicConfiguration).not.toContain("private-session-fixture");
   expect(publicConfiguration).not.toContain("private-key-fixture");
   expect(publicConfiguration).not.toContain("private-fixture.invalid");

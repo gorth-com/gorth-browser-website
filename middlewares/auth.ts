@@ -1,13 +1,12 @@
-import "server-only";
-import type { MiddlewareHandler } from "hono";
-import type { ApiEnv } from "@/utils/interface";
+import "@tanstack/react-start/server-only";
+import { createMiddleware } from "@tanstack/react-start";
 import { requireUser } from "@/lib/http/request";
 
-export function requireAuth(mutation = false): MiddlewareHandler<ApiEnv> {
-  return async (context, next) => {
-    context.header("Cache-Control", "no-store");
-    // Cookie mutations require the existing same-origin CSRF check and a fresh identity.
-    context.set("user", await requireUser(context.req.raw, mutation));
-    await next();
-  };
+export function requireAuth(mutation = false) {
+  return createMiddleware({ type: "request" }).server(
+    async ({ request, next }) => {
+      const user = await requireUser(request, mutation);
+      return next({ context: { user } });
+    },
+  );
 }

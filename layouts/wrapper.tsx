@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@gorth/primitive/cores/cn";
+import { cn } from "@gorth-io/primitive/cores/cn";
 
 export function Wrapper({
   children,

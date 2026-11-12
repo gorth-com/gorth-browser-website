@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@gorth/primitive/custom/button";
+import { Button } from "@gorth-io/primitive/custom/button";
 import { authClient } from "@/lib/auth/browser";
 import { resetCallerAuthentication } from "@/lib/auth/client";
 import { resolveInternalPath } from "@/utils/formatter";

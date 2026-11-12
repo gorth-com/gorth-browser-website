@@ -1,9 +1,9 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import { expect, it, vi } from "vitest";
-import { UserRound, LogIn, KeySquare } from "@gorth/primitive/cores/lucide";
+import { UserRound, LogIn, KeySquare } from "@gorth-io/primitive/cores/lucide";
 import { NavUserDropdown, NavDropdownItem } from "@/components/dashboard/nav-user";
-import { DropdownMenuGroup, DropdownMenuSeparator } from "@gorth/primitive/custom/dropdown";
-import type { AuthSidebarProps, NavDropdown } from "@gorth/primitive/utils/interface";
+import { DropdownMenuGroup, DropdownMenuSeparator } from "@gorth-io/primitive/custom/dropdown";
+import type { AuthSidebarProps, NavDropdown } from "@gorth-io/primitive/utils/interface";
 
 function flatten(children: ReactNode): ReactElement<{ children?: ReactNode }>[] {
   return Children.toArray(children).flatMap((child) => {

@@ -1,10 +1,10 @@
 import { useState, useMemo } from "react";
-import { Link } from "@gorth/primitive/cores/tanstack/router";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
 import { DataTable } from "@/components/custom/data-table";
-import type { DataTableProps } from "@gorth/primitive/utils/interface";
+import type { DataTableProps } from "@gorth-io/primitive/utils/interface";
 import { NavIdentity } from "@/components/dashboard/nav-user";
-import { Spinner } from "@gorth/primitive/pattern/spinner";
-import { Button } from "@gorth/primitive/custom/button";
+import { Spinner } from "@gorth-io/primitive/pattern/spinner";
+import { Button } from "@gorth-io/primitive/custom/button";
 import {
   Select,
   SelectGroup,
@@ -12,7 +12,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@gorth/primitive/custom/select";
+} from "@gorth-io/primitive/custom/select";
 import { useLibrary } from "@/services/library";
 import { webHref } from "@/utils/library";
 import type { LibraryRow, LibraryQuery } from "@/schemas/library";

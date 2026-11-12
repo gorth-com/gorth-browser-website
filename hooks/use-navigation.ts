@@ -1,11 +1,11 @@
-import { useNavigate } from "@gorth/primitive/cores/tanstack/router";
+import { useNavigate } from "@gorth-io/primitive/cores/tanstack/router";
 import { resolveInternalPath } from "@/utils/formatter";
 
 import type {
   AuthSidebarProps,
   UserProps,
-} from "@gorth/primitive/utils/interface";
-import { toast } from "@gorth/primitive/custom/toast";
+} from "@gorth-io/primitive/utils/interface";
+import { toast } from "@gorth-io/primitive/custom/toast";
 import { useAuthAccount } from "@/services/auth";
 import { authClient } from "@/lib/auth/browser";
 import { resetCallerAuthentication } from "@/lib/auth/client";

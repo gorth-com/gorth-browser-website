@@ -1,4 +1,4 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import {
   downloadLinuxX64Url,
   downloadLinuxX64RpmUrl,

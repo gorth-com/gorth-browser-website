@@ -19,7 +19,7 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
-} from "@gorth/primitive/cores/lucide";
+} from "@gorth-io/primitive/cores/lucide";
 
 export const downloadPlatformIcons = {
   macos: Apple,

@@ -1,2 +1,2 @@
-declare const __GORTH_PUBLIC_COOKIE_PREFIX__: string;
+/// <reference types="vite/client" />
 declare module "server-only";

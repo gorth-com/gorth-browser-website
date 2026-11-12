@@ -1,4 +1,4 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { getSnapshot, listSnapshots } from "@/services/sync-store";
 import { syncDataSchema } from "@/schemas/sync";
 import type { LibraryQuery, LibraryResponse } from "@/schemas/library";

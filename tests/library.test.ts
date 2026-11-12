@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { libraryQuerySchema } from "@/schemas/library";
 import { syncDataSchema } from "@/schemas/sync";
 import { projectLibrary, webHref } from "@/utils/library";
-vi.mock("server-only", () => ({}));
+vi.mock("@tanstack/react-start/server-only", () => ({}));
 const store = vi.hoisted(() => ({ list: vi.fn(), get: vi.fn() }));
 vi.mock("@/services/sync-store", () => ({
   listSnapshots: store.list,

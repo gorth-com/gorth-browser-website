@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   useNavigate,
   useLocation,
-} from "@gorth/primitive/cores/tanstack/router";
+} from "@gorth-io/primitive/cores/tanstack/router";
 import { authClient } from "@/lib/auth/browser";
-import { Button } from "@gorth/primitive/custom/button";
+import { Button } from "@gorth-io/primitive/custom/button";
 
 function SignInNavigation({ returnTo }: { returnTo: string }) {
   const navigate = useNavigate();

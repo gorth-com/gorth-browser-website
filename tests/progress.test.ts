@@ -16,10 +16,10 @@ vi.mock("react", () => ({
     if (cleanup) fixture.cleanups.push(cleanup);
   },
 }));
-vi.mock("@gorth/primitive/cores/progress/react", () => ({
+vi.mock("@gorth-io/primitive/cores/progress/react", () => ({
   useProgress: () => fixture,
 }));
-vi.mock("@gorth/primitive/cores/tanstack/router", () => ({
+vi.mock("@gorth-io/primitive/cores/tanstack/router", () => ({
   useRouterState: ({
     select,
   }: {

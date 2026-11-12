@@ -1,24 +1,24 @@
 import { useState } from "react";
-import { Archive } from "@gorth/primitive/cores/lucide";
-import { Spinner } from "@gorth/primitive/pattern/spinner";
+import { Archive } from "@gorth-io/primitive/cores/lucide";
+import { Spinner } from "@gorth-io/primitive/pattern/spinner";
 import {
   Empty,
   EmptyHeader,
   EmptyTitle,
   EmptyDescription,
   EmptyMedia,
-} from "@gorth/primitive/default/empty";
-import { Link } from "@gorth/primitive/cores/tanstack/router";
+} from "@gorth-io/primitive/default/empty";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
 import { normalizeCallerError } from "@/utils/caller";
-import { Button } from "@gorth/primitive/custom/button";
-import { Input } from "@gorth/primitive/default/input";
-import { Label } from "@gorth/primitive/default/label";
+import { Button } from "@gorth-io/primitive/custom/button";
+import { Input } from "@gorth-io/primitive/default/input";
+import { Label } from "@gorth-io/primitive/default/label";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@gorth/primitive/default/card";
+} from "@gorth-io/primitive/default/card";
 import {
   useSnapshots,
   useSnapshotMutation,

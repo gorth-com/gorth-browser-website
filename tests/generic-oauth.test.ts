@@ -1,3 +1,6 @@
+import { createServer, type Server } from "node:http";
+import { once } from "node:events";
+import { H3, toNodeHandler } from "nitro/h3";
 import { createHash, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { betterAuth } from "better-auth";
@@ -7,12 +10,18 @@ import {
   exportJWK,
   generateKeyPair,
   SignJWT,
-} from "@gorth/structure/cores/jose";
+} from "@gorth-io/structure/cores/jose";
 import { gorthProvider, validateGorthUser } from "@/lib/auth/provider";
 
+const serverFixture = vi.hoisted(() => ({ getAuth: vi.fn() }));
+vi.mock("@/lib/auth/server", () => ({ getAuth: serverFixture.getAuth }));
+import { createTestApi as createAuthRoutes } from "./server-api";
+const authRoutes = createAuthRoutes();
+
 let app = "http://localhost:5503";
-const sso = "http://localhost:3000";
-const issuer = sso + "/auth";
+let sso = "";
+let issuer = "";
+let ssoServer: Server | undefined;
 const clientId = "gorth-test-website";
 let auth: ReturnType<typeof fixture>;
 let nonce = "";
@@ -80,7 +89,7 @@ function accept(response: Response) {
 }
 async function request(path: string, body?: object, origin = app) {
   return accept(
-    await auth.handler(
+    await authRoutes.fetch(
       new Request(app + "/auth/" + path, {
         method: body ? "POST" : "GET",
         headers: {
@@ -120,6 +129,14 @@ async function current() {
 
 beforeEach(async () => {
   app = "http://localhost:5503";
+  ssoServer = createServer();
+  ssoServer.listen(0, "127.0.0.1");
+  await once(ssoServer, "listening");
+  const address = ssoServer.address();
+  if (!address || typeof address === "string")
+    throw new Error("Missing SSO fixture address");
+  sso = "http://127.0.0.1:" + address.port;
+  issuer = sso + "/auth";
   cookies = new Map();
   subject = "sso-sub-first";
   badNonce = false;
@@ -133,63 +150,75 @@ beforeEach(async () => {
     alg: "RS256",
     use: "sig",
   };
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: Request | string | URL, init?: RequestInit) => {
-      const url = new URL(
-        input instanceof Request ? input.url : input.toString(),
+  const ssoHandler = async (
+    input: Request | string | URL,
+    init?: RequestInit,
+  ) => {
+    const url = new URL(
+      input instanceof Request ? input.url : input.toString(),
+    );
+    if (url.href === issuer + "/.well-known/openid-configuration")
+      return Response.json({
+        issuer,
+        authorization_endpoint: issuer + "/oauth2/authorize",
+        token_endpoint: issuer + "/oauth2/token",
+        userinfo_endpoint: issuer + "/oauth2/userinfo",
+        end_session_endpoint: issuer + "/oauth2/end-session",
+        jwks_uri: issuer + "/jwks",
+        id_token_signing_alg_values_supported: ["RS256"],
+      });
+    if (url.href === issuer + "/jwks") return Response.json({ keys: [jwk] });
+    if (url.href === issuer + "/oauth2/token") {
+      tokenCalls++;
+      const body = new URLSearchParams(
+        input instanceof Request ? await input.text() : String(init?.body),
       );
-      if (url.href === issuer + "/.well-known/openid-configuration")
-        return Response.json({
-          issuer,
-          authorization_endpoint: issuer + "/oauth2/authorize",
-          token_endpoint: issuer + "/oauth2/token",
-          userinfo_endpoint: issuer + "/oauth2/userinfo",
-          end_session_endpoint: issuer + "/oauth2/end-session",
-          jwks_uri: issuer + "/jwks",
-          id_token_signing_alg_values_supported: ["RS256"],
-        });
-      if (url.href === issuer + "/jwks") return Response.json({ keys: [jwk] });
-      if (url.href === issuer + "/oauth2/token") {
-        tokenCalls++;
-        const body = new URLSearchParams(
-          input instanceof Request ? await input.text() : String(init?.body),
-        );
-        expect(body.get("client_id")).toBe(clientId);
-        expect(body.get("code_verifier")).toBeTruthy();
-        expect(body.get("client_secret")).toBeNull();
-        let idToken = await new SignJWT({
-          nonce: badNonce ? "wrong-nonce" : nonce,
-          sid: "central-session-" + subject,
-          email: fixedEmail ?? subject + "@example.test",
-          email_verified: true,
-          name: "Fixture",
-          preferred_username: "fixture-user",
-          status: "active",
-        })
-          .setProtectedHeader({ alg: "RS256", kid: "test-key" })
-          .setIssuer(issuer)
-          .setAudience(clientId)
-          .setSubject(subject)
-          .setIssuedAt()
-          .setExpirationTime("10m")
-          .sign(key.privateKey);
-        if (tamperSignature) idToken = idToken.slice(0, -8) + "AAAAAAAA";
-        return Response.json({
-          access_token: "fixture-access",
-          refresh_token: "fixture-refresh",
-          token_type: "Bearer",
-          expires_in: 600,
-          id_token: idToken,
-        });
-      }
-      throw new Error("Unexpected network request: " + url.pathname);
-    }),
-  );
+      expect(body.get("client_id")).toBe(clientId);
+      expect(body.get("code_verifier")).toBeTruthy();
+      expect(body.get("client_secret")).toBeNull();
+      let idToken = await new SignJWT({
+        nonce: badNonce ? "wrong-nonce" : nonce,
+        sid: "central-session-" + subject,
+        email: fixedEmail ?? subject + "@example.test",
+        email_verified: true,
+        name: "Fixture",
+        preferred_username: "fixture-user",
+        status: "active",
+      })
+        .setProtectedHeader({ alg: "RS256", kid: "test-key" })
+        .setIssuer(issuer)
+        .setAudience(clientId)
+        .setSubject(subject)
+        .setIssuedAt()
+        .setExpirationTime("10m")
+        .sign(key.privateKey);
+      if (tamperSignature) idToken = idToken.slice(0, -8) + "AAAAAAAA";
+      return Response.json({
+        access_token: "fixture-access",
+        refresh_token: "fixture-refresh",
+        token_type: "Bearer",
+        expires_in: 600,
+        id_token: idToken,
+      });
+    }
+    throw new Error("Unexpected network request: " + url.pathname);
+  };
+  const server = new H3();
+  server.all("/**", (event) => ssoHandler(event.req));
+  ssoServer.on("request", toNodeHandler(server));
   auth = fixture();
+  serverFixture.getAuth.mockImplementation(() => auth);
   await auth.$context;
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(async () => {
+  vi.unstubAllGlobals();
+  if (ssoServer) {
+    ssoServer.closeAllConnections();
+    await new Promise<void>((resolve, reject) =>
+      ssoServer!.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+});
 
 describe("native Gorth Generic OAuth", () => {
   it("rejects provisioning from a non-OAuth source, even if credential signup were enabled later", async () => {
@@ -357,7 +386,7 @@ it.each(["http://localhost:5503", "https://gorth-browser.vercel.app"])(
       state: nativeState,
       code_verifier: verifier,
     };
-    const nativeResponse = await auth.handler(
+    const nativeResponse = await authRoutes.fetch(
       new Request(app + "/auth/electron/token", {
         method: "POST",
         headers: {
@@ -375,7 +404,7 @@ it.each(["http://localhost:5503", "https://gorth-browser.vercel.app"])(
     expect(nativeCookie).toContain("session_token");
     const nativeUser = await nativeResponse.json();
     expect(nativeUser.user.externalUserId).toBe(subject);
-    const replay = await auth.handler(
+    const replay = await authRoutes.fetch(
       new Request(app + "/auth/electron/token", {
         method: "POST",
         headers: {
@@ -386,7 +415,7 @@ it.each(["http://localhost:5503", "https://gorth-browser.vercel.app"])(
       }),
     );
     expect(replay.status).toBe(404);
-    const signOut = await auth.handler(
+    const signOut = await authRoutes.fetch(
       new Request(app + "/auth/sign-out", {
         method: "POST",
         headers: {

@@ -1,8 +1,8 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { getSessionCookie } from "better-auth/cookies";
 import { oauthCookiePrefix } from "@/utils/environment";
 import { and, eq } from "drizzle-orm";
-import { createAuthPolicy } from "@gorth/structure/modules/auth/server";
+import { createAuthPolicy } from "@gorth-io/structure/modules/auth/server";
 import { getAuth } from "@/lib/auth/server";
 import { getDatabase } from "@/database";
 import { userTable, accountTable } from "@/database/auth";

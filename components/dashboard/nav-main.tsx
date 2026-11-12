@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { useLocation } from "@gorth/primitive/cores/tanstack/router";
-import { Link } from "@gorth/primitive/cores/tanstack/router";
+import { useLocation } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
 import {
   ChevronRight,
   CircleDot,
   CircleSmall,
-} from "@gorth/primitive/cores/lucide";
+} from "@gorth-io/primitive/cores/lucide";
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@gorth/primitive/custom/collapsible";
+} from "@gorth-io/primitive/custom/collapsible";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +20,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth/primitive/custom/dropdown";
+} from "@gorth-io/primitive/custom/dropdown";
 import {
   SidebarGroup,
   SidebarMenu,
@@ -30,9 +30,9 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from "@gorth/primitive/custom/sidebar";
-import { cn } from "@gorth/primitive/cores/cn";
-import { NavCoreProps, NavMainItem } from "@gorth/primitive/utils/interface";
+} from "@gorth-io/primitive/custom/sidebar";
+import { cn } from "@gorth-io/primitive/cores/cn";
+import { NavCoreProps, NavMainItem } from "@gorth-io/primitive/utils/interface";
 
 function isPathActive(pathname: string, url: string) {
   return url !== "#" && pathname === url;

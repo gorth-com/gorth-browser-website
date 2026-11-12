@@ -1,32 +1,31 @@
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { describe, expect, it } from "vitest";
-import { Hono } from "hono";
-import { getRequestListener } from "@gorth/principle/cores/hono/server";
+import { H3, toNodeHandler } from "nitro/h3";
 
-describe("Hono Node adapter used by Vite and Vercel", () => {
+describe("Nitro/H3 Node adapter", () => {
   it("preserves callback URL, redirects, multiple cookies and request bodies", async () => {
-    const app = new Hono();
+    const app = new H3();
     app.get("/auth/callback/gorth", (context) => {
-      context.header(
+      context.res.headers.append(
         "Set-Cookie",
         "gorth.session_token=fixture; HttpOnly; Path=/; SameSite=Lax",
-        { append: true },
       );
-      context.header(
+      context.res.headers.append(
         "Set-Cookie",
         "gorth.oauth_state=; Max-Age=0; HttpOnly; Path=/; SameSite=Lax",
-        { append: true },
       );
-      return context.redirect(
-        "/account?from=" + context.req.query("state"),
-        302,
-      );
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: "/account?from=" + context.url.searchParams.get("state"),
+        },
+      });
     });
     app.post("/echo", async (context) =>
-      context.json(await context.req.json()),
+      Response.json(await context.req.json()),
     );
-    const server = createServer(getRequestListener(app.fetch));
+    const server = createServer(toNodeHandler(app));
     server.listen(0, "127.0.0.1");
     try {
       await once(server, "listening");

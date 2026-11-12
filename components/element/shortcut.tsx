@@ -1,15 +1,15 @@
-import { Link } from "@gorth/primitive/cores/tanstack/router";
-import { LayoutGrid, PlusCircle } from "@gorth/primitive/cores/lucide";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { LayoutGrid, PlusCircle } from "@gorth-io/primitive/cores/lucide";
 
-import { Button } from "@gorth/primitive/custom/button";
+import { Button } from "@gorth-io/primitive/custom/button";
 import {
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "@gorth/primitive/default/popover";
-import { NavSubItem } from "@gorth/primitive/utils/interface";
+} from "@gorth-io/primitive/default/popover";
+import { NavSubItem } from "@gorth-io/primitive/utils/interface";
 
 export function Shortcut({ shortcuts }: { shortcuts: NavSubItem[] }) {
   return (

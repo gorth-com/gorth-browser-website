@@ -1,10 +1,10 @@
 import { oauthCookiePrefix } from "@/utils/environment";
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { APIError, betterAuth } from "better-auth";
 import { electron } from "@better-auth/electron";
 import { electronClientId, electronScheme } from "@/lib/auth/contract";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { decodeJwt } from "@gorth/structure/cores/jose";
+import { decodeJwt } from "@gorth-io/structure/cores/jose";
 import { and, eq } from "drizzle-orm";
 import { getDatabase } from "@/database";
 import {

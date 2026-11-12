@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@gorth/primitive/custom/button";
+import { Button } from "@gorth-io/primitive/custom/button";
 import { authClient } from "@/lib/auth/browser";
 import { electronClientId } from "@/lib/auth/contract";
 import { oauthCookiePrefix } from "@/utils/client-environment";

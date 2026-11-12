@@ -1,4 +1,4 @@
-import { z } from "@gorth/structure/cores/zod";
+import { z } from "@gorth-io/structure/cores/zod";
 import type { SnapshotSummary } from "@/schemas/sync";
 
 export const libraryQuerySchema = z.object({

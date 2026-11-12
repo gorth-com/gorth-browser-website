@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@gorth/primitive/globals.css";
+@import "@gorth-io/primitive/globals.css";
 @import "./internals.css";
 
 @theme inline {

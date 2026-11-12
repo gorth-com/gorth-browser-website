@@ -1,6 +1,6 @@
 import { authClient } from "@/lib/auth/browser";
-import axios from "@gorth/structure/cores/axios";
-import { createAuthRetry } from "@gorth/structure/modules/auth/client";
+import axios from "@gorth-io/structure/cores/axios";
+import { createAuthRetry } from "@gorth-io/structure/modules/auth/client";
 
 const retry = createAuthRetry({
   refresh: refreshAuthentication,

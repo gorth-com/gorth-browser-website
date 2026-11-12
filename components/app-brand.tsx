@@ -1,5 +1,5 @@
 import { ProductIcon, product } from "@/utils/constant";
-import { cn } from "@gorth/primitive/cores/cn";
+import { cn } from "@gorth-io/primitive/cores/cn";
 
 export function AppBrand({
   variant = "header",

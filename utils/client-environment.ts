@@ -1,2 +1,2 @@
-// Deliberately injected by Vite: public cookie naming metadata only.
-export const oauthCookiePrefix = __GORTH_PUBLIC_COOKIE_PREFIX__;
+// Public metadata exposed by Vite's explicit envPrefix allowlist.
+export const oauthCookiePrefix = import.meta.env.OAUTH_COOKIE_PREFIX ?? "";

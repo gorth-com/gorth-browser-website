@@ -1,56 +1,35 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import path from "node:path";
+import { access, readFile } from "node:fs/promises";
 import { expect, it } from "vitest";
-import { vercelOutput } from "../configs/vercel";
-import { createDeploymentRoutes } from "../app/routing";
 
-it("preserves the production manifest and disables helpers for raw POST bodies", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "gorth-vercel-output-"));
-  try {
-    await mkdir(path.join(root, "dist/client/public"), { recursive: true });
-    await mkdir(path.join(root, "dist/server"), { recursive: true });
-    await writeFile(
-      path.join(root, "dist/client/public/index.html"),
-      "<html>fixture</html>",
-    );
-    await writeFile(
-      path.join(root, "dist/server/vercel.mjs"),
-      "export default () => {};",
-    );
-    const plugin = vercelOutput(root);
-    expect(plugin.apply).toBe("build");
-    const hook = plugin.writeBundle;
-    if (typeof hook !== "function") throw new Error("Missing writeBundle hook");
-    await hook.call({} as never, {} as never, {} as never);
-    const output = path.join(root, ".vercel/output");
-    expect(
-      JSON.parse(
-        await readFile(
-          path.join(output, "functions/__server.func/.vc-config.json"),
-          "utf8",
-        ),
-      ),
-    ).toEqual({
-      runtime: "nodejs24.x",
-      handler: "vercel.mjs",
-      launcherType: "Nodejs",
-      shouldAddHelpers: false,
-      supportsResponseStreaming: true,
-    });
-    expect(
-      JSON.parse(await readFile(path.join(output, "config.json"), "utf8")),
-    ).toEqual({ version: 3, routes: createDeploymentRoutes() });
-    expect(
-      await readFile(path.join(output, "static/public/index.html"), "utf8"),
-    ).toBe("<html>fixture</html>");
-    expect(
-      await readFile(
-        path.join(output, "functions/__server.func/vercel.mjs"),
-        "utf8",
-      ),
-    ).toBe("export default () => {};");
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
+it("uses TanStack Start SSR and Nitro Vercel deployment through a single Vite config", async () => {
+  const source = await readFile(
+    new URL("../vite.config.ts", import.meta.url),
+    "utf8",
+  );
+  expect(source).toContain('from "@tanstack/react-start/plugin/vite"');
+  expect(source).toContain('from "nitro/vite"');
+  expect(source.indexOf("tanstackStart({")).toBeLessThan(
+    source.indexOf("nitro({"),
+  );
+  expect(source).not.toContain("publicAssets:");
+  await expect(
+    access(new URL("../nitro.config.ts", import.meta.url)),
+  ).rejects.toMatchObject({ code: "ENOENT" });
+  await expect(
+    access(new URL("../index.html", import.meta.url)),
+  ).rejects.toMatchObject({ code: "ENOENT" });
+  await access(new URL("../docs/templates/index.html", import.meta.url));
+  await expect(
+    access(new URL("../public/index.html", import.meta.url)),
+  ).rejects.toMatchObject({ code: "ENOENT" });
+  const document = await readFile(
+    new URL("../routes/__root.tsx", import.meta.url),
+    "utf8",
+  );
+  expect(document).toContain("<HeadContent");
+  expect(document).toContain("<Scripts");
+  const platform = JSON.parse(
+    await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+  );
+  expect(platform.framework).toBe("tanstack-start");
 });

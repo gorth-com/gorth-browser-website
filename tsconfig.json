@@ -19,5 +19,15 @@
     }
   },
   "include": ["app/env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "pkg", ".next", "dist", ".vercel", ".vite"]
+  "exclude": [
+    "node_modules",
+    "pkg",
+    "build",
+    ".nitro",
+    ".output",
+    ".next",
+    "dist",
+    ".vercel",
+    ".vite"
+  ]
 }

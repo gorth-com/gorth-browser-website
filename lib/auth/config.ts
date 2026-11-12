@@ -1,9 +1,9 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { oauthCookiePrefix } from "@/utils/environment";
 import {
   AuthError,
   assertMutationOrigin,
-} from "@gorth/structure/modules/auth/server";
+} from "@gorth-io/structure/modules/auth/server";
 import {
   sessionSecret,
   appUrl,

@@ -1,4 +1,4 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { getUser } from "@/services/session";
 import { assertSameOrigin, getAuthConfig } from "@/lib/auth/config";
 export class RequestError extends Error {

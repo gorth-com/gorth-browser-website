@@ -11,3 +11,8 @@ dist/
 .vite/
 .vercel/
 pkg/
+
+.nitro/
+.output/
+
+.tanstack/

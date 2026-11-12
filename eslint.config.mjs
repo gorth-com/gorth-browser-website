@@ -7,6 +7,9 @@ export default [
   {
     ignores: [
       "pkg/**",
+      "build/**",
+      ".nitro/**",
+      ".output/**",
       "node_modules/**",
       "dist/**",
       ".vercel/**",

@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ navigate: vi.fn(), signIn: vi.fn() }));
-vi.mock("@gorth/primitive/cores/tanstack/router", () => ({
+vi.mock("@gorth-io/primitive/cores/tanstack/router", () => ({
   useNavigate: () => fixture.navigate,
 }));
 vi.mock("@/services/auth", () => ({

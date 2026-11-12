@@ -17,7 +17,7 @@ import {
   rowSortingFeature,
   tableFeatures,
   useTable,
-} from "@gorth/primitive/cores/tanstack/table";
+} from "@gorth-io/primitive/cores/tanstack/table";
 
 import {
   Table,
@@ -26,7 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@gorth/primitive/default/table";
+} from "@gorth-io/primitive/default/table";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,7 +36,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth/primitive/custom/dropdown";
+} from "@gorth-io/primitive/custom/dropdown";
 import {
   Select,
   SelectGroup,
@@ -44,7 +44,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@gorth/primitive/custom/select";
+} from "@gorth-io/primitive/custom/select";
 import {
   Command,
   CommandEmpty,
@@ -53,26 +53,26 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@gorth/primitive/custom/command";
+} from "@gorth-io/primitive/custom/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@gorth/primitive/default/popover";
+} from "@gorth-io/primitive/default/popover";
 import {
   Card,
   CardHeader,
   CardFooter,
   CardTitle,
   CardDescription,
-} from "@gorth/primitive/default/card";
-import { Button } from "@gorth/primitive/custom/button";
-import { Badge } from "@gorth/primitive/custom/badge";
-import { Input } from "@gorth/primitive/default/input";
-import { Checkbox } from "@gorth/primitive/default/checkbox";
-import { Tabs, TabsList, TabsTrigger } from "@gorth/primitive/custom/tabs";
-import { Separator } from "@gorth/primitive/default/separator";
-import { cn } from "@gorth/primitive/cores/cn";
+} from "@gorth-io/primitive/default/card";
+import { Button } from "@gorth-io/primitive/custom/button";
+import { Badge } from "@gorth-io/primitive/custom/badge";
+import { Input } from "@gorth-io/primitive/default/input";
+import { Checkbox } from "@gorth-io/primitive/default/checkbox";
+import { Tabs, TabsList, TabsTrigger } from "@gorth-io/primitive/custom/tabs";
+import { Separator } from "@gorth-io/primitive/default/separator";
+import { cn } from "@gorth-io/primitive/cores/cn";
 
 import {
   ArrowUpDown,
@@ -95,7 +95,7 @@ import {
   X,
   Rows3,
   Grid3X3,
-} from "@gorth/primitive/cores/lucide";
+} from "@gorth-io/primitive/cores/lucide";
 import type {
   DataTableColumnHeaderProps,
   DataTableAllProps,
@@ -109,12 +109,12 @@ import type {
   DataTableViewOptionsProps,
   DataTableToolbarProps,
   DataTableViewToggleProps,
-} from "@gorth/primitive/utils/interface";
+} from "@gorth-io/primitive/utils/interface";
 
 export type {
   DataTableView,
   DataTableViewToggleProps,
-} from "@gorth/primitive/utils/interface";
+} from "@gorth-io/primitive/utils/interface";
 
 // Consumers decide how to render the selected layout via onValueChange.
 export function DataTableViewToggle({

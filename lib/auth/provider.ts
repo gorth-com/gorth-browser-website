@@ -1,5 +1,5 @@
 import { genericOAuth } from "better-auth/plugins/generic-oauth";
-import { createOAuthIdentityValidator } from "@gorth/structure/modules/auth/server";
+import { createOAuthIdentityValidator, createOAuthProviderConfig } from "@gorth-io/structure/modules/auth/server";
 
 export const validateGorthUser = createOAuthIdentityValidator({
   providerId: "gorth",
@@ -12,14 +12,14 @@ export const validateGorthUser = createOAuthIdentityValidator({
 export function gorthProvider(origin: string, clientId: string) {
   return genericOAuth({
     config: [
-      {
+      createOAuthProviderConfig({
+        allowLoopbackHttp: new URL(origin).protocol === "http:",
         providerId: "gorth",
         name: "Gorth SSO",
         clientId,
         discoveryUrl: new URL("/auth/.well-known/openid-configuration", origin)
           .href,
         tokenEndpointAuth: { method: "none" },
-        requireIdTokenVerification: true,
         scopes: ["openid", "profile", "email", "offline_access"],
         prompt: "select_account",
         disableProviderLogout: true,
@@ -37,7 +37,7 @@ export function gorthProvider(origin: string, clientId: string) {
               typeof profile.status === "string" ? profile.status : "active",
           };
         },
-      },
+      }),
     ],
   });
 }

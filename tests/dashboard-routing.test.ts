@@ -7,7 +7,7 @@ it("serves every dashboard navigation item directly under the guarded account ro
   for (const { url } of dashboardNavigation) {
     expect(url === "/account" || url.startsWith("/account/")).toBe(true);
     const page = await readFile(
-      new URL("../pages/(dashboard)" + url + "/page.tsx", import.meta.url),
+      new URL("../pages" + url + "/index.tsx", import.meta.url),
       "utf8",
     );
     expect(page).not.toContain("redirect(");
@@ -16,14 +16,14 @@ it("serves every dashboard navigation item directly under the guarded account ro
     headerNavigation.main.every((item) => item.url.startsWith("/account")),
   ).toBe(true);
   await expect(
-    access(new URL("../pages/account/page.tsx", import.meta.url)),
+    access(new URL("../pages/(dashboard)", import.meta.url)),
   ).rejects.toMatchObject({ code: "ENOENT" });
   await expect(
     access(new URL("../pages/(dashboard)/user/page.tsx", import.meta.url)),
   ).rejects.toMatchObject({ code: "ENOENT" });
   expect(
     await readFile(
-      new URL("../pages/(dashboard)/layout.tsx", import.meta.url),
+      new URL("../layouts/dashboard.tsx", import.meta.url),
       "utf8",
     ),
   ).toContain("<AuthGuard>");

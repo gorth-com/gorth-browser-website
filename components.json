@@ -14,8 +14,8 @@
   "rtl": false,
   "aliases": {
     "components": "@/components",
-    "utils": "@gorth/primitive/cores/cn",
-    "ui": "@gorth/primitive/default",
+    "utils": "@gorth-io/primitive/cores/cn",
+    "ui": "@gorth-io/primitive/default",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

@@ -1,12 +1,12 @@
 # Gorth Browser Website
 
-One fullstack React + Vite + TanStack Router + Hono application, served on one origin.
+One fullstack React + Vite + TanStack Start SSR + Nitro application, served on one origin.
 All three published Gorth libraries remain in use. There is no `src/` tree.
 The original Next application is preserved, untouched, in `pkg/`.
 
 ## Development
 
-Use Node >=22.18 and pnpm 10. Refresh dependencies after this migration:
+Use Node >=22.18 and pnpm 10:
 
 ```sh
 pnpm install
@@ -14,52 +14,52 @@ pnpm install
 pnpm dev
 ```
 
-Open http://localhost:5503. Vite serves the frontend and dispatches backend
-paths to Hono through its official Node adapter; no second server/port or CORS
+Open http://localhost:5503. TanStack Start serves SSR pages and server routes
+through Vite, with Nitro as the deployment adapter; no second server/port or CORS
 proxy is needed. Public paths remain domain-first, without an /api prefix.
 
 Public settings use `VITE_PUBLIC_*`. Server-only settings have no `VITE_` prefix.
-Vite loads mode-aware env files for build. Node env-file flags load .env and
-.env.local for dev, start and database CLI commands. Rename the keys in .env.local and Vercel settings to match .env.example,
+Vite loads mode-aware env files for public build values and local development. Production server secrets must be provided by the hosting runtime; database CLI commands retain their env-file flags. Rename the keys in .env.local and Vercel settings to match .env.example,
 keeping their existing values. Do not rotate the session secret: existing encrypted
 OAuth tokens depend on it. Standard/database variables such as NODE_ENV, PORT and
 DATABASE_URL keep their original names. There are no legacy-key fallbacks.
 
 Private reads are centralized in `utils/environment.ts`. Only explicitly
-allowlisted public values are compiled into `utils/client-environment.ts`.
-Vite rejects private environment and server-only imports from the browser graph.
+allowlisted public values are read from import.meta.env in `utils/client-environment.ts`.
+Only VITE_PUBLIC_* and public OAUTH_COOKIE_PREFIX metadata are exposed by Vite.
 
 ## Structure
 
 ```text
-app/             main.tsx, router.tsx, Hono factory and Node/Vercel entrypoints
-pages/           page.tsx files with former App Router paths and route groups
+app/             TanStack Start client/server entrypoints and generated route tree
+pages/           index.tsx files organized by URL, without route groups
 components/      application UI and local adaptations of Next-dependent UI
 layouts/         website/dashboard layout and React session guard
 providers/       React composition of the existing Primitive contexts
-routes/          Hono method/path registration
+routes/          TanStack Start file routes organized by URL directory
 controllers/     HTTP validation and responses
 services/        same-origin client hooks and server domain logic
 lib/auth/        official Better Auth client/server, OAuth and Electron setup
 database/        existing schema and reviewed migrations (unchanged by this move)
 schemas/         validation contracts
 utils/           environment, constants, interfaces, caller/fetcher
-public/          index.html, icon.svg and static assets
+docs/templates/index.html legacy HTML template, excluded from deployment assets
+public/   icons and static assets served from the root URL
 styles/          Tailwind and Primitive styles
 scripts/         reviewed database migration tooling
 pkg/             original backup, not built or modified
 ```
 
-Route groups and bracket folders in `pages/` remain organizational. The explicit
-TanStack route tree in `app/router.tsx` maps them to the original public URLs.
-There is no file-route generator. React links use Primitive's public TanStack
+Pages use URL folders and `index.tsx`; layouts live in `layouts/`. TanStack Start generates
+`app/routeTree.gen.ts` from `routes/`, retaining the original public URLs.
+`app/router.tsx` creates the router from that generated tree. React links use Primitive's public TanStack
 Router export; safe UI components and contexts still come from Primitive.
 Next-dependent header/footer/navigation/table components were copied locally and
 adapted, rather than patching installed packages.
 
 ## Authentication
 
-The Hono integration calls the original official Better Auth handler with the raw
+The TanStack Start server routes call the original official Better Auth handler with the raw
 Request. Generic OAuth, encrypted provider tokens, local database sessions and
 Electron plugins are retained. Callback is still `/auth/callback/gorth`.
 Login still requests SSO account selection; app logout does not sign out SSO.
@@ -68,7 +68,7 @@ have not been replaced by a custom authentication implementation.
 
 `/auth/sign-in`, `/auth/desktop`, `/auth/desktop/complete`, and `/auth/error` are
 React screens. Other `/auth/*` paths are backend routes, never SPA fallback.
-The React guard is presentation only; protected Hono endpoints verify sessions
+The React guard is presentation only; protected TanStack Start endpoints verify sessions
 and ownership independently. An unavailable session service displays a retry
 message instead of repeatedly redirecting.
 
@@ -87,16 +87,16 @@ pnpm build
 pnpm start
 ```
 
-Build produces `dist/client`, `dist/server`, and `.vercel/output`. Start serves
-the built frontend and Hono on the same port. In Vercel use Framework **Other**,
-build command `pnpm build`, Node22.x or24.x, and no custom Output Directory override.
+Build produces `.output/` locally, or `.vercel/output/` when targeting Vercel. Start serves
+the built frontend and Nitro on the same port. In Vercel use Framework **TanStack Start**,
+build command `pnpm build`, Node24.x, and no custom Output Directory override.
 Vercel consumes the generated Build Output API artifact, not a Next build or a
 static-only SPA deployment. See `vercel.json` and `vite.config.ts`.
-Do not deploy until the dependency lockfile has been refreshed with pnpm install.
+Nitro selects the Vercel preset in Vercel; use NITRO_PRESET=vercel for an explicit local Vercel build.
 
-The frontend is a client-rendered SPA, not SSR. Public title/description/icon,
-robots.txt and sitemap.xml remain available; per-route server-rendered HTML and
-Next font/image optimization are no longer provided.
+Pages are server-rendered by TanStack Start and hydrated by React. Public metadata,
+robots.txt and sitemap.xml retain their existing URLs. Layouts are composed from
+`layouts/`; protected URL branches mount their guard through `route.tsx`.
 
 Home/download/health work without a database. Downloads remain unavailable until
 real release URLs are configured. Auth/account data require the existing database.

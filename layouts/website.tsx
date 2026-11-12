@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { useLocation } from "@gorth/primitive/cores/tanstack/router";
-import { SidebarProvider } from "@gorth/primitive/custom/sidebar";
+import { useLocation } from "@gorth-io/primitive/cores/tanstack/router";
+import { SidebarProvider } from "@gorth-io/primitive/custom/sidebar";
 import { Header } from "@/layouts/website-header";
 import { Footer } from "@/layouts/website-footer";
 import { DashboardShell } from "@/layouts/dashboard-shell";

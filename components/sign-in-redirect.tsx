@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { signIn, SignInButton } from "@/components/auth-actions";
-import { Spinner } from "@gorth/primitive/pattern/spinner";
+import { Spinner } from "@gorth-io/primitive/pattern/spinner";
 
 export function SignInRedirect({ returnTo }: { returnTo: string }) {
   const started = useRef(false);

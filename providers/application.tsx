@@ -2,18 +2,18 @@ import { useState, type PropsWithChildren } from "react";
 import {
   QueryClient,
   QueryClientProvider,
-} from "@gorth/primitive/cores/tanstack/query";
-import { ThemeProvider } from "@gorth/primitive/providers/theme";
-import { FontProvider } from "@gorth/primitive/providers/font";
-import { DirectionProvider } from "@gorth/primitive/providers/direction";
-import { LayoutProvider } from "@gorth/primitive/providers/layout";
-import { TooltipProvider } from "@gorth/primitive/default/tooltip";
-import { Toaster } from "@gorth/primitive/custom/toast";
+} from "@gorth-io/primitive/cores/tanstack/query";
+import { ThemeProvider } from "@gorth-io/primitive/providers/theme";
+import { FontProvider } from "@gorth-io/primitive/providers/font";
+import { DirectionProvider } from "@gorth-io/primitive/providers/direction";
+import { LayoutProvider } from "@gorth-io/primitive/providers/layout";
+import { TooltipProvider } from "@gorth-io/primitive/default/tooltip";
+import { Toaster } from "@gorth-io/primitive/custom/toast";
 import {
   ProgressProvider,
   Progress,
   Bar,
-} from "@gorth/primitive/cores/progress/react";
+} from "@gorth-io/primitive/cores/progress/react";
 
 // Compose Primitive's providers using the framework-independent progress API.
 export function ApplicationProvider({ children }: PropsWithChildren) {

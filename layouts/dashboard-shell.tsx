@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { Link } from "@gorth/primitive/cores/tanstack/router";
-import { useLocation } from "@gorth/primitive/cores/tanstack/router";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { useLocation } from "@gorth-io/primitive/cores/tanstack/router";
 import { AppSidebar } from "@/components/dashboard/app-sidebar";
 import { Header } from "@/layouts/header";
 import {
   SidebarProvider,
   SidebarInset,
   SidebarTrigger,
-} from "@gorth/primitive/custom/sidebar";
+} from "@gorth-io/primitive/custom/sidebar";
 import { useNavigation } from "@/hooks/use-navigation";
 import {
   dashboardNavigation,

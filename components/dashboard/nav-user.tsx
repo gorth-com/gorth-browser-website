@@ -1,17 +1,17 @@
 import React, { JSX } from "react";
-import { Link } from "@gorth/primitive/cores/tanstack/router";
+import { Link } from "@gorth-io/primitive/cores/tanstack/router";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@gorth/primitive/custom/tooltip";
-import { cn } from "@gorth/primitive/cores/cn";
-import { formatUserInitials } from "@gorth/primitive/utils/formatter";
+} from "@gorth-io/primitive/custom/tooltip";
+import { cn } from "@gorth-io/primitive/cores/cn";
+import { formatUserInitials } from "@gorth-io/primitive/utils/formatter";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@gorth/primitive/custom/avatar";
+} from "@gorth-io/primitive/custom/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,14 +20,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth/primitive/custom/dropdown";
+} from "@gorth-io/primitive/custom/dropdown";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@gorth/primitive/custom/sidebar";
-import { Button } from "@gorth/primitive/custom/button";
+} from "@gorth-io/primitive/custom/sidebar";
+import { Button } from "@gorth-io/primitive/custom/button";
 import {
   BadgeCheck,
   Bell,
@@ -36,14 +36,14 @@ import {
   LogOut,
   Sparkles,
   LucideIcon,
-} from "@gorth/primitive/cores/lucide";
+} from "@gorth-io/primitive/cores/lucide";
 
 import type {
   AppSidebarUserProps,
   AuthSidebarProps,
   NavDropdown,
   UserProps,
-} from "@gorth/primitive/utils/interface";
+} from "@gorth-io/primitive/utils/interface";
 
 export function NavUserX({ user }: { user: UserProps }) {
   const { isMobile } = useSidebar();

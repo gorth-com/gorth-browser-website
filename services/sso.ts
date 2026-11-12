@@ -1,11 +1,11 @@
-import "server-only";
+import "@tanstack/react-start/server-only";
 import { and, eq, sql } from "drizzle-orm";
-import { createRemoteJWKSet } from "@gorth/structure/cores/jose";
+import { createRemoteJWKSet } from "@gorth-io/structure/cores/jose";
 import {
   AuthError,
   createLogoutVerifier,
   type VerifiedLogout,
-} from "@gorth/structure/modules/auth/server";
+} from "@gorth-io/structure/modules/auth/server";
 import { getAuthConfig } from "@/lib/auth/config";
 import { getDatabase } from "@/database";
 import { revocationTable, sessionTable, userTable } from "@/database/auth";

@@ -1,5 +1,5 @@
 import { Footer as PrimitiveFooter } from "@/layouts/footer";
-import { Button } from "@gorth/primitive/custom/button";
+import { Button } from "@gorth-io/primitive/custom/button";
 import { footerSocials } from "@/utils/constant";
 
 export function Footer() {

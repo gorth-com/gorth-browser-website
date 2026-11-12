@@ -1,5 +1,5 @@
-import "server-only";
-import { createIdentityCache } from "@gorth/structure/modules/auth/server";
+import "@tanstack/react-start/server-only";
+import { createIdentityCache } from "@gorth-io/structure/modules/auth/server";
 import { getAuthConfig } from "@/lib/auth/config";
 import { fetcher } from "@/utils/fetcher";
 

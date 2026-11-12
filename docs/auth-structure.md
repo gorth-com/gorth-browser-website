@@ -8,7 +8,7 @@ and database sessions, not a separate password/account authority.
 - Better Auth: discovery/JWKS, PKCE, state/nonce, ID-token verification,
   callback, local sessions and access-token refresh.
 - React SDK: signIn.social, useSession, signOut.
-- Hono passes the raw Request to auth.handler without cookie/response rewriting.
+- Nitro/H3 passes the raw Request to auth.handler without cookie/response rewriting.
 - prompt: select_account always opens account selection.
 - disableProviderLogout: true keeps sign-out local. It neither calls SSO
   end-session nor automatically revokes already-issued provider grants.
@@ -60,14 +60,14 @@ Restart the website and SSO processes after deployment.
 
 ## Verification
 
-Run pnpm test, pnpm typecheck, pnpm lint and pnpm build (Vite frontend + bundled Hono backend).
+Run pnpm test, pnpm typecheck, pnpm lint and pnpm build (Vite frontend + bundled Nitro/H3 backend).
 Fixtures exercise actual Better Auth handlers with isolated memory storage and
 mocked OIDC transport. Production smoke checks exercise discovery, native
 authorize URLs and CSRF against localhost SSO without real user credentials.
 A real-account UI login remains a user-operated acceptance check.
 
 References: [Generic OAuth](https://better-auth.com/docs/plugins/generic-oauth),
-[Hono](https://better-auth.com/docs/integrations/hono),
+[Nitro/H3](https://better-auth.com/docs/integrations/other-frameworks),
 [Sessions](https://better-auth.com/docs/concepts/session-management).
 
 ## Official desktop integration
@@ -106,7 +106,7 @@ before initializing auth/database. A cookie is not proof of authentication:
 authenticated requests still undergo native DB session, local policy and
 revocation checks.
 
-After changing private env values, restart the Vite/Hono dev process. Do not send secrets in chat.
+After changing private env values, restart the Vite/Nitro/H3 dev process. Do not send secrets in chat.
 Run tests without writing dependency caches:
 `pnpm exec vitest run --no-cache --no-fsModuleCache --configLoader native`.
 

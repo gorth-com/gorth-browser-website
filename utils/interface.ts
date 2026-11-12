@@ -1,8 +1,3 @@
-export interface ApiEnv {
-  Variables: {
-    user: AuthUser;
-  };
-}
 
 export interface AuthUser {
   id: string;

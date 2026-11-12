@@ -1,4 +1,4 @@
-import { useQueryClient } from "@gorth/primitive/cores/tanstack/query";
+import { useQueryClient } from "@gorth-io/primitive/cores/tanstack/query";
 import { useCallerQuery, useCallerMutation } from "@/utils/caller";
 import {
   backupFileSchema,
