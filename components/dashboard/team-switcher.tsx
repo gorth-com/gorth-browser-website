@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronsUpDown, Plus } from "@gorth-io/primitive/cores/lucide";
+import { ChevronsUpDown, Plus } from "@gorth-com/primitive/cores/lucide";
 
 import {
   DropdownMenu,
@@ -10,14 +10,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@gorth-io/primitive/custom/dropdown";
+} from "@gorth-com/primitive/custom/dropdown";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@gorth-io/primitive/custom/sidebar";
-import { TeamProps } from "@gorth-io/primitive/utils/interface";
+} from "@gorth-com/primitive/custom/sidebar";
+import { TeamProps } from "@gorth-com/primitive/utils/interface";
 
 export function TeamSwitcher({ teams }: { teams: TeamProps[] }) {
   const { isMobile } = useSidebar();

@@ -1,11 +1,11 @@
 import * as React from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import {
   Folder,
   MoreHorizontal,
   Share,
   Trash2,
-} from "@gorth-io/primitive/cores/lucide";
+} from "@gorth-com/primitive/cores/lucide";
 
 import {
   DropdownMenu,
@@ -13,7 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth-io/primitive/custom/dropdown";
+} from "@gorth-com/primitive/custom/dropdown";
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -22,8 +22,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@gorth-io/primitive/custom/sidebar";
-import { ProjectProps } from "@gorth-io/primitive/utils/interface";
+} from "@gorth-com/primitive/custom/sidebar";
+import { ProjectProps } from "@gorth-com/primitive/utils/interface";
 
 interface NavCoreProps extends React.ComponentPropsWithoutRef<
   typeof SidebarGroup

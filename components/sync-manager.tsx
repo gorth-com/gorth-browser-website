@@ -1,29 +1,29 @@
 import { useState } from "react";
-import { Archive } from "@gorth-io/primitive/cores/lucide";
-import { Spinner } from "@gorth-io/primitive/pattern/spinner";
+import { Archive } from "@gorth-com/primitive/cores/lucide";
+import { Spinner } from "@gorth-com/primitive/pattern/spinner";
 import {
   Empty,
   EmptyHeader,
   EmptyTitle,
   EmptyDescription,
   EmptyMedia,
-} from "@gorth-io/primitive/default/empty";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+} from "@gorth-com/primitive/default/empty";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import { normalizeCallerError } from "@/utils/caller";
-import { Button } from "@gorth-io/primitive/custom/button";
-import { Input } from "@gorth-io/primitive/default/input";
-import { Label } from "@gorth-io/primitive/default/label";
+import { Button } from "@gorth-com/primitive/custom/button";
+import { Input } from "@gorth-com/primitive/default/input";
+import { Label } from "@gorth-com/primitive/default/label";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@gorth-io/primitive/default/card";
+} from "@gorth-com/primitive/default/card";
 import {
   useSnapshots,
   useSnapshotMutation,
   readBackupFile,
-} from "@/services/sync";
+} from "@/queries/sync";
 import { formatDateTime } from "@/utils/formatter";
 export function SyncManager() {
   const query = useSnapshots();

@@ -1,5 +1,8 @@
 import { genericOAuth } from "better-auth/plugins/generic-oauth";
-import { createOAuthIdentityValidator, createOAuthProviderConfig } from "@gorth-io/structure/modules/auth/server";
+import {
+  createOAuthIdentityValidator,
+  createOAuthProviderConfig,
+} from "@gorth-com/structure/modules/auth/server";
 
 export const validateGorthUser = createOAuthIdentityValidator({
   providerId: "gorth",
@@ -9,7 +12,11 @@ export const validateGorthUser = createOAuthIdentityValidator({
 
 // The protocol implementation (PKCE, state, nonce, discovery and ID-token
 // verification) belongs to Better Auth, not the application.
-export function gorthProvider(origin: string, clientId: string) {
+export function gorthProvider(
+  origin: string,
+  clientId: string,
+  clientSecret: string,
+) {
   return genericOAuth({
     config: [
       createOAuthProviderConfig({
@@ -19,7 +26,8 @@ export function gorthProvider(origin: string, clientId: string) {
         clientId,
         discoveryUrl: new URL("/auth/.well-known/openid-configuration", origin)
           .href,
-        tokenEndpointAuth: { method: "none" },
+        clientSecret,
+        tokenEndpointAuth: { method: "client_secret_basic" },
         scopes: ["openid", "profile", "email", "offline_access"],
         prompt: "select_account",
         disableProviderLogout: true,

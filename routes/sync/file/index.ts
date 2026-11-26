@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { requireAuth } from "@/middlewares/auth";
-import { getSnapshot } from "@/controllers/sync";
+import { actGetSnapshot } from "@/controllers/sync";
 
 export const Route = createFileRoute("/sync/file/")({
   server: {
     handlers: ({ createHandlers }) =>
       createHandlers({
-        GET: { middleware: [requireAuth()], handler: getSnapshot },
-        HEAD: { middleware: [requireAuth()], handler: getSnapshot },
+        GET: { middleware: [requireAuth()], handler: actGetSnapshot },
+        HEAD: { middleware: [requireAuth()], handler: actGetSnapshot },
       }),
   },
 });

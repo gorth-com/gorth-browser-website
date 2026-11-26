@@ -1,5 +1,5 @@
-import { z } from "@gorth-io/structure/cores/zod";
-import { AuthError } from "@gorth-io/structure/modules/auth/server";
+import { z } from "@gorth-com/structure/cores/zod";
+import { AuthError } from "@gorth-com/structure/modules/auth/server";
 import { RequestError } from "./request";
 
 export function apiError(error: unknown, request: Request) {

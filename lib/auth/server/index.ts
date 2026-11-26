@@ -4,7 +4,7 @@ import { APIError, betterAuth } from "better-auth";
 import { electron } from "@better-auth/electron";
 import { electronClientId, electronScheme } from "@/lib/auth/contract";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { decodeJwt } from "@gorth-io/structure/cores/jose";
+import { decodeJwt } from "@gorth-com/structure/cores/jose";
 import { and, eq } from "drizzle-orm";
 import { getDatabase } from "@/database";
 import {
@@ -36,6 +36,9 @@ function createAuth() {
     appName: "Gorth Browser Website",
     baseURL: config.origin,
     basePath: "/auth",
+    // Better Call otherwise logs a disconnected request as SERVER_ERROR before
+    // the Start entry can classify its abort. APIError responses stay SDK-owned.
+    onAPIError: { throw: true },
     secret: config.secret,
     trustedOrigins: [config.origin, `${electronScheme}:/`],
     // Credentials stay server-only; identities remain managed by Gorth SSO.
@@ -62,7 +65,7 @@ function createAuth() {
       },
     }),
     plugins: [
-      gorthProvider(config.ssoOrigin, config.clientId),
+      gorthProvider(config.ssoOrigin, config.clientId, config.clientSecret),
       electron({
         clientID: electronClientId,
         cookiePrefix: oauthCookiePrefix,
@@ -96,6 +99,10 @@ function createAuth() {
       storage: "database",
     },
     advanced: {
+      useSecureCookies: false,
+      defaultCookieAttributes: {
+        secure: nodeEnv === "production" || new URL(config.origin).protocol === "https:",
+      },
       database: { generateId: false },
       cookiePrefix: oauthCookiePrefix,
     },
@@ -164,6 +171,13 @@ function createAuth() {
 }
 
 let instance: ReturnType<typeof createAuth> | undefined;
-export function getAuth() {
-  return (instance ??= createAuth());
-}
+export type AuthServer = ReturnType<typeof createAuth>;
+
+export const authServer = {
+  get api() {
+    return (instance ??= createAuth()).api;
+  },
+  handler(request: Request) {
+    return (instance ??= createAuth()).handler(request);
+  },
+};

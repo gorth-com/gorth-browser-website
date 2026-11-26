@@ -1,10 +1,10 @@
 import * as React from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { Command } from "@gorth-io/primitive/cores/lucide";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { Command } from "@gorth-com/primitive/cores/lucide";
 
 import { NavMaster } from "@/components/dashboard/nav-main";
-import { NavProjects } from "@/components/dashboard/nav-projects";
 import { NavSecondary } from "@/components/dashboard/nav-secondary";
+import { NavProjects } from "@/components/dashboard/nav-projects";
 import { NavUser } from "@/components/dashboard/nav-user";
 import {
   AccountSwitcher,
@@ -20,11 +20,11 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
-} from "@gorth-io/primitive/custom/sidebar";
+} from "@gorth-com/primitive/custom/sidebar";
 
 import { TeamSwitcher } from "@/components/dashboard/team-switcher";
-import { AppSidebarProps } from "@gorth-io/primitive/utils/interface";
-import { useLayout } from "@gorth-io/primitive/providers/layout";
+import { AppSidebarProps } from "@gorth-com/primitive/utils/interface";
+import { useLayout } from "@gorth-com/primitive/providers/layout";
 
 export type AppSidebarAccountSwitcherProps = Omit<
   AccountSwitcherProps,

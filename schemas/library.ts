@@ -1,8 +1,10 @@
-import { z } from "@gorth-io/structure/cores/zod";
+import { z } from "@gorth-com/structure/cores/zod";
 import type { SnapshotSummary } from "@/schemas/sync";
 
 export const libraryQuerySchema = z.object({
-  kind: z.enum(["tab", "bookmark", "group", "workspace"]).default("tab"),
+  kind: z
+    .enum(["tab", "bookmark", "group", "workspace", "preferences"])
+    .default("tab"),
   id: z.string().min(1).max(128).optional(),
   snapshot: z.uuid().optional(),
   search: z.string().max(200).default(""),
@@ -17,6 +19,7 @@ export interface LibraryRow {
   faviconUrl?: string;
   count?: number;
   description?: string;
+  details?: Record<string, string>;
 }
 export interface LibraryResponse {
   items: LibraryRow[];
@@ -24,4 +27,6 @@ export interface LibraryResponse {
   snapshot: SnapshotSummary | null;
   snapshots: SnapshotSummary[];
   title: string;
+  source?: "live" | "backup" | "empty";
+  revision?: number;
 }

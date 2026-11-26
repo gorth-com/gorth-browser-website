@@ -21,15 +21,15 @@ it("coalesces concurrent SSO checks without caching completed results", async ()
       complete = resolve;
     }),
   );
-  const { getSsoUserInfo } = await import("@/services/sso-userinfo");
-  const first = getSsoUserInfo("private-access-token");
-  const second = getSsoUserInfo("private-access-token");
+  const { rawGetSsoUserInfo } = await import("@/services/sso-userinfo");
+  const first = rawGetSsoUserInfo("private-access-token");
+  const second = rawGetSsoUserInfo("private-access-token");
   await vi.waitFor(() => expect(fixture.fetcher).toHaveBeenCalledTimes(1));
   complete({ data: { sub: "sso-subject", status: "active" } });
   const [one, two] = await Promise.all([first, second]);
   expect(one).toBe(two);
   expect(Object.isFrozen(one)).toBe(true);
-  await getSsoUserInfo("private-access-token");
+  await rawGetSsoUserInfo("private-access-token");
   expect(fixture.fetcher).toHaveBeenCalledTimes(2);
   const input = fixture.fetcher.mock.calls[0][0];
   expect(input.url.href).toBe("https://sso.example.test/auth/oauth2/userinfo");
@@ -43,21 +43,21 @@ it("coalesces concurrent SSO checks without caching completed results", async ()
 });
 
 it("never merges identities from different credentials", async () => {
-  const { getSsoUserInfo } = await import("@/services/sso-userinfo");
+  const { rawGetSsoUserInfo } = await import("@/services/sso-userinfo");
   await Promise.all([
-    getSsoUserInfo("access-token-one"),
-    getSsoUserInfo("access-token-two"),
+    rawGetSsoUserInfo("access-token-one"),
+    rawGetSsoUserInfo("access-token-two"),
   ]);
   expect(fixture.fetcher).toHaveBeenCalledTimes(2);
 });
 
 it("fails closed on SSO errors instead of using a previous successful identity", async () => {
-  const { getSsoUserInfo } = await import("@/services/sso-userinfo");
-  await getSsoUserInfo("private-access-token");
+  const { rawGetSsoUserInfo } = await import("@/services/sso-userinfo");
+  await rawGetSsoUserInfo("private-access-token");
   fixture.fetcher.mockRejectedValueOnce(new Error("SSO unavailable"));
-  await expect(getSsoUserInfo("private-access-token")).rejects.toMatchObject({
+  await expect(rawGetSsoUserInfo("private-access-token")).rejects.toMatchObject({
     code: "unavailable",
   });
-  await getSsoUserInfo("private-access-token");
+  await rawGetSsoUserInfo("private-access-token");
   expect(fixture.fetcher).toHaveBeenCalledTimes(3);
 });

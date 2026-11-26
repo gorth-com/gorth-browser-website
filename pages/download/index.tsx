@@ -1,8 +1,8 @@
-import { Badge } from "@gorth-io/primitive/custom/badge";
-import { Button } from "@gorth-io/primitive/custom/button";
+import { Badge } from "@gorth-com/primitive/custom/badge";
+import { Button } from "@gorth-com/primitive/custom/button";
 import { Wrapper } from "@/layouts/wrapper";
 import { DownloadList } from "@/components/download-list";
-import { useDownloads } from "@/services/download-client";
+import { useDownloads } from "@/queries/download-client";
 import { product } from "@/utils/constant";
 
 export default function DownloadPage() {

@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { AuthError } from "@gorth-io/structure/modules/auth/server";
+import { AuthError } from "@gorth-com/structure/modules/auth/server";
 
 vi.mock("@tanstack/react-start/server-only", () => ({}));
-const fixture = vi.hoisted(() => ({ getAuth: vi.fn() }));
-vi.mock("@/lib/auth/server", () => ({ getAuth: fixture.getAuth }));
+const fixture = vi.hoisted(() => ({ server: vi.fn() }));
+vi.mock("@/lib/auth/server", () => ({ get authServer() { return fixture.server(); } }));
 vi.mock("@/controllers/auth", () => ({
-  backchannelLogout: () => new Response(null, { status: 200 }),
+  actBackchannelLogout: () => new Response(null, { status: 200 }),
 }));
 
 import { createTestApi as createApi } from "./server-api";
@@ -17,7 +17,7 @@ beforeEach(() => {
 it.each(["get-session", "sign-in/social"])(
   "reports missing auth config as unavailable for %s",
   async (path) => {
-    fixture.getAuth.mockImplementation(() => {
+    fixture.server.mockImplementation(() => {
       throw new AuthError("invalid_configuration");
     });
     const api = createApi();
@@ -37,7 +37,7 @@ it("preserves native Better Auth status, redirects and all cookies", async () =>
   const handler = vi
     .fn()
     .mockResolvedValue(new Response(null, { status: 302, headers }));
-  fixture.getAuth.mockReturnValue({ handler });
+  fixture.server.mockReturnValue({ handler });
   const request = new Request(
     "http://localhost:5503/auth/callback/gorth?state=fixture",
   );

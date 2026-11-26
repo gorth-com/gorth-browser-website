@@ -4,7 +4,7 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-} from "@gorth-io/primitive/cores/lucide";
+} from "@gorth-com/primitive/cores/lucide";
 
 export function ProductPreview() {
   return (

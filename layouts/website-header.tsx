@@ -1,4 +1,4 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import { Header as PrimitiveHeader } from "@/layouts/header";
 import { AppBrand } from "@/components/app-brand";
 import { useNavigation } from "@/hooks/use-navigation";

@@ -1,16 +1,17 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ navigate: vi.fn(), signIn: vi.fn() }));
-vi.mock("@gorth-io/primitive/cores/tanstack/router", () => ({
+vi.mock("@gorth-com/primitive/cores/tanstack/router", () => ({
   useNavigate: () => fixture.navigate,
 }));
-vi.mock("@/services/auth", () => ({
+vi.mock("@/queries/auth", async (original) => ({
+  ...(await original<typeof import("@/queries/auth")>()),
   useAuthAccount: () => ({ data: null, isPending: false }),
 }));
-vi.mock("@/lib/auth/browser", () => ({
+vi.mock("@/lib/auth/client", () => ({
   authClient: { signIn: { social: fixture.signIn } },
 }));
-vi.mock("@/lib/auth/client", () => ({ resetCallerAuthentication: vi.fn() }));
+vi.mock("@/lib/auth/client/retry", () => ({ resetCallerAuthentication: vi.fn() }));
 import { useNavigation } from "@/hooks/use-navigation";
 import { signIn } from "@/components/auth-actions";
 

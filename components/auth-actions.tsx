@@ -1,17 +1,9 @@
 import { useState } from "react";
-import { Button } from "@gorth-io/primitive/custom/button";
-import { authClient } from "@/lib/auth/browser";
-import { resetCallerAuthentication } from "@/lib/auth/client";
-import { resolveInternalPath } from "@/utils/formatter";
-
-export async function signIn(returnTo: unknown = "/account") {
-  const result = await authClient.signIn.social({
-    provider: "gorth",
-    callbackURL: resolveInternalPath(returnTo),
-    errorCallbackURL: "/auth/error",
-  });
-  if (result.error) throw new Error("Unable to reach Gorth SSO");
-}
+import { Button } from "@gorth-com/primitive/custom/button";
+import { authClient } from "@/lib/auth/client";
+import { resetCallerAuthentication } from "@/lib/auth/client/retry";
+import { login as signIn } from "@/queries/auth";
+export { login as signIn } from "@/queries/auth";
 
 export function SignInButton({
   returnTo = "/account",

@@ -1,10 +1,10 @@
 import { useState, useMemo } from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import { DataTable } from "@/components/custom/data-table";
-import type { DataTableProps } from "@gorth-io/primitive/utils/interface";
+import type { DataTableProps } from "@gorth-com/primitive/utils/interface";
 import { NavIdentity } from "@/components/dashboard/nav-user";
-import { Spinner } from "@gorth-io/primitive/pattern/spinner";
-import { Button } from "@gorth-io/primitive/custom/button";
+import { Spinner } from "@gorth-com/primitive/pattern/spinner";
+import { Button } from "@gorth-com/primitive/custom/button";
 import {
   Select,
   SelectGroup,
@@ -12,8 +12,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@gorth-io/primitive/custom/select";
-import { useLibrary } from "@/services/library";
+} from "@gorth-com/primitive/custom/select";
+import { useLibrary } from "@/queries/library";
 import { webHref } from "@/utils/library";
 import type { LibraryRow, LibraryQuery } from "@/schemas/library";
 
@@ -77,11 +77,29 @@ export function LibraryTable({
       ...(collections
         ? [{ id: "count", header: "Tabs", accessorKey: "count" }]
         : []),
+      {
+        id: "details",
+        header: "Synced details",
+        cell: ({ row }) => (
+          <dl className="flex flex-col gap-1">
+            {Object.entries(row.original.details ?? {}).map(
+              ([label, value]) => (
+                <div key={label} className="flex flex-wrap gap-2">
+                  <dt>{label}</dt>
+                  <dd className="break-all text-muted-foreground">
+                    {value || "—"}
+                  </dd>
+                </div>
+              ),
+            )}
+          </dl>
+        ),
+      },
     ],
     [collections, query.data?.snapshot?.id],
   );
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <h1 className="sr-only">{query.data?.title ?? "Browser library"}</h1>
       <div className="flex flex-wrap items-center gap-3">
         <Select
@@ -93,11 +111,13 @@ export function LibraryTable({
           }}
         >
           <SelectTrigger aria-label="Snapshot" className="w-full sm:w-80">
-            <SelectValue placeholder="Latest synced snapshot" />
+            <SelectValue placeholder="Current sync / latest backup" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="latest">Latest synced snapshot</SelectItem>
+              <SelectItem value="latest">
+                Current sync / latest backup
+              </SelectItem>
               {query.data?.snapshots.map((item) => (
                 <SelectItem key={item.id} value={item.id}>
                   {item.name} · {item.deviceName}
@@ -137,12 +157,15 @@ export function LibraryTable({
         getRowId={(row) => row.id}
         nav={{
           name: query.data?.title ?? (kind === "tab" ? "Synced tab" : kind),
-          description: query.data?.snapshot
-            ? "From " +
-              query.data.snapshot.name +
-              " · " +
-              query.data.snapshot.deviceName
-            : "No synced snapshot yet. Upload a browser export to get started.",
+          description:
+            query.data?.source === "live"
+              ? "Current cloud sync · revision " + query.data.revision
+              : query.data?.snapshot
+                ? "From " +
+                  query.data.snapshot.name +
+                  " · " +
+                  query.data.snapshot.deviceName
+                : "No synced snapshot yet. Upload a browser export to get started.",
         }}
         search={{
           value: search,

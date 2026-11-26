@@ -6,7 +6,7 @@ import { browserSnapshotTable } from "@/database/schema";
 import { RequestError } from "@/lib/http/request";
 import type { SnapshotInput } from "@/schemas/sync";
 import { snapshotSelection } from "@/schemas/sync-selection";
-export async function listSnapshots(userId: string) {
+export async function rawListSnapshots(userId: string) {
   return getDatabase()
     .select(snapshotSelection)
     .from(browserSnapshotTable)
@@ -17,7 +17,7 @@ export async function listSnapshots(userId: string) {
     )
     .limit(50);
 }
-export async function saveSnapshot(userId: string, input: SnapshotInput) {
+export async function rawSaveSnapshot(userId: string, input: SnapshotInput) {
   const document = JSON.stringify(input.data);
   if (Buffer.byteLength(document) > 2 * 1024 * 1024)
     throw new RequestError(413, "Backup data must be smaller than 2 MB.");
@@ -49,7 +49,7 @@ export async function saveSnapshot(userId: string, input: SnapshotInput) {
     return snapshot;
   });
 }
-export async function getSnapshot(userId: string, id: string) {
+export async function rawGetSnapshot(userId: string, id: string) {
   const [snapshot] = await getDatabase()
     .select({ ...snapshotSelection, data: browserSnapshotTable.data })
     .from(browserSnapshotTable)
@@ -63,7 +63,7 @@ export async function getSnapshot(userId: string, id: string) {
   if (!snapshot) throw new RequestError(404, "Backup not found.");
   return snapshot;
 }
-export async function deleteSnapshot(userId: string, id: string) {
+export async function rawDeleteSnapshot(userId: string, id: string) {
   const [deleted] = await getDatabase()
     .delete(browserSnapshotTable)
     .where(

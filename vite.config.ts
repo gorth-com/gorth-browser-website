@@ -10,6 +10,7 @@ export default defineConfig({
     tanstackStart({
       srcDirectory: ".",
       start: { entry: "app/start.ts" },
+      server: { entry: "app/server.ts" },
       router: {
         entry: "app/router.tsx",
         routesDirectory: "routes",
@@ -26,7 +27,7 @@ export default defineConfig({
   envPrefix: ["VITE_PUBLIC_", "OAUTH_COOKIE_PREFIX"],
   ssr: {
     external: ["better-auth", "@better-auth/electron"],
-    noExternal: ["tailwindcss", "tw-animate-css", "@gorth-io/primitive"],
+    noExternal: ["tailwindcss", "tw-animate-css", "@gorth-com/primitive"],
   },
   resolve: {
     alias: {

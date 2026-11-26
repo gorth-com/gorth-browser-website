@@ -3,12 +3,13 @@ import { oauthCookiePrefix } from "@/utils/environment";
 import {
   AuthError,
   assertMutationOrigin,
-} from "@gorth-io/structure/modules/auth/server";
+} from "@gorth-com/structure/modules/auth/server";
 import {
   sessionSecret,
   appUrl,
   authUrl,
   oauthClientId,
+  oauthClientSecret,
   databaseUrl,
 } from "@/utils/environment";
 
@@ -16,7 +17,8 @@ export function getAuthConfig() {
   const missingVariables = Object.entries({
     VITE_PUBLIC_APP_URL: appUrl,
     VITE_PUBLIC_AUTH_URL: authUrl,
-    VITE_PUBLIC_OAUTH_CLIENT_ID: oauthClientId,
+    OAUTH_CLIENT_ID: oauthClientId,
+    OAUTH_CLIENT_SECRET: oauthClientSecret,
     SESSION_SECRET: sessionSecret,
     DATABASE_URL: databaseUrl,
     OAUTH_COOKIE_PREFIX: oauthCookiePrefix,
@@ -33,6 +35,7 @@ export function getAuthConfig() {
     !appUrl ||
     !authUrl ||
     !oauthClientId ||
+    !oauthClientSecret ||
     !sessionSecret ||
     !databaseUrl ||
     !oauthCookiePrefix ||
@@ -81,6 +84,7 @@ export function getAuthConfig() {
     origin: origin(appUrl, "VITE_PUBLIC_APP_URL"),
     ssoOrigin: origin(authUrl, "VITE_PUBLIC_AUTH_URL"),
     clientId: oauthClientId,
+    clientSecret: oauthClientSecret,
     secret: sessionSecret,
   };
 }

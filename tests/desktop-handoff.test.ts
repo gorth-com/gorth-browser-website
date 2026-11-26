@@ -5,7 +5,7 @@ import {
   startDesktopHandoff,
 } from "@/lib/auth/desktop-handoff";
 import { electronScheme } from "@/lib/auth/contract";
-import { authClient } from "@/lib/auth/browser";
+import { authClient } from "@/lib/auth/client";
 
 const code = Buffer.from(
   JSON.stringify({ identifier: "a".repeat(32), state: "B".repeat(16) }),

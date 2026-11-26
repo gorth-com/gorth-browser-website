@@ -1,5 +1,5 @@
 import "@tanstack/react-start/server-only";
-import { getUser } from "@/services/session";
+import { rawGetUser } from "@/models/user";
 import { assertSameOrigin, getAuthConfig } from "@/lib/auth/config";
 export class RequestError extends Error {
   constructor(
@@ -21,7 +21,7 @@ export async function requireUser(request: Request, mutation = false) {
       throw new RequestError(403, "Request origin is not allowed.");
     }
   }
-  const user = await getUser(mutation, request.headers);
+  const user = await rawGetUser(mutation, request.headers);
   if (!user) throw new RequestError(401, "Sign in with Gorth to continue.");
   return user;
 }

@@ -1,3 +1,5 @@
+import { createServerFn } from "@tanstack/react-start";
+import { readAppearance, themeBootstrap } from "@/utils/appearance";
 import {
   createRootRoute,
   HeadContent,
@@ -11,7 +13,12 @@ import NotFoundPage from "@/pages/not-found/index";
 import { SuspenseProgress } from "@/components/suspense-progress";
 import styles from "@/styles/globals.css?url";
 
+const getAppearance = createServerFn({ method: "GET" }).handler(async () => {
+  const { getCookie } = await import("@tanstack/react-start/server");
+  return readAppearance(getCookie);
+});
 export const Route = createRootRoute({
+  loader: async () => ({ appearance: await getAppearance() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -40,7 +47,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: Document,
   component: () => (
-    <ApplicationProvider>
+    <ApplicationProvider appearance={Route.useLoaderData().appearance}>
       <RootLayout>
         <Suspense fallback={null}>
           <SuspenseProgress />
@@ -53,16 +60,21 @@ export const Route = createRootRoute({
 });
 
 function Document({ children }: PropsWithChildren) {
+  const { appearance } = Route.useLoaderData();
   return (
     <html
       lang="en"
-      color-ground="neutral"
-      color-paint="primary"
-      color-chart="neutral"
-      {...{ wide: "contained" }}
+      color-ground={appearance.ground}
+      color-paint={appearance.paint}
+      color-chart={appearance.chart}
+      dir={appearance.direction}
+      data-theme={appearance.theme}
+      className={appearance.theme === "system" ? undefined : appearance.theme}
+      {...{ wide: appearance.width === "wide" ? "wide" : "contained" }}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <HeadContent />
       </head>
       <body className="flex min-h-svh flex-col font-sans antialiased">

@@ -10,7 +10,7 @@ import {
 } from "@/utils/environment";
 import type { DownloadOption } from "@/utils/interface";
 
-function publicDownload(value: string | undefined): string | null {
+function rawPublicDownload(value: string | undefined): string | null {
   if (!value) return null;
   try {
     const url = new URL(value);
@@ -30,7 +30,7 @@ function publicDownload(value: string | undefined): string | null {
 
 // Public downloads remain available before a release database is provisioned.
 // URLs are public GitHub release assets configured by the deployment environment.
-export function getDownloads(): DownloadOption[] {
+export function rawGetDownloads(): DownloadOption[] {
   return [
     {
       id: "macos-arm64",
@@ -39,7 +39,7 @@ export function getDownloads(): DownloadOption[] {
       label: "macOS · Apple Silicon · DMG",
       description:
         "For Macs with an Apple Silicon chip. Select the download that matches your device.",
-      url: publicDownload(downloadMacosArm64Url),
+      url: rawPublicDownload(downloadMacosArm64Url),
     },
     {
       id: "macos-x64",
@@ -48,7 +48,7 @@ export function getDownloads(): DownloadOption[] {
       label: "macOS · Intel · DMG",
       description:
         "For Intel-based Macs. Distributed as a desktop application.",
-      url: publicDownload(downloadMacosX64Url),
+      url: rawPublicDownload(downloadMacosX64Url),
     },
     {
       id: "windows-x64",
@@ -57,7 +57,7 @@ export function getDownloads(): DownloadOption[] {
       label: "Windows · EXE",
       description:
         "Squirrel installer for 64-bit Windows PCs. Recommended for personal use.",
-      url: publicDownload(downloadWindowsX64Url),
+      url: rawPublicDownload(downloadWindowsX64Url),
     },
     {
       id: "linux-x64",
@@ -66,7 +66,7 @@ export function getDownloads(): DownloadOption[] {
       label: "Linux · DEB",
       description:
         "For Debian and Ubuntu on x64.",
-      url: publicDownload(downloadLinuxX64Url),
+      url: rawPublicDownload(downloadLinuxX64Url),
     },
     {
       id: "windows-x64-msi",
@@ -74,7 +74,7 @@ export function getDownloads(): DownloadOption[] {
       architecture: "x64",
       label: "Windows · MSI",
       description: "Squirrel MSI bootstrapper for x64. Choose either EXE or MSI, not both.",
-      url: publicDownload(downloadWindowsX64MsiUrl),
+      url: rawPublicDownload(downloadWindowsX64MsiUrl),
     },
     {
       id: "linux-x64-rpm",
@@ -82,7 +82,7 @@ export function getDownloads(): DownloadOption[] {
       architecture: "x64",
       label: "Linux · RPM",
       description: "For Fedora and RPM-based distributions on x64.",
-      url: publicDownload(downloadLinuxX64RpmUrl),
+      url: rawPublicDownload(downloadLinuxX64RpmUrl),
     },
   ];
 }

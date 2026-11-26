@@ -1,6 +1,6 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { useLocation } from "@gorth-io/primitive/cores/tanstack/router";
-import { Tabs, TabsList, TabsTrigger } from "@gorth-io/primitive/custom/tabs";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { useLocation } from "@gorth-com/primitive/cores/tanstack/router";
+import { Tabs, TabsList, TabsTrigger } from "@gorth-com/primitive/custom/tabs";
 import { accountNavigation } from "@/utils/constant";
 
 export function AccountNavigation() {

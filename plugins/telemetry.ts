@@ -1,7 +1,7 @@
-import { definePlugin } from "nitro"
-import { registerVercelTelemetry } from "@gorth-io/principle/configs/vercel"
-import { vercelTelemetryEnabled } from "@/utils/environment"
+import { definePlugin } from "nitro";
+import { registerVercelTelemetry } from "@gorth-com/principle/configs/vercel";
+import { vercelTelemetryEnabled } from "@/utils/environment";
 
 export default definePlugin(() => {
-  registerVercelTelemetry("gorth-browser-website", vercelTelemetryEnabled)
-})
+  registerVercelTelemetry("gorth-browser-website", vercelTelemetryEnabled);
+});

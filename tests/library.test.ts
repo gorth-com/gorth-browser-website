@@ -3,12 +3,13 @@ import { libraryQuerySchema } from "@/schemas/library";
 import { syncDataSchema } from "@/schemas/sync";
 import { projectLibrary, webHref } from "@/utils/library";
 vi.mock("@tanstack/react-start/server-only", () => ({}));
-const store = vi.hoisted(() => ({ list: vi.fn(), get: vi.fn() }));
-vi.mock("@/services/sync-store", () => ({
-  listSnapshots: store.list,
-  getSnapshot: store.get,
+const store = vi.hoisted(() => ({ list: vi.fn(), get: vi.fn(), live: vi.fn() }));
+vi.mock("@/models/browser-sync", async (original) => ({ ...await original<typeof import("@/models/browser-sync")>(), rawReadSyncState: store.live }));
+vi.mock("@/models/browser-snapshot", () => ({
+  rawListSnapshots: store.list,
+  rawGetSnapshot: store.get,
 }));
-import { getLibrary } from "@/services/library-store";
+import { rawGetLibrary } from "@/services/library-store";
 
 const data = syncDataSchema.parse({
   tabs: [
@@ -41,8 +42,30 @@ const summary = {
 };
 beforeEach(() => {
   vi.resetAllMocks();
+  store.live.mockResolvedValue(null);
   store.list.mockResolvedValue([summary]);
   store.get.mockResolvedValue({ ...summary, data });
+});
+it("exposes synced tab flags and collection metadata", () => {
+  const tabs = projectLibrary(data, { kind: "tab" })!;
+  expect(tabs.items[0].details).toMatchObject({ ID: "a", Pinned: "false", Muted: "false" });
+  expect(projectLibrary(data, { kind: "group" })!.items[0].details).toMatchObject({ Mode: "normal", "Tab IDs": "b, a" });
+  expect(projectLibrary(data, { kind: "workspace" })!.items[0].details).toMatchObject({ "Group IDs": "g" });
+});
+it("shows stored appearance without inventing missing preferences", () => {
+  expect(projectLibrary(data, { kind: "preferences" })!.items).toEqual([]);
+  const synced = syncDataSchema.parse({ ...data, preferences: { theme: "dark", verticalTabs: false } });
+  expect(projectLibrary(synced, { kind: "preferences" })!.items).toEqual([
+    { id: "theme", title: "theme", url: "", description: "dark" },
+    { id: "verticalTabs", title: "verticalTabs", url: "", description: "false" },
+  ]);
+});
+it("prefers live sync over backups when no snapshot is selected", async () => {
+  store.live.mockResolvedValue({ revision: 1, records: [{ kind: "bookmarks", id: "live", value: { id: "live", title: "Live", url: "https://example.com" }, changedAt: 1, operationId: "10000000-0000-4000-a000-000000000001" }] });
+  const result = await rawGetLibrary("user", libraryQuerySchema.parse({ kind: "bookmark" }));
+  expect(result.items.map((item) => item.id)).toEqual(["live"]);
+  expect(result.snapshot).toBeNull();
+  expect(store.get).not.toHaveBeenCalled();
 });
 it("unions direct and grouped workspace tabs without duplicates, preserving tab order", () => {
   expect(
@@ -94,7 +117,7 @@ it("drops unsupported icon metadata without dropping a valid backup", () => {
 });
 it("bounds pagination and filters before slicing", async () => {
   expect(libraryQuerySchema.safeParse({ limit: 101 }).success).toBe(false);
-  const response = await getLibrary(
+  const response = await rawGetLibrary(
     "owner",
     libraryQuerySchema.parse({ search: "beta", page: 0, limit: 1 }),
   );
@@ -111,7 +134,7 @@ it("bounds pagination and filters before slicing", async () => {
 it("keeps explicit snapshot selection owner-scoped and propagates missing snapshots", async () => {
   store.get.mockRejectedValue(new Error("Backup not found"));
   await expect(
-    getLibrary(
+    rawGetLibrary(
       "other-owner",
       libraryQuerySchema.parse({ snapshot: summary.id }),
     ),
@@ -120,14 +143,14 @@ it("keeps explicit snapshot selection owner-scoped and propagates missing snapsh
 });
 it("returns an empty state without querying a nonexistent snapshot", async () => {
   store.list.mockResolvedValue([]);
-  expect(await getLibrary("owner", libraryQuerySchema.parse({}))).toMatchObject(
+  expect(await rawGetLibrary("owner", libraryQuerySchema.parse({}))).toMatchObject(
     { items: [], total: 0, snapshot: null },
   );
   expect(store.get).not.toHaveBeenCalled();
 });
 it("rejects a collection absent from the chosen snapshot", async () => {
   await expect(
-    getLibrary(
+    rawGetLibrary(
       "owner",
       libraryQuerySchema.parse({ kind: "workspace", id: "absent" }),
     ),

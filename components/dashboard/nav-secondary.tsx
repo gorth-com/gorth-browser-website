@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 
 import {
   SidebarGroup,
@@ -7,8 +7,8 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@gorth-io/primitive/custom/sidebar";
-import { NavMainItem } from "@gorth-io/primitive/utils/interface";
+} from "@gorth-com/primitive/custom/sidebar";
+import { NavMainItem } from "@gorth-com/primitive/utils/interface";
 
 interface NavCoreProps extends React.ComponentPropsWithoutRef<
   typeof SidebarGroup

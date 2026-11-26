@@ -1,6 +1,6 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { Button } from "@gorth-io/primitive/custom/button";
-import { ShieldAlert } from "@gorth-io/primitive/cores/lucide";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { Button } from "@gorth-com/primitive/custom/button";
+import { ShieldAlert } from "@gorth-com/primitive/cores/lucide";
 import { Wrapper } from "@/layouts/wrapper";
 import { SignInButton } from "@/components/auth-actions";
 import {
@@ -10,7 +10,7 @@ import {
   EmptyDescription,
   EmptyMedia,
   EmptyContent,
-} from "@gorth-io/primitive/default/empty";
+} from "@gorth-com/primitive/default/empty";
 
 export default function AuthErrorPage() {
   return (

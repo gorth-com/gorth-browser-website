@@ -1,14 +1,14 @@
-import { useNavigate } from "@gorth-io/primitive/cores/tanstack/router";
+import { useNavigate } from "@gorth-com/primitive/cores/tanstack/router";
 import { resolveInternalPath } from "@/utils/formatter";
 
 import type {
   AuthSidebarProps,
   UserProps,
-} from "@gorth-io/primitive/utils/interface";
-import { toast } from "@gorth-io/primitive/custom/toast";
-import { useAuthAccount } from "@/services/auth";
-import { authClient } from "@/lib/auth/browser";
-import { resetCallerAuthentication } from "@/lib/auth/client";
+} from "@gorth-com/primitive/utils/interface";
+import { toast } from "@gorth-com/primitive/custom/toast";
+import { useAuthAccount } from "@/queries/auth";
+import { authClient } from "@/lib/auth/client";
+import { resetCallerAuthentication } from "@/lib/auth/client/retry";
 
 export function useNavigation(): { user: UserProps; auth: AuthSidebarProps } {
   const navigate = useNavigate();

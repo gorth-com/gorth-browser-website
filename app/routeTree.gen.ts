@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './../routes/index'
 import { Route as AccountRouteRouteImport } from './../routes/account/route'
 import { Route as GroupRouteRouteImport } from './../routes/group/route'
 import { Route as RobotsDottxtRouteImport } from './../routes/robots[.]txt'
+import { Route as SettingsRouteRouteImport } from './../routes/settings/route'
 import { Route as SitemapDotxmlRouteImport } from './../routes/sitemap[.]xml'
 import { Route as WorkspaceRouteRouteImport } from './../routes/workspace/route'
 import { Route as AccountIndexRouteImport } from './../routes/account/index'
@@ -20,6 +21,7 @@ import { Route as AuthIndexRouteImport } from './../routes/auth/index'
 import { Route as AuthSplatRouteImport } from './../routes/auth/$'
 import { Route as DownloadIndexRouteImport } from './../routes/download/index'
 import { Route as HealthIndexRouteImport } from './../routes/health/index'
+import { Route as SettingsIndexRouteImport } from './../routes/settings/index'
 import { Route as SyncIndexRouteImport } from './../routes/sync/index'
 import { Route as SyncSplatRouteImport } from './../routes/sync/$'
 import { Route as AccountBookmarkIndexRouteImport } from './../routes/account/bookmark/index'
@@ -30,10 +32,12 @@ import { Route as AuthBackchannelLogoutIndexRouteImport } from './../routes/auth
 import { Route as AuthDesktopIndexRouteImport } from './../routes/auth/desktop/index'
 import { Route as AuthErrorIndexRouteImport } from './../routes/auth/error/index'
 import { Route as AuthSignInIndexRouteImport } from './../routes/auth/sign-in/index'
+import { Route as AuthSignUpIndexRouteImport } from './../routes/auth/sign-up/index'
 import { Route as DownloadCatalogIndexRouteImport } from './../routes/download/catalog/index'
 import { Route as GroupIdIndexRouteImport } from './../routes/group/$id/index'
 import { Route as SyncFileIndexRouteImport } from './../routes/sync/file/index'
 import { Route as SyncLibraryIndexRouteImport } from './../routes/sync/library/index'
+import { Route as SyncStateIndexRouteImport } from './../routes/sync/state/index'
 import { Route as WorkspaceIdIndexRouteImport } from './../routes/workspace/$id/index'
 import { Route as AuthDesktopCompleteIndexRouteImport } from './../routes/auth/desktop/complete/index'
 
@@ -55,6 +59,11 @@ const GroupRouteRoute = GroupRouteRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRouteRoute = SettingsRouteRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -91,6 +100,11 @@ const HealthIndexRoute = HealthIndexRouteImport.update({
   id: '/health/',
   path: '/health/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsIndexRoute = SettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SettingsRouteRoute,
 } as any)
 const SyncIndexRoute = SyncIndexRouteImport.update({
   id: '/sync/',
@@ -143,6 +157,11 @@ const AuthSignInIndexRoute = AuthSignInIndexRouteImport.update({
   path: '/auth/sign-in/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthSignUpIndexRoute = AuthSignUpIndexRouteImport.update({
+  id: '/auth/sign-up/',
+  path: '/auth/sign-up/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DownloadCatalogIndexRoute = DownloadCatalogIndexRouteImport.update({
   id: '/download/catalog/',
   path: '/download/catalog/',
@@ -163,6 +182,11 @@ const SyncLibraryIndexRoute = SyncLibraryIndexRouteImport.update({
   path: '/sync/library/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SyncStateIndexRoute = SyncStateIndexRouteImport.update({
+  id: '/sync/state/',
+  path: '/sync/state/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkspaceIdIndexRoute = WorkspaceIdIndexRouteImport.update({
   id: '/$id/',
   path: '/$id/',
@@ -179,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRouteRouteWithChildren
   '/group': typeof GroupRouteRouteWithChildren
+  '/settings': typeof SettingsRouteRouteWithChildren
   '/workspace': typeof WorkspaceRouteRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -188,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/auth/': typeof AuthIndexRoute
   '/download/': typeof DownloadIndexRoute
   '/health/': typeof HealthIndexRoute
+  '/settings/': typeof SettingsIndexRoute
   '/sync/': typeof SyncIndexRoute
   '/account/bookmark/': typeof AccountBookmarkIndexRoute
   '/account/group/': typeof AccountGroupIndexRoute
@@ -197,10 +223,12 @@ export interface FileRoutesByFullPath {
   '/auth/desktop/': typeof AuthDesktopIndexRoute
   '/auth/error/': typeof AuthErrorIndexRoute
   '/auth/sign-in/': typeof AuthSignInIndexRoute
+  '/auth/sign-up/': typeof AuthSignUpIndexRoute
   '/download/catalog/': typeof DownloadCatalogIndexRoute
   '/group/$id/': typeof GroupIdIndexRoute
   '/sync/file/': typeof SyncFileIndexRoute
   '/sync/library/': typeof SyncLibraryIndexRoute
+  '/sync/state/': typeof SyncStateIndexRoute
   '/workspace/$id/': typeof WorkspaceIdIndexRoute
   '/auth/desktop/complete/': typeof AuthDesktopCompleteIndexRoute
 }
@@ -216,6 +244,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthIndexRoute
   '/download': typeof DownloadIndexRoute
   '/health': typeof HealthIndexRoute
+  '/settings': typeof SettingsIndexRoute
   '/sync': typeof SyncIndexRoute
   '/account/bookmark': typeof AccountBookmarkIndexRoute
   '/account/group': typeof AccountGroupIndexRoute
@@ -225,10 +254,12 @@ export interface FileRoutesByTo {
   '/auth/desktop': typeof AuthDesktopIndexRoute
   '/auth/error': typeof AuthErrorIndexRoute
   '/auth/sign-in': typeof AuthSignInIndexRoute
+  '/auth/sign-up': typeof AuthSignUpIndexRoute
   '/download/catalog': typeof DownloadCatalogIndexRoute
   '/group/$id': typeof GroupIdIndexRoute
   '/sync/file': typeof SyncFileIndexRoute
   '/sync/library': typeof SyncLibraryIndexRoute
+  '/sync/state': typeof SyncStateIndexRoute
   '/workspace/$id': typeof WorkspaceIdIndexRoute
   '/auth/desktop/complete': typeof AuthDesktopCompleteIndexRoute
 }
@@ -237,6 +268,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRouteRouteWithChildren
   '/group': typeof GroupRouteRouteWithChildren
+  '/settings': typeof SettingsRouteRouteWithChildren
   '/workspace': typeof WorkspaceRouteRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -246,6 +278,7 @@ export interface FileRoutesById {
   '/auth/': typeof AuthIndexRoute
   '/download/': typeof DownloadIndexRoute
   '/health/': typeof HealthIndexRoute
+  '/settings/': typeof SettingsIndexRoute
   '/sync/': typeof SyncIndexRoute
   '/account/bookmark/': typeof AccountBookmarkIndexRoute
   '/account/group/': typeof AccountGroupIndexRoute
@@ -255,10 +288,12 @@ export interface FileRoutesById {
   '/auth/desktop/': typeof AuthDesktopIndexRoute
   '/auth/error/': typeof AuthErrorIndexRoute
   '/auth/sign-in/': typeof AuthSignInIndexRoute
+  '/auth/sign-up/': typeof AuthSignUpIndexRoute
   '/download/catalog/': typeof DownloadCatalogIndexRoute
   '/group/$id/': typeof GroupIdIndexRoute
   '/sync/file/': typeof SyncFileIndexRoute
   '/sync/library/': typeof SyncLibraryIndexRoute
+  '/sync/state/': typeof SyncStateIndexRoute
   '/workspace/$id/': typeof WorkspaceIdIndexRoute
   '/auth/desktop/complete/': typeof AuthDesktopCompleteIndexRoute
 }
@@ -268,6 +303,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/group'
+    | '/settings'
     | '/workspace'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -277,6 +313,7 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/download/'
     | '/health/'
+    | '/settings/'
     | '/sync/'
     | '/account/bookmark/'
     | '/account/group/'
@@ -286,10 +323,12 @@ export interface FileRouteTypes {
     | '/auth/desktop/'
     | '/auth/error/'
     | '/auth/sign-in/'
+    | '/auth/sign-up/'
     | '/download/catalog/'
     | '/group/$id/'
     | '/sync/file/'
     | '/sync/library/'
+    | '/sync/state/'
     | '/workspace/$id/'
     | '/auth/desktop/complete/'
   fileRoutesByTo: FileRoutesByTo
@@ -305,6 +344,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/download'
     | '/health'
+    | '/settings'
     | '/sync'
     | '/account/bookmark'
     | '/account/group'
@@ -314,10 +354,12 @@ export interface FileRouteTypes {
     | '/auth/desktop'
     | '/auth/error'
     | '/auth/sign-in'
+    | '/auth/sign-up'
     | '/download/catalog'
     | '/group/$id'
     | '/sync/file'
     | '/sync/library'
+    | '/sync/state'
     | '/workspace/$id'
     | '/auth/desktop/complete'
   id:
@@ -325,6 +367,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/group'
+    | '/settings'
     | '/workspace'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -334,6 +377,7 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/download/'
     | '/health/'
+    | '/settings/'
     | '/sync/'
     | '/account/bookmark/'
     | '/account/group/'
@@ -343,10 +387,12 @@ export interface FileRouteTypes {
     | '/auth/desktop/'
     | '/auth/error/'
     | '/auth/sign-in/'
+    | '/auth/sign-up/'
     | '/download/catalog/'
     | '/group/$id/'
     | '/sync/file/'
     | '/sync/library/'
+    | '/sync/state/'
     | '/workspace/$id/'
     | '/auth/desktop/complete/'
   fileRoutesById: FileRoutesById
@@ -355,6 +401,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRouteRoute: typeof AccountRouteRouteWithChildren
   GroupRouteRoute: typeof GroupRouteRouteWithChildren
+  SettingsRouteRoute: typeof SettingsRouteRouteWithChildren
   WorkspaceRouteRoute: typeof WorkspaceRouteRouteWithChildren
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -368,9 +415,11 @@ export interface RootRouteChildren {
   AuthDesktopIndexRoute: typeof AuthDesktopIndexRoute
   AuthErrorIndexRoute: typeof AuthErrorIndexRoute
   AuthSignInIndexRoute: typeof AuthSignInIndexRoute
+  AuthSignUpIndexRoute: typeof AuthSignUpIndexRoute
   DownloadCatalogIndexRoute: typeof DownloadCatalogIndexRoute
   SyncFileIndexRoute: typeof SyncFileIndexRoute
   SyncLibraryIndexRoute: typeof SyncLibraryIndexRoute
+  SyncStateIndexRoute: typeof SyncStateIndexRoute
   AuthDesktopCompleteIndexRoute: typeof AuthDesktopCompleteIndexRoute
 }
 
@@ -402,6 +451,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -452,6 +508,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/health/'
       preLoaderRoute: typeof HealthIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/settings/': {
+      id: '/settings/'
+      path: '/'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof SettingsIndexRouteImport
+      parentRoute: typeof SettingsRouteRoute
     }
     '/sync/': {
       id: '/sync/'
@@ -523,6 +586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignInIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/sign-up/': {
+      id: '/auth/sign-up/'
+      path: '/auth/sign-up'
+      fullPath: '/auth/sign-up/'
+      preLoaderRoute: typeof AuthSignUpIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/download/catalog/': {
       id: '/download/catalog/'
       path: '/download/catalog'
@@ -549,6 +619,13 @@ declare module '@tanstack/react-router' {
       path: '/sync/library'
       fullPath: '/sync/library/'
       preLoaderRoute: typeof SyncLibraryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sync/state/': {
+      id: '/sync/state/'
+      path: '/sync/state'
+      fullPath: '/sync/state/'
+      preLoaderRoute: typeof SyncStateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace/$id/': {
@@ -600,6 +677,18 @@ const GroupRouteRouteWithChildren = GroupRouteRoute._addFileChildren(
   GroupRouteRouteChildren,
 )
 
+interface SettingsRouteRouteChildren {
+  SettingsIndexRoute: typeof SettingsIndexRoute
+}
+
+const SettingsRouteRouteChildren: SettingsRouteRouteChildren = {
+  SettingsIndexRoute: SettingsIndexRoute,
+}
+
+const SettingsRouteRouteWithChildren = SettingsRouteRoute._addFileChildren(
+  SettingsRouteRouteChildren,
+)
+
 interface WorkspaceRouteRouteChildren {
   WorkspaceIdIndexRoute: typeof WorkspaceIdIndexRoute
 }
@@ -616,6 +705,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRouteRoute: AccountRouteRouteWithChildren,
   GroupRouteRoute: GroupRouteRouteWithChildren,
+  SettingsRouteRoute: SettingsRouteRouteWithChildren,
   WorkspaceRouteRoute: WorkspaceRouteRouteWithChildren,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -629,9 +719,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthDesktopIndexRoute: AuthDesktopIndexRoute,
   AuthErrorIndexRoute: AuthErrorIndexRoute,
   AuthSignInIndexRoute: AuthSignInIndexRoute,
+  AuthSignUpIndexRoute: AuthSignUpIndexRoute,
   DownloadCatalogIndexRoute: DownloadCatalogIndexRoute,
   SyncFileIndexRoute: SyncFileIndexRoute,
   SyncLibraryIndexRoute: SyncLibraryIndexRoute,
+  SyncStateIndexRoute: SyncStateIndexRoute,
   AuthDesktopCompleteIndexRoute: AuthDesktopCompleteIndexRoute,
 }
 export const routeTree = rootRouteImport

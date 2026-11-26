@@ -1,5 +1,5 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { Button } from "@gorth-io/primitive/custom/button";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { Button } from "@gorth-com/primitive/custom/button";
 import { Wrapper } from "@/layouts/wrapper";
 import {
   Empty,
@@ -7,7 +7,7 @@ import {
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
-} from "@gorth-io/primitive/default/empty";
+} from "@gorth-com/primitive/default/empty";
 
 export default function NotFound() {
   return (

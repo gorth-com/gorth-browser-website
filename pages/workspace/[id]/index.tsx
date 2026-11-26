@@ -1,4 +1,7 @@
-import { useLocation, useParams } from "@gorth-io/primitive/cores/tanstack/router";
+import {
+  useLocation,
+  useParams,
+} from "@gorth-com/primitive/cores/tanstack/router";
 import { LibraryTable } from "@/components/library-table";
 export default function Page() {
   const { id } = useParams({ strict: false });

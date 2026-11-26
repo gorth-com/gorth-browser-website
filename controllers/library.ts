@@ -1,8 +1,8 @@
 import "@tanstack/react-start/server-only";
 import type { ServerRequest } from "@/types/http";
 import { libraryQuerySchema } from "@/schemas/library";
-import { getLibrary as getLibraryServices } from "@/services/library-store";
-export async function getLibrary(event: ServerRequest) {
+import { rawGetLibrary as getLibraryServices } from "@/services/library-store";
+export async function actGetLibrary(event: ServerRequest) {
   const query = libraryQuerySchema.parse(
     Object.fromEntries(new URL(event.request.url).searchParams),
   );

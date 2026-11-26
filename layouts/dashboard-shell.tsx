@@ -1,48 +1,64 @@
+import { useAppearance } from "@/providers/application";
 import type { ReactNode } from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { useLocation } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { useLocation } from "@gorth-com/primitive/cores/tanstack/router";
 import { AppSidebar } from "@/components/dashboard/app-sidebar";
 import { Header } from "@/layouts/header";
 import {
   SidebarProvider,
   SidebarInset,
   SidebarTrigger,
-} from "@gorth-io/primitive/custom/sidebar";
+} from "@gorth-com/primitive/custom/sidebar";
 import { useNavigation } from "@/hooks/use-navigation";
 import {
   dashboardNavigation,
+  settingsNavigation,
+  dashboardSecondaryNavigation,
   headerNavigation,
+  navDropdown,
+  navSignal,
   product,
 } from "@/utils/constant";
 import { Footer } from "@/layouts/website-footer";
 import { AppBrand } from "@/components/app-brand";
 
-export function DashboardShell({ children }: { children: ReactNode }) {
+export function DashboardShell({
+  children,
+  section = "account",
+}: {
+  children: ReactNode;
+  section?: "account" | "settings";
+}) {
+  const appearance = useAppearance();
   const pathname = useLocation({ select: (location) => location.pathname });
   const { user, auth } = useNavigation();
-  const navMain = dashboardNavigation.map((item) => ({
+  const navMain = (
+    section === "settings" ? settingsNavigation : dashboardNavigation
+  ).map((item) => ({
     ...item,
     isActive:
       pathname === item.url ||
       (item.url !== "/account" && pathname.startsWith(item.url + "/")),
   }));
   const title =
+    (section === "settings" ? "Settings" : undefined) ??
     navMain.find((item) => item.isActive)?.title ??
+    dashboardSecondaryNavigation.find((item) => item.url === pathname)?.title ??
     (pathname.startsWith("/group/")
       ? "Tab group"
       : pathname.startsWith("/workspace/")
         ? "Workspace"
         : "Dashboard");
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={appearance.sidebarOpen}>
       <AppSidebar
         data={{
           user,
           brand: { name: product.name, logo: "/icon.svg" },
           navMain,
-          navSecondary: [],
-          navDropdown: headerNavigation.main,
-          navSignal: headerNavigation.secondary,
+          navSecondary: dashboardSecondaryNavigation,
+          navDropdown,
+          navSignal,
           projects: [],
         }}
         auth={auth}

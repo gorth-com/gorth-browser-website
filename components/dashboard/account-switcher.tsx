@@ -1,4 +1,4 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 
 import { useEffect, useState, type ComponentProps } from "react";
 import {
@@ -10,14 +10,14 @@ import {
   Loader2,
   UserPlus,
   LogOut,
-} from "@gorth-io/primitive/cores/lucide";
+} from "@gorth-com/primitive/cores/lucide";
 import {
   NavIdentity,
   NavAccount,
   NavDropdownItem,
   NavUser as PrimitiveNavUser,
 } from "@/components/dashboard/nav-user";
-import { Button } from "@gorth-io/primitive/custom/button";
+import { Button } from "@gorth-com/primitive/custom/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,12 +25,12 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth-io/primitive/custom/dropdown";
+} from "@gorth-com/primitive/custom/dropdown";
 import {
   SidebarMenu,
   SidebarMenuItem,
   useSidebar,
-} from "@gorth-io/primitive/custom/sidebar";
+} from "@gorth-com/primitive/custom/sidebar";
 
 export interface AccountSwitcherProps
   extends ComponentProps<typeof PrimitiveNavUser>, AccountSwitcherItemsProps {

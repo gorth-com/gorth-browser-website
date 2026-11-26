@@ -10,11 +10,11 @@ import {
   exportJWK,
   generateKeyPair,
   SignJWT,
-} from "@gorth-io/structure/cores/jose";
+} from "@gorth-com/structure/cores/jose";
 import { gorthProvider, validateGorthUser } from "@/lib/auth/provider";
 
-const serverFixture = vi.hoisted(() => ({ getAuth: vi.fn() }));
-vi.mock("@/lib/auth/server", () => ({ getAuth: serverFixture.getAuth }));
+const serverFixture = vi.hoisted(() => ({ server: vi.fn() }));
+vi.mock("@/lib/auth/server", () => ({ get authServer() { return serverFixture.server(); } }));
 import { createTestApi as createAuthRoutes } from "./server-api";
 const authRoutes = createAuthRoutes();
 
@@ -23,6 +23,7 @@ let sso = "";
 let issuer = "";
 let ssoServer: Server | undefined;
 const clientId = "gorth-test-website";
+const clientSecret = "test-only-client-secret";
 let auth: ReturnType<typeof fixture>;
 let nonce = "";
 let subject = "sso-sub-first";
@@ -47,7 +48,7 @@ function fixture() {
       cookiePrefix: "gorth",
     },
     plugins: [
-      gorthProvider(sso, clientId),
+      gorthProvider(sso, clientId, clientSecret),
       electron({
         clientID: electronClientId,
         cookiePrefix: "gorth",
@@ -173,8 +174,16 @@ beforeEach(async () => {
       const body = new URLSearchParams(
         input instanceof Request ? await input.text() : String(init?.body),
       );
-      expect(body.get("client_id")).toBe(clientId);
-      expect(body.get("code_verifier")).toBeTruthy();
+      const headers =
+        input instanceof Request ? input.headers : new Headers(init?.headers);
+      expect(headers.get("authorization")).toBe(
+        "Basic " +
+          Buffer.from(clientId + ":" + clientSecret).toString("base64"),
+      );
+      expect(body.get("client_id")).toBeNull();
+      if (body.get("grant_type") === "refresh_token") {
+        expect(body.get("refresh_token")).toBe("fixture-refresh");
+      } else expect(body.get("code_verifier")).toBeTruthy();
       expect(body.get("client_secret")).toBeNull();
       let idToken = await new SignJWT({
         nonce: badNonce ? "wrong-nonce" : nonce,
@@ -207,7 +216,7 @@ beforeEach(async () => {
   server.all("/**", (event) => ssoHandler(event.req));
   ssoServer.on("request", toNodeHandler(server));
   auth = fixture();
-  serverFixture.getAuth.mockImplementation(() => auth);
+  serverFixture.server.mockImplementation(() => auth);
   await auth.$context;
 });
 afterEach(async () => {
@@ -221,6 +230,21 @@ afterEach(async () => {
 });
 
 describe("native Gorth Generic OAuth", () => {
+  it("uses Basic for native refresh as well as authorization code exchange", async () => {
+    await finish(await start());
+    const headers = new Headers({
+      cookie: [...cookies]
+        .map(([name, value]) => name + "=" + value)
+        .join("; "),
+    });
+    const session = await current();
+    const [account] = await (
+      await auth.$context
+    ).internalAdapter.findAccounts(session.user.id);
+    await auth.api.refreshToken({ headers, body: { accountId: account.id } });
+    expect(tokenCalls).toBe(2);
+    expect((await current()).user.externalUserId).toBe(subject);
+  });
   it("rejects provisioning from a non-OAuth source, even if credential signup were enabled later", async () => {
     const result = await validateGorthUser(
       {

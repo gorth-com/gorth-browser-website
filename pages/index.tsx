@@ -1,18 +1,18 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import {
   ArrowDownToLine,
   ArrowRight,
   Check,
-} from "@gorth-io/primitive/cores/lucide";
-import { Badge } from "@gorth-io/primitive/custom/badge";
-import { Button } from "@gorth-io/primitive/custom/button";
+} from "@gorth-com/primitive/cores/lucide";
+import { Badge } from "@gorth-com/primitive/custom/badge";
+import { Button } from "@gorth-com/primitive/custom/button";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardDescription,
-} from "@gorth-io/primitive/default/card";
+} from "@gorth-com/primitive/default/card";
 import { Wrapper } from "@/layouts/wrapper";
 import { ProductPreview } from "@/components/product-preview";
 import { AppBrand } from "@/components/app-brand";

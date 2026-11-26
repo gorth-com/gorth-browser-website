@@ -1,17 +1,17 @@
 import React, { JSX } from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@gorth-io/primitive/custom/tooltip";
-import { cn } from "@gorth-io/primitive/cores/cn";
-import { formatUserInitials } from "@gorth-io/primitive/utils/formatter";
+} from "@gorth-com/primitive/custom/tooltip";
+import { cn } from "@gorth-com/primitive/cores/cn";
+import { formatUserInitials } from "@gorth-com/primitive/utils/formatter";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@gorth-io/primitive/custom/avatar";
+} from "@gorth-com/primitive/custom/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,14 +20,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@gorth-io/primitive/custom/dropdown";
+} from "@gorth-com/primitive/custom/dropdown";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@gorth-io/primitive/custom/sidebar";
-import { Button } from "@gorth-io/primitive/custom/button";
+} from "@gorth-com/primitive/custom/sidebar";
+import { Button } from "@gorth-com/primitive/custom/button";
 import {
   BadgeCheck,
   Bell,
@@ -36,14 +36,14 @@ import {
   LogOut,
   Sparkles,
   LucideIcon,
-} from "@gorth-io/primitive/cores/lucide";
+} from "@gorth-com/primitive/cores/lucide";
 
 import type {
   AppSidebarUserProps,
   AuthSidebarProps,
   NavDropdown,
   UserProps,
-} from "@gorth-io/primitive/utils/interface";
+} from "@gorth-com/primitive/utils/interface";
 
 export function NavUserX({ user }: { user: UserProps }) {
   const { isMobile } = useSidebar();
@@ -159,7 +159,11 @@ export function NavUserDropdown({
                     icon={item.icon}
                     title={item.title}
                     action={
-                      isSignIn ? auth.login : isSignUp ? auth.register : undefined
+                      isSignIn
+                        ? auth.login
+                        : isSignUp
+                          ? auth.register
+                          : undefined
                     }
                     link={!isSignIn && !isSignUp ? item.url : undefined}
                   />

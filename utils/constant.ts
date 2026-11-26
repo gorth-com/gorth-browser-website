@@ -10,16 +10,20 @@ import {
   MessageCircle,
   Play,
   Home,
+  Settings,
+  LayoutDashboard,
   Download,
   UserRound,
   LogIn,
+  KeySquare,
+  Bolt,
   Archive,
   Globe,
   Zap,
   Layers,
   ShieldCheck,
   Sparkles,
-} from "@gorth-io/primitive/cores/lucide";
+} from "@gorth-com/primitive/cores/lucide";
 
 export const downloadPlatformIcons = {
   macos: Apple,
@@ -35,16 +39,36 @@ export const dashboardNavigation = [
   { title: "Workspace", url: "/account/workspace", icon: PanelsTopLeft },
   { title: "Backup", url: "/account/sync", icon: Archive },
 ];
+export const settingsNavigation = [
+  { title: "General", url: "/settings", icon: Settings },
+];
+export const dashboardSecondaryNavigation = [
+  { title: "Home", url: "/", icon: Home },
+  { title: "Dashboard", url: "/account", icon: LayoutDashboard },
+  { title: "Settings", url: "/settings", icon: Settings },
+  { title: "Download", url: "/download", icon: Download },
+];
+
 export const accountNavigation = [
   { title: "Overview", url: "/account" },
   { title: "Browser backups", url: "/account/sync" },
 ];
+export const navDropdown = [
+  {
+    title: "Dashboard",
+    url: "/account",
+    icon: LayoutDashboard,
+    isActive: false,
+  },
+  { title: "Settings", url: "/settings", icon: Bolt, isActive: false },
+];
+export const navSignal = [
+  { title: "Sign In", url: "/auth/sign-in", icon: LogIn },
+  { title: "Sign Up", url: "/auth/sign-up", icon: KeySquare },
+];
 export const headerNavigation = {
-  main: [
-    { title: "Account", url: "/account", icon: UserRound },
-    { title: "Browser backups", url: "/account/sync", icon: Archive },
-  ],
-  secondary: [{ title: "Sign in", url: "/auth/sign-in", icon: LogIn }],
+  main: navDropdown,
+  secondary: navSignal,
   navigation: [
     { title: "Home", url: "/", icon: Home },
     { title: "Features", url: "/#features", icon: Globe },

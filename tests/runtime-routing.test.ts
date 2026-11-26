@@ -27,7 +27,7 @@ describe("same-origin React/Nitro routing", () => {
       "/",
       "/download",
       "/account",
-      "/account/settings",
+      "/settings",
       "/assets/missing.js",
     ])
       expect(isBackendPath(path)).toBe(false);

@@ -16,7 +16,8 @@ const environment = {
   NODE_ENV: "production",
   VITE_PUBLIC_APP_URL: "http://localhost",
   VITE_PUBLIC_AUTH_URL: "http://localhost",
-  VITE_PUBLIC_OAUTH_CLIENT_ID: "nitro-test",
+  OAUTH_CLIENT_ID: "nitro-test",
+  OAUTH_CLIENT_SECRET: "nitro-test-client-secret",
   SESSION_SECRET: "nitro-test-session-secret-at-least-32-characters",
   DATABASE_URL: "",
   OAUTH_COOKIE_PREFIX: "nitro-test",
@@ -191,7 +192,8 @@ it("builds a Nitro Vercel Web entry preserving raw request bodies and keep-alive
       "utf8",
     ),
   );
-  expect(configuration.runtime).toBe("nodejs24.x");
+  const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  expect(configuration.runtime).toBe("nodejs" + manifest.engines.node);
   expect(configuration.shouldAddHelpers).toBe(false);
   const routes = JSON.parse(
     await readFile(path.join(vercel, "config.json"), "utf8"),

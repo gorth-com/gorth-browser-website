@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { Menu } from "@gorth-io/primitive/cores/lucide";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { Menu } from "@gorth-com/primitive/cores/lucide";
 
 import { NavUser } from "@/components/dashboard/nav-user";
-import { Button } from "@gorth-io/primitive/custom/button";
-import { Customizer } from "@gorth-io/primitive/element/customizer";
-import { ModeSwitcher } from "@gorth-io/primitive/element/mode-toggle";
+import { Button } from "@gorth-com/primitive/custom/button";
+import { Customizer } from "@gorth-com/primitive/element/customizer";
+import { ModeSwitcher } from "@gorth-com/primitive/element/mode-toggle";
 import { Shortcut } from "@/components/element/shortcut";
 import {
   NavigationMenu,
@@ -13,17 +13,17 @@ import {
   NavigationMenuItem,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@gorth-io/primitive/default/navigation-menu";
+} from "@gorth-com/primitive/default/navigation-menu";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@gorth-io/primitive/default/sheet";
-import { cn } from "@gorth-io/primitive/cores/cn";
-import { HeaderProps, NavMainItem } from "@gorth-io/primitive/utils/interface";
-import { useLayout } from "@gorth-io/primitive/providers/layout";
+} from "@gorth-com/primitive/default/sheet";
+import { cn } from "@gorth-com/primitive/cores/cn";
+import { HeaderProps, NavMainItem } from "@gorth-com/primitive/utils/interface";
+import { useLayout } from "@gorth-com/primitive/providers/layout";
 
 function HeaderNavigation({ items }: { items: NavMainItem[] }) {
   return (

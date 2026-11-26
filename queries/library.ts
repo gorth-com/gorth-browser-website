@@ -5,6 +5,6 @@ export function useLibrary(query: LibraryQuery) {
     url: "/sync/library",
     params: query,
     queryKey: ["browser-library", query],
-    queryOptions: { retry: false },
+    queryOptions: { retry: false, refetchInterval: 30000, refetchOnWindowFocus: true },
   });
 }

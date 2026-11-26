@@ -3,20 +3,20 @@ import type { ServerRequest } from "@/types/http";
 import { readJson } from "@/lib/http/request";
 import { snapshotInputSchema, snapshotIdSchema } from "@/schemas/sync";
 import {
-  listSnapshots as listSnapshotsServices,
-  saveSnapshot as saveSnapshotServices,
-  deleteSnapshot as deleteSnapshotServices,
-  getSnapshot as getSnapshotServices,
-} from "@/services/sync-store";
+  rawListSnapshots as listSnapshotsServices,
+  rawSaveSnapshot as saveSnapshotServices,
+  rawDeleteSnapshot as deleteSnapshotServices,
+  rawGetSnapshot as getSnapshotServices,
+} from "@/models/browser-snapshot";
 
-export async function listSnapshots(event: ServerRequest) {
+export async function actListSnapshots(event: ServerRequest) {
   const items = await listSnapshotsServices(event.context!.user!.id);
   return Response.json(
     { items },
     { status: 200, headers: { "Cache-Control": "no-store" } },
   );
 }
-export async function saveSnapshot(event: ServerRequest) {
+export async function actSaveSnapshot(event: ServerRequest) {
   const input = snapshotInputSchema.parse(
     await readJson(event.request, 2 * 1024 * 1024),
   );
@@ -26,14 +26,14 @@ export async function saveSnapshot(event: ServerRequest) {
     { status: 201, headers: { "Cache-Control": "no-store" } },
   );
 }
-export async function deleteSnapshot(event: ServerRequest) {
+export async function actDeleteSnapshot(event: ServerRequest) {
   const id = snapshotIdSchema.parse(
     new URL(event.request.url).searchParams.get("id"),
   );
   await deleteSnapshotServices(event.context!.user!.id, id);
   return new Response(null, { status: 204 });
 }
-export async function getSnapshot(event: ServerRequest) {
+export async function actGetSnapshot(event: ServerRequest) {
   const id = snapshotIdSchema.parse(
     new URL(event.request.url).searchParams.get("id"),
   );

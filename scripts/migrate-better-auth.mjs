@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { databaseUrl } from "../utils/environment.ts";
-import postgres from "@gorth-io/structure/cores/postgres";
+import postgres from "@gorth-com/structure/cores/postgres";
 
 if (!databaseUrl) throw new Error("DATABASE_URL is required");
 const database = postgres(databaseUrl, { max: 1, prepare: false });

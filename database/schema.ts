@@ -49,6 +49,13 @@ export const releaseTable = pgTable(
   ],
 );
 
+export const browserSyncTable = pgTable("browser_sync", {
+  userId: uuid("user_id").primaryKey().references(() => userTable.id, { onDelete: "cascade" }),
+  revision: bigint("revision", { mode: "number" }).notNull().default(0),
+  records: jsonb("records").notNull().default([]),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const browserSnapshotTable = pgTable(
   "browser_snapshot",
   {

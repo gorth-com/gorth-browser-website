@@ -1,8 +1,8 @@
-import { Link } from "@gorth-io/primitive/cores/tanstack/router";
-import { Button } from "@gorth-io/primitive/custom/button";
-import { useLayout } from "@gorth-io/primitive/providers/layout";
-import { cn } from "@gorth-io/primitive/cores/cn";
-import { FooterProps } from "@gorth-io/primitive/utils/interface";
+import { Link } from "@gorth-com/primitive/cores/tanstack/router";
+import { Button } from "@gorth-com/primitive/custom/button";
+import { useLayout } from "@gorth-com/primitive/providers/layout";
+import { cn } from "@gorth-com/primitive/cores/cn";
+import { FooterProps } from "@gorth-com/primitive/utils/interface";
 
 export function Footer({
   top,

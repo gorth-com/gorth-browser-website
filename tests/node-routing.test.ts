@@ -16,11 +16,11 @@ it("keeps auth screens as SSR UI routes and callback routes as server handlers",
     new URL("../routes/auth/$.ts", import.meta.url),
     "utf8",
   );
-  expect(handler).toContain("getAuth().handler(request)");
+  expect(handler).toContain("authServer.handler(request)");
   const config = await readFile(
     new URL("../vite.config.ts", import.meta.url),
     "utf8",
   );
-  expect(config).not.toContain('entry: "app/server.ts"');
+  expect(config).toContain('server: { entry: "app/server.ts" }');
   expect(config).not.toContain('entry: "app/client.tsx"');
 });

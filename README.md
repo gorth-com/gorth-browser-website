@@ -38,7 +38,8 @@ layouts/         website/dashboard layout and React session guard
 providers/       React composition of the existing Primitive contexts
 routes/          TanStack Start file routes organized by URL directory
 controllers/     HTTP validation and responses
-services/        same-origin client hooks and server domain logic
+queries/         same-origin client hooks
+models/          server domain logic and data access
 lib/auth/        official Better Auth client/server, OAuth and Electron setup
 database/        existing schema and reviewed migrations (unchanged by this move)
 schemas/         validation contracts

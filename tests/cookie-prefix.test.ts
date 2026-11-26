@@ -20,7 +20,11 @@ it("uses OAUTH_COOKIE_PREFIX for native cookie issuance and reading", async () =
     secret: randomBytes(48).toString("base64url"),
     logger: { disabled: true },
     rateLimit: { enabled: false },
-    advanced: { cookiePrefix: oauthCookiePrefix },
+    advanced: {
+      cookiePrefix: oauthCookiePrefix,
+      useSecureCookies: false,
+      defaultCookieAttributes: { secure: true },
+    },
     emailAndPassword: { enabled: true },
     session: { cookieCache: { enabled: true, maxAge: 120 } },
   });
@@ -37,11 +41,14 @@ it("uses OAUTH_COOKIE_PREFIX for native cookie issuance and reading", async () =
   );
   expect(response.status).toBe(200);
   const setCookies = response.headers.getSetCookie();
+  expect(setCookies.length).toBeGreaterThan(0);
+  for (const cookie of setCookies) {
+    expect(cookie).not.toMatch(/^__Secure-/);
+    expect(cookie).toMatch(/;\s*Secure(?:;|$)/i);
+  }
   expect(
     setCookies.some(
-      (cookie) =>
-        cookie.startsWith("__Secure-fixture-prefix.session_token=") ||
-        cookie.startsWith("fixture-prefix.session_token="),
+      (cookie) => cookie.startsWith("fixture-prefix.session_token="),
     ),
   ).toBe(true);
   expect(

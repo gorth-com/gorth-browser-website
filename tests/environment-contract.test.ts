@@ -45,6 +45,8 @@ it("enables telemetry only in Vercel without an external collector", async () =>
 
 it("restricts Vite automatic exposure and keeps server secrets out of define", async () => {
   vi.stubEnv("SESSION_SECRET", "private-session-fixture-not-for-browser");
+  vi.stubEnv("OAUTH_CLIENT_SECRET", "private-oauth-fixture-not-for-browser");
+  vi.stubEnv("OAUTH_CLIENT_ID", "server-oauth-client-fixture");
   vi.stubEnv(
     "MINECRAFT_SIGNING_PRIVATE_KEY_BASE64",
     "private-key-fixture-not-for-browser",
@@ -63,6 +65,8 @@ it("restricts Vite automatic exposure and keeps server secrets out of define", a
     env: resolved.env,
   });
   expect(publicConfiguration).not.toContain("private-session-fixture");
+  expect(publicConfiguration).not.toContain("private-oauth-fixture");
+  expect(publicConfiguration).not.toContain("server-oauth-client-fixture");
   expect(publicConfiguration).not.toContain("private-key-fixture");
   expect(publicConfiguration).not.toContain("private-fixture.invalid");
 });

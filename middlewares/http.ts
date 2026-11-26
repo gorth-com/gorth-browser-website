@@ -4,7 +4,7 @@ import { apiError } from "@/lib/http/error";
 
 export function applyHttpPolicy(request: Request, response: Response) {
   const path = new URL(request.url).pathname;
-  const privatePage = ["/account", "/group", "/workspace"].some(
+  const privatePage = ["/account", "/settings", "/group", "/workspace"].some(
     (prefix) => path === prefix || path.startsWith(prefix + "/"),
   );
   const headers = new Headers(response.headers);

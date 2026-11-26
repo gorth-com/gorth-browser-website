@@ -31,6 +31,13 @@ it("runs TanStack SSR UI and server routes together in the real Vite development
   try {
     await server.listen();
     const origin = "http://127.0.0.1:" + address.port;
+    const themed = await fetch(origin + "/", {
+      headers: { Cookie: "color_theme=dark;layout_width=wide;dir=rtl" },
+    });
+    const themedHtml = await themed.text();
+    expect(themedHtml).toContain('class="dark"');
+    expect(themedHtml).toContain('dir="rtl"');
+    expect(themedHtml).toContain('wide="wide"');
     const api = await fetch(origin + "/health");
     expect(await api.json()).toEqual({ status: "ok" });
     for (const path of [

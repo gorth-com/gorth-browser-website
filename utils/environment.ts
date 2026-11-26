@@ -5,7 +5,8 @@ export function resolveDatabaseUrl(values: Record<string, string>) {
 }
 export const appUrl = process.env.VITE_PUBLIC_APP_URL!;
 export const authUrl = process.env.VITE_PUBLIC_AUTH_URL;
-export const oauthClientId = process.env.VITE_PUBLIC_OAUTH_CLIENT_ID;
+export const oauthClientId = process.env.OAUTH_CLIENT_ID;
+export const oauthClientSecret = process.env.OAUTH_CLIENT_SECRET;
 export const sessionSecret = process.env.SESSION_SECRET;
 export const sessionMaxAgeSeconds = process.env.SESSION_MAX_AGE_SECONDS;
 export const databaseUrl = process.env.DATABASE_URL;

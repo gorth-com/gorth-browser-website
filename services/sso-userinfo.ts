@@ -1,5 +1,5 @@
 import "@tanstack/react-start/server-only";
-import { createIdentityCache } from "@gorth-io/structure/modules/auth/server";
+import { createIdentityCache } from "@gorth-com/structure/modules/auth/server";
 import { getAuthConfig } from "@/lib/auth/config";
 import { fetcher } from "@/utils/fetcher";
 
@@ -21,6 +21,6 @@ const identity = createIdentityCache<Readonly<Record<string, unknown>>>({
   },
 });
 
-export async function getSsoUserInfo(accessToken: string) {
+export async function rawGetSsoUserInfo(accessToken: string) {
   return await identity.get(accessToken, { fresh: true });
 }

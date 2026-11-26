@@ -1,4 +1,4 @@
-import { Spinner } from "@gorth-io/primitive/pattern/spinner";
+import { Spinner } from "@gorth-com/primitive/pattern/spinner";
 export default function DashboardLoading() {
   return (
     <div

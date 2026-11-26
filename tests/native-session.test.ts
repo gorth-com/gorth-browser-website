@@ -10,19 +10,19 @@ const fixture = vi.hoisted(() => ({
   fetcher: vi.fn(),
 }));
 vi.mock("@/lib/auth/server", () => ({
-  getAuth: () => ({
+  authServer: {
     api: { getSession: fixture.session, getAccessToken: fixture.token },
-  }),
+  },
 }));
 vi.mock("@/database", () => ({
   getDatabase: () => ({ select: fixture.select, update: fixture.update }),
 }));
-vi.mock("@/services/sso", () => ({ isSsoSessionRevoked: fixture.revoked }));
+vi.mock("@/models/revocation", () => ({ rawIsSsoSessionRevoked: fixture.revoked }));
 vi.mock("@/utils/fetcher", () => ({ fetcher: fixture.fetcher }));
 vi.mock("@/lib/auth/config", () => ({
   getAuthConfig: () => ({ ssoOrigin: "https://sso.example.test" }),
 }));
-import { getUser } from "@/services/session";
+import { rawGetUser } from "@/models/user";
 
 const incoming = new Headers({
   Cookie: "gorth.session_token=fixture-native-session",
@@ -64,7 +64,7 @@ beforeEach(() => {
   });
 });
 it("authenticates a fresh native app session without an OAuth token", async () => {
-  expect(await getUser(false, incoming)).toMatchObject({ id: "local-id" });
+  expect(await rawGetUser(false, incoming)).toMatchObject({ id: "local-id" });
   expect(fixture.token).not.toHaveBeenCalled();
   expect(fixture.fetcher).not.toHaveBeenCalled();
   expect(fixture.session).toHaveBeenCalledWith({
@@ -74,23 +74,23 @@ it("authenticates a fresh native app session without an OAuth token", async () =
 });
 it("does not initialize auth or query the database without this app's native cookie", async () => {
   for (const cookie of ["", "unrelated=value", "other.session_token=fixture"]) {
-    expect(await getUser(false, new Headers({ Cookie: cookie }))).toBeNull();
+    expect(await rawGetUser(false, new Headers({ Cookie: cookie }))).toBeNull();
   }
   expect(fixture.session).not.toHaveBeenCalled();
   expect(fixture.select).not.toHaveBeenCalled();
 });
 it("rejects absent sessions and sessions without a central binding", async () => {
   fixture.session.mockResolvedValue(null);
-  expect(await getUser(false, incoming)).toBeNull();
+  expect(await rawGetUser(false, incoming)).toBeNull();
   fixture.session.mockResolvedValue({
     ...native(),
     session: { id: "unbound" },
   });
-  expect(await getUser(false, incoming)).toBeNull();
+  expect(await rawGetUser(false, incoming)).toBeNull();
   expect(fixture.token).not.toHaveBeenCalled();
 });
 it("checks SSO for sensitive operations using native token refresh", async () => {
-  expect(await getUser(true, incoming)).toMatchObject({ id: "local-id" });
+  expect(await rawGetUser(true, incoming)).toMatchObject({ id: "local-id" });
   expect(fixture.token).toHaveBeenCalledWith({
     headers: incoming,
     body: { accountId: "account-id" },
@@ -100,16 +100,16 @@ it("checks SSO for sensitive operations using native token refresh", async () =>
 });
 it("fences logout racing a successful SSO check", async () => {
   fixture.session.mockResolvedValueOnce(native()).mockResolvedValueOnce(null);
-  expect(await getUser(true, incoming)).toBeNull();
+  expect(await rawGetUser(true, incoming)).toBeNull();
 });
 it("fences a backchannel revocation racing a successful SSO check", async () => {
   fixture.revoked.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-  expect(await getUser(true, incoming)).toBeNull();
+  expect(await rawGetUser(true, incoming)).toBeNull();
 });
 it("rejects another SSO subject and never exposes provider credentials", async () => {
   fixture.fetcher.mockResolvedValue({
     data: { sub: "different-subject", status: "active" },
   });
-  expect(await getUser(true, incoming)).toBeNull();
+  expect(await rawGetUser(true, incoming)).toBeNull();
   expect(fixture.session).toHaveBeenCalledTimes(1);
 });

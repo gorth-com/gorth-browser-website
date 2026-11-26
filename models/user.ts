@@ -2,27 +2,26 @@ import "@tanstack/react-start/server-only";
 import { getSessionCookie } from "better-auth/cookies";
 import { oauthCookiePrefix } from "@/utils/environment";
 import { and, eq } from "drizzle-orm";
-import { createAuthPolicy } from "@gorth-io/structure/modules/auth/server";
-import { getAuth } from "@/lib/auth/server";
+import { createAuthPolicy } from "@gorth-com/structure/modules/auth/server";
+import { authServer } from "@/lib/auth/server";
 import { getDatabase } from "@/database";
 import { userTable, accountTable } from "@/database/auth";
-import { isSsoSessionRevoked } from "@/services/sso";
-import { getSsoUserInfo } from "@/services/sso-userinfo";
+import { rawIsSsoSessionRevoked } from "@/models/revocation";
+import { rawGetSsoUserInfo } from "@/services/sso-userinfo";
 import type { AuthUser } from "@/utils/interface";
 
 const authPolicy = createAuthPolicy();
 
 // Authorization uses the native session and a DB-backed local policy check.
 // No fetch to our own app, no custom session token or OAuth refresh engine.
-export async function getUser(
+export async function rawGetUser(
   fresh: boolean,
   requestHeaders: Headers,
 ): Promise<AuthUser | null> {
   const incoming = requestHeaders;
   if (!getSessionCookie(incoming, { cookiePrefix: oauthCookiePrefix }))
     return null;
-  const auth = getAuth();
-  const session = await auth.api.getSession({
+  const session = await authServer.api.getSession({
     headers: incoming,
     query: { disableCookieCache: true },
   });
@@ -40,7 +39,7 @@ export async function getUser(
   )
     return null;
   if (
-    await isSsoSessionRevoked(
+    await rawIsSsoSessionRevoked(
       user.externalUserId,
       session.session.ssoSessionId ?? null,
     )
@@ -63,11 +62,11 @@ export async function getUser(
       )
       .limit(1);
     if (!account) return null;
-    const tokens = await auth.api.getAccessToken({
+    const tokens = await authServer.api.getAccessToken({
       headers: incoming,
       body: { accountId: account.id },
     });
-    const profile = await getSsoUserInfo(tokens.accessToken);
+    const profile = await rawGetSsoUserInfo(tokens.accessToken);
     if (
       profile.sub !== user.externalUserId ||
       (profile.status && profile.status !== "active")
@@ -79,7 +78,7 @@ export async function getUser(
       .where(eq(userTable.id, user.id));
     // A provider request can race app logout or a backchannel revocation.
     // Re-read the authoritative native session before granting access.
-    const current = await auth.api.getSession({
+    const current = await authServer.api.getSession({
       headers: incoming,
       query: { disableCookieCache: true },
     });
@@ -88,7 +87,7 @@ export async function getUser(
       current.session.id !== session.session.id ||
       current.user.id !== user.id ||
       current.session.ssoSessionId !== session.session.ssoSessionId ||
-      (await isSsoSessionRevoked(
+      (await rawIsSsoSessionRevoked(
         user.externalUserId,
         session.session.ssoSessionId,
       ))

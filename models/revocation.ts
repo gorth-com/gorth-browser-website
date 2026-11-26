@@ -1,18 +1,18 @@
 import "@tanstack/react-start/server-only";
 import { and, eq, sql } from "drizzle-orm";
-import { createRemoteJWKSet } from "@gorth-io/structure/cores/jose";
+import { createRemoteJWKSet } from "@gorth-com/structure/cores/jose";
 import {
   AuthError,
   createLogoutVerifier,
   type VerifiedLogout,
-} from "@gorth-io/structure/modules/auth/server";
+} from "@gorth-com/structure/modules/auth/server";
 import { getAuthConfig } from "@/lib/auth/config";
 import { getDatabase } from "@/database";
 import { revocationTable, sessionTable, userTable } from "@/database/auth";
 
 export { AuthError };
 let verifier: ReturnType<typeof createLogoutVerifier> | undefined;
-export async function verifyLogoutToken(token: string) {
+export async function rawVerifyLogoutToken(token: string) {
   if (!verifier) {
     const config = getAuthConfig();
     const keys = createRemoteJWKSet(new URL("/auth/jwks", config.ssoOrigin));
@@ -22,9 +22,9 @@ export async function verifyLogoutToken(token: string) {
       requireSid: false,
       getVerificationKey: async () => keys,
       storage: {
-        apply: endSsoSessions,
+        apply: rawEndSsoSessions,
         isRevoked: async ({ subject, sid }) =>
-          isSsoSessionRevoked(subject, sid ?? null),
+          rawIsSsoSessionRevoked(subject, sid ?? null),
       },
     });
   }
@@ -33,7 +33,7 @@ export async function verifyLogoutToken(token: string) {
 
 // Generic OAuth has no RP backchannel endpoint. This thin event adapter retains
 // SSO-driven invalidation; native sessions still belong to Better Auth.
-export async function endSsoSessions(logout: VerifiedLogout) {
+export async function rawEndSsoSessions(logout: VerifiedLogout) {
   // Fail closed even if an internal caller bypasses the token verifier.
   if (!logout.sid && !logout.subject) throw new AuthError("rejected");
   const subject = logout.subject
@@ -61,7 +61,7 @@ export async function endSsoSessions(logout: VerifiedLogout) {
   });
 }
 
-export async function isSsoSessionRevoked(subject: string, sid: string | null) {
+export async function rawIsSsoSessionRevoked(subject: string, sid: string | null) {
   const [receipt] = await getDatabase()
     .select({ id: revocationTable.jti })
     .from(revocationTable)

@@ -6,6 +6,7 @@ const valid = {
   appUrl: "http://localhost:5503",
   authUrl: "https://gorth-auth.vercel.app",
   oauthClientId: "website-fixture",
+  oauthClientSecret: "fixture-only-oauth-client-secret",
   oauthCookiePrefix: "gorth",
   sessionSecret: "fixture-only-session-secret-at-least-32-bytes",
   databaseUrl:
@@ -23,8 +24,19 @@ it("uses the deployed SSO origin and this website's own origin/client", async ()
     origin: valid.appUrl,
     ssoOrigin: valid.authUrl,
     clientId: valid.oauthClientId,
+    clientSecret: valid.oauthClientSecret,
     secret: valid.sessionSecret,
   });
+});
+
+it("requires the confidential OAuth secret without logging credentials", async () => {
+  vi.doMock("@/utils/environment", () => ({ ...valid, oauthClientSecret: undefined }));
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const { getAuthConfig } = await import("@/lib/auth/config");
+  expect(getAuthConfig).toThrow("Authentication invalid configuration");
+  expect(log.mock.calls[0][0]).toContain('"OAUTH_CLIENT_SECRET"');
+  expect(JSON.stringify(log.mock.calls)).not.toContain(valid.sessionSecret);
+  expect(JSON.stringify(log.mock.calls)).not.toContain(valid.databaseUrl);
 });
 
 it("identifies the missing session secret without logging any values", async () => {

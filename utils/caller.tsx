@@ -5,8 +5,8 @@ import axios, {
   type AxiosResponse,
   type Method,
   type ResponseType,
-} from "@gorth-io/structure/cores/axios";
-import { toast } from "@gorth-io/primitive/custom/toast";
+} from "@gorth-com/structure/cores/axios";
+import { toast } from "@gorth-com/primitive/custom/toast";
 import {
   useMutation as useMutationDefault,
   useQuery as useQueryDefault,
@@ -16,9 +16,9 @@ import {
   type UseMutationResult,
   type UseQueryOptions,
   type UseQueryResult,
-} from "@gorth-io/primitive/cores/tanstack/query";
-import type { ZodType } from "@gorth-io/structure/cores/zod";
-import { withAuthRetry } from "@/lib/auth/client";
+} from "@gorth-com/primitive/cores/tanstack/query";
+import type { ZodType } from "@gorth-com/structure/cores/zod";
+import { withAuthRetry } from "@/lib/auth/client/retry";
 
 export type HttpMethod =
   "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";

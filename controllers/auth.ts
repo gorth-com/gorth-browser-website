@@ -1,8 +1,8 @@
 import "@tanstack/react-start/server-only";
 import type { ServerRequest } from "@/types/http";
-import { verifyLogoutToken, endSsoSessions, AuthError } from "@/services/sso";
+import { rawVerifyLogoutToken, rawEndSsoSessions, AuthError } from "@/models/revocation";
 
-export async function backchannelLogout(event: ServerRequest) {
+export async function actBackchannelLogout(event: ServerRequest) {
   const request = event.request;
   let verified = false;
   try {
@@ -39,9 +39,9 @@ export async function backchannelLogout(event: ServerRequest) {
       token.length > 16384
     )
       return Response.json({ error: "invalid_request" }, { status: 400 });
-    const logout = await verifyLogoutToken(token);
+    const logout = await rawVerifyLogoutToken(token);
     verified = true;
-    await endSsoSessions(logout);
+    await rawEndSsoSessions(logout);
     return new Response(null, { status: 200 });
   } catch (error) {
     const unavailable =
