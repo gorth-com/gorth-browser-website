@@ -6,17 +6,16 @@ The original Next application is preserved, untouched, in `pkg/`.
 
 ## Development
 
-Use Node >=22.18 and pnpm 10:
+Use Node 26.x and Bun:
 
 ```sh
-pnpm install
+bun install --frozen-lockfile
 # Configure .env.local from .env.example. Never commit credentials.
-pnpm dev
+bun run dev
 ```
 
-Open http://localhost:5503. TanStack Start serves SSR pages and server routes
-through Vite, with Nitro as the deployment adapter; no second server/port or CORS
-proxy is needed. Public paths remain domain-first, without an /api prefix.
+Open http://localhost:5503. Nitro serves TanStack Start SSR pages and Hono
+API routes on the same port. Clients keep using the existing API URLs.
 
 Public settings use `VITE_PUBLIC_*`. Server-only settings have no `VITE_` prefix.
 Vite loads mode-aware env files for public build values and local development. Production server secrets must be provided by the hosting runtime; database CLI commands retain their env-file flags. Rename the keys in .env.local and Vercel settings to match .env.example,
@@ -36,8 +35,9 @@ pages/           index.tsx files organized by URL, without route groups
 components/      application UI and local adaptations of Next-dependent UI
 layouts/         website/dashboard layout and React session guard
 providers/       React composition of the existing Primitive contexts
-routes/          TanStack Start file routes organized by URL directory
+routes/          TanStack Start UI routes and -<domain>.ts Hono routers
 controllers/     HTTP validation and responses
+modules/         reusable HTTP mechanisms (principle) and auth integrations (structure)
 queries/         same-origin client hooks
 models/          server domain logic and data access
 lib/auth/        official Better Auth client/server, OAuth and Electron setup
@@ -60,16 +60,16 @@ adapted, rather than patching installed packages.
 
 ## Authentication
 
-The TanStack Start server routes call the original official Better Auth handler with the raw
-Request. Generic OAuth, encrypted provider tokens, local database sessions and
+The Hono auth router passes the raw request to the Better Auth handler.
+Generic OAuth, encrypted provider tokens, local database sessions and
 Electron plugins are retained. Callback is still `/auth/callback/gorth`.
 Login still requests SSO account selection; app logout does not sign out SSO.
 Secrets, cookies, schema, OAuth client registration and app-specific authorization
 have not been replaced by a custom authentication implementation.
 
-`/auth/sign-in`, `/auth/desktop`, `/auth/desktop/complete`, and `/auth/error` are
+`/auth/sign-in`, `/auth/sign-up`, `/auth/desktop`, `/auth/desktop/complete`, and `/auth/error` are
 React screens. Other `/auth/*` paths are backend routes, never SPA fallback.
-The React guard is presentation only; protected TanStack Start endpoints verify sessions
+The React guard is presentation only. Protected Hono endpoints verify sessions
 and ownership independently. An unavailable session service displays a retry
 message instead of repeatedly redirecting.
 
@@ -81,16 +81,16 @@ See [auth-structure.md](docs/auth-structure.md) and
 ## Build and deployment
 
 ```sh
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-pnpm start
+bun run typecheck
+bun run lint
+bun run test
+bun run build
+node .output/server/index.mjs
 ```
 
 Build produces `.output/` locally, or `.vercel/output/` when targeting Vercel. Start serves
 the built frontend and Nitro on the same port. In Vercel use Framework **TanStack Start**,
-build command `pnpm build`, Node24.x, and no custom Output Directory override.
+build command `bun run build`, Node 26.x, and no custom Output Directory override.
 Vercel consumes the generated Build Output API artifact, not a Next build or a
 static-only SPA deployment. See `vercel.json` and `vite.config.ts`.
 Nitro selects the Vercel preset in Vercel; use NITRO_PRESET=vercel for an explicit local Vercel build.

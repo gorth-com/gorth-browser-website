@@ -1,4 +1,5 @@
 import React, { JSX } from "react";
+import { isAbsoluteHttpUrl } from "@gorth-com/structure/utils/formatter";
 import { Link } from "@gorth-com/primitive/cores/tanstack/router";
 import {
   Tooltip,
@@ -461,7 +462,8 @@ export function NavDropdownItem({
     <>
       <DropdownMenuItem
         onClick={action}
-        render={link ? <Link to={link} /> : undefined}
+        nativeButton={!link}
+        render={link ? (isAbsoluteHttpUrl(link) ? <a href={link} /> : <Link to={link} />) : undefined}
       >
         <Icon className="size-4" />
         <span>{title}</span>

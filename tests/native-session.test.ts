@@ -7,7 +7,7 @@ const fixture = vi.hoisted(() => ({
   select: vi.fn(),
   update: vi.fn(),
   revoked: vi.fn(),
-  fetcher: vi.fn(),
+  caller: vi.fn(),
 }));
 vi.mock("@/lib/auth/server", () => ({
   authServer: {
@@ -17,8 +17,10 @@ vi.mock("@/lib/auth/server", () => ({
 vi.mock("@/database", () => ({
   getDatabase: () => ({ select: fixture.select, update: fixture.update }),
 }));
-vi.mock("@/models/revocation", () => ({ rawIsSsoSessionRevoked: fixture.revoked }));
-vi.mock("@/utils/fetcher", () => ({ fetcher: fixture.fetcher }));
+vi.mock("@/models/revocation", () => ({
+  hasRevocationBySubjectOrSidUnexpired: fixture.revoked,
+}));
+vi.mock("@/utils/caller", () => ({ caller: fixture.caller }));
 vi.mock("@/lib/auth/config", () => ({
   getAuthConfig: () => ({ ssoOrigin: "https://sso.example.test" }),
 }));
@@ -59,14 +61,14 @@ beforeEach(() => {
   });
   fixture.revoked.mockResolvedValue(false);
   fixture.token.mockResolvedValue({ accessToken: "private-provider-token" });
-  fixture.fetcher.mockResolvedValue({
+  fixture.caller.mockResolvedValue({
     data: { sub: "central-sub", status: "active" },
   });
 });
 it("authenticates a fresh native app session without an OAuth token", async () => {
   expect(await rawGetUser(false, incoming)).toMatchObject({ id: "local-id" });
   expect(fixture.token).not.toHaveBeenCalled();
-  expect(fixture.fetcher).not.toHaveBeenCalled();
+  expect(fixture.caller).not.toHaveBeenCalled();
   expect(fixture.session).toHaveBeenCalledWith({
     headers: incoming,
     query: { disableCookieCache: true },
@@ -107,7 +109,7 @@ it("fences a backchannel revocation racing a successful SSO check", async () => 
   expect(await rawGetUser(true, incoming)).toBeNull();
 });
 it("rejects another SSO subject and never exposes provider credentials", async () => {
-  fixture.fetcher.mockResolvedValue({
+  fixture.caller.mockResolvedValue({
     data: { sub: "different-subject", status: "active" },
   });
   expect(await rawGetUser(true, incoming)).toBeNull();

@@ -20,13 +20,6 @@ export const downloadLinuxX64Url = process.env.DOWNLOAD_LINUX_X64_URL;
 export const downloadLinuxX64RpmUrl = process.env.DOWNLOAD_LINUX_X64_RPM_URL;
 
 export const oauthAudience = process.env.OAUTH_AUDIENCE;
-export const oauthNotifyAudience = process.env.OAUTH_NOTIFY_AUDIENCE;
-export const oauthResourceAudience = process.env.OAUTH_RESOURCE_AUDIENCE;
-export const oauthDiscoveryAudience = process.env.OAUTH_DISCOVERY_AUDIENCE;
-export const oauthPaymentAudience = process.env.OAUTH_PAYMENT_AUDIENCE;
-export const oauthBillingAudience = process.env.OAUTH_BILLING_AUDIENCE;
-export const oauthMediaAudience = process.env.OAUTH_MEDIA_AUDIENCE;
-export const oauthInsightAudience = process.env.OAUTH_INSIGHT_AUDIENCE;
 export const rateLimitEnabled = process.env.RATE_LIMIT_ENABLED === "true";
 export const oauthCookiePrefix = process.env.OAUTH_COOKIE_PREFIX ?? "";
 

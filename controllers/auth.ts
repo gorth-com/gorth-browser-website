@@ -1,9 +1,9 @@
 import "@tanstack/react-start/server-only";
-import type { ServerRequest } from "@/types/http";
+import type { Event } from "@/modules/utils/interface";
 import { rawVerifyLogoutToken, rawEndSsoSessions, AuthError } from "@/models/revocation";
 
-export async function actBackchannelLogout(event: ServerRequest) {
-  const request = event.request;
+export async function actBackchannelLogout(context: Event) {
+  const request = context.req.raw;
   let verified = false;
   try {
     if (

@@ -8,7 +8,7 @@ import {
   downloadWindowsX64MsiUrl,
   nodeEnv,
 } from "@/utils/environment";
-import type { DownloadOption } from "@/utils/interface";
+import type { DownloadOption } from "@/modules/utils/interface";
 
 function rawPublicDownload(value: string | undefined): string | null {
   if (!value) return null;

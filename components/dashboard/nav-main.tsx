@@ -68,7 +68,9 @@ function NavItems({ items, ...props }: NavCoreProps) {
                 <SidebarMenuButton
                   tooltip={item.title}
                   isActive={directActive}
-                  render={<Link to={item.url} onClick={closeMobile} />}
+                  render={item.url.startsWith("/admin/service?endpoint=")
+                    ? <Link to="/admin/service" search={{ endpoint: new URLSearchParams(item.url.split("?")[1]).get("endpoint") ?? undefined }} onClick={closeMobile} />
+                    : <Link to={item.url} onClick={closeMobile} />}
                 >
                   {item.icon && <item.icon />}
                   <span>{item.title}</span>

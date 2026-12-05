@@ -40,6 +40,18 @@ it("runs TanStack SSR UI and server routes together in the real Vite development
     expect(themedHtml).toContain('wide="wide"');
     const api = await fetch(origin + "/health");
     expect(await api.json()).toEqual({ status: "ok" });
+    const invalidMethod = await fetch(origin + "/health", { method: "POST" });
+    expect(invalidMethod.status).toBe(405);
+    expect(invalidMethod.headers.get("allow")).toBe("GET, HEAD, OPTIONS");
+    const adminPage = await fetch(origin + "/admin/external-origin", {
+      redirect: "manual",
+      headers: { Accept: "text/html" },
+    });
+    expect(adminPage.status).toBe(307);
+    expect(adminPage.headers.get("location")).toContain("/auth/sign-in");
+    const adminApi = await fetch(origin + "/internal/admin/external-origin");
+    expect(adminApi.status).toBe(401);
+    expect(adminApi.headers.get("cache-control")).toBe("no-store");
     for (const path of [
       "/",
       "/account",

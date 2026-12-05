@@ -10,6 +10,7 @@ import { Suspense, type PropsWithChildren } from "react";
 import { ApplicationProvider } from "@/providers/application";
 import RootLayout from "@/layouts/root";
 import NotFoundPage from "@/pages/not-found/index";
+import InternalServerErrorPage from "@/pages/internal-server-error/index";
 import { SuspenseProgress } from "@/components/suspense-progress";
 import styles from "@/styles/globals.css?url";
 
@@ -57,6 +58,7 @@ export const Route = createRootRoute({
     </ApplicationProvider>
   ),
   notFoundComponent: NotFoundPage,
+  errorComponent: InternalServerErrorPage,
 });
 
 function Document({ children }: PropsWithChildren) {

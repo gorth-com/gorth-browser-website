@@ -1,9 +1,9 @@
-import { useCallerQuery } from "@/utils/caller";
+import { useFetcherQuery } from "@/utils/fetcher";
 import type { LibraryQuery, LibraryResponse } from "@/schemas/library";
 export function useLibrary(query: LibraryQuery) {
-  return useCallerQuery<LibraryResponse>({
+  return useFetcherQuery<LibraryResponse>({
     url: "/sync/library",
-    params: query,
+    query: query,
     queryKey: ["browser-library", query],
     queryOptions: { retry: false, refetchInterval: 30000, refetchOnWindowFocus: true },
   });

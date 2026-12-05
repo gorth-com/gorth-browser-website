@@ -5,8 +5,9 @@ import { electron } from "@better-auth/electron";
 import { electronClientId, electronScheme } from "@/lib/auth/contract";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { decodeJwt } from "@gorth-com/structure/cores/jose";
-import { and, eq } from "drizzle-orm";
 import { getDatabase } from "@/database";
+import { rawGetGorthAccountByUserId } from "@/models/account";
+import { rawGetUserById } from "@/models/user";
 import {
   accountTable,
   sessionTable,
@@ -15,7 +16,7 @@ import {
   rateLimitTable,
 } from "@/database/auth";
 import { getAuthConfig } from "@/lib/auth/config";
-import { gorthProvider, validateGorthUser } from "@/lib/auth/provider";
+import { gorthProvider, validateGorthUser } from "@gorth-com/structure/modules/auth/server/gorth-provider";
 import {
   nodeEnv,
   sessionMaxAgeSeconds,
@@ -133,11 +134,7 @@ function createAuth() {
       session: {
         create: {
           before: async (session) => {
-            const [localUser] = await database
-              .select()
-              .from(userTable)
-              .where(eq(userTable.id, session.userId))
-              .limit(1);
+            const localUser = await rawGetUserById(session.userId);
             if (
               !localUser ||
               localUser.status !== "active" ||
@@ -148,21 +145,12 @@ function createAuth() {
               throw new APIError("FORBIDDEN", {
                 message: "Account is unavailable",
               });
-            const [account] = await database
-              .select({ sid: accountTable.ssoSessionId })
-              .from(accountTable)
-              .where(
-                and(
-                  eq(accountTable.userId, session.userId),
-                  eq(accountTable.providerId, "gorth"),
-                ),
-              )
-              .limit(1);
-            if (!account?.sid)
+            const account = await rawGetGorthAccountByUserId(session.userId);
+            if (!account?.ssoSessionId)
               throw new APIError("UNAUTHORIZED", {
                 message: "SSO session identity is missing",
               });
-            return { data: { ...session, ssoSessionId: account?.sid ?? null } };
+            return { data: { ...session, ssoSessionId: account.ssoSessionId } };
           },
         },
       },

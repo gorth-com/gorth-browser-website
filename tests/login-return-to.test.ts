@@ -9,9 +9,9 @@ vi.mock("@/queries/auth", async (original) => ({
   useAuthAccount: () => ({ data: null, isPending: false }),
 }));
 vi.mock("@/lib/auth/client", () => ({
+  sessionRetry: { reset: vi.fn() },
   authClient: { signIn: { social: fixture.signIn } },
 }));
-vi.mock("@/lib/auth/client/retry", () => ({ resetCallerAuthentication: vi.fn() }));
 import { useNavigation } from "@/hooks/use-navigation";
 import { signIn } from "@/components/auth-actions";
 

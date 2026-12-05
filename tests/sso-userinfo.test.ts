@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("@tanstack/react-start/server-only", () => ({}));
-const fixture = vi.hoisted(() => ({ fetcher: vi.fn() }));
-vi.mock("@/utils/fetcher", () => ({ fetcher: fixture.fetcher }));
+const fixture = vi.hoisted(() => ({ caller: vi.fn() }));
+vi.mock("@/utils/caller", () => ({ caller: fixture.caller }));
 vi.mock("@/lib/auth/config", () => ({
   getAuthConfig: () => ({ ssoOrigin: "https://sso.example.test" }),
 }));
@@ -9,14 +9,14 @@ vi.mock("@/lib/auth/config", () => ({
 beforeEach(() => {
   vi.resetModules();
   vi.resetAllMocks();
-  fixture.fetcher.mockResolvedValue({
+  fixture.caller.mockResolvedValue({
     data: { sub: "sso-subject", status: "active" },
   });
 });
 
 it("coalesces concurrent SSO checks without caching completed results", async () => {
   let complete!: (value: { data: Record<string, unknown> }) => void;
-  fixture.fetcher.mockReturnValueOnce(
+  fixture.caller.mockReturnValueOnce(
     new Promise((resolve) => {
       complete = resolve;
     }),
@@ -24,14 +24,14 @@ it("coalesces concurrent SSO checks without caching completed results", async ()
   const { rawGetSsoUserInfo } = await import("@/services/sso-userinfo");
   const first = rawGetSsoUserInfo("private-access-token");
   const second = rawGetSsoUserInfo("private-access-token");
-  await vi.waitFor(() => expect(fixture.fetcher).toHaveBeenCalledTimes(1));
+  await vi.waitFor(() => expect(fixture.caller).toHaveBeenCalledTimes(1));
   complete({ data: { sub: "sso-subject", status: "active" } });
   const [one, two] = await Promise.all([first, second]);
   expect(one).toBe(two);
   expect(Object.isFrozen(one)).toBe(true);
   await rawGetSsoUserInfo("private-access-token");
-  expect(fixture.fetcher).toHaveBeenCalledTimes(2);
-  const input = fixture.fetcher.mock.calls[0][0];
+  expect(fixture.caller).toHaveBeenCalledTimes(2);
+  const input = fixture.caller.mock.calls[0][0];
   expect(input.url.href).toBe("https://sso.example.test/auth/oauth2/userinfo");
   expect(input).toMatchObject({
     method: "GET",
@@ -48,16 +48,16 @@ it("never merges identities from different credentials", async () => {
     rawGetSsoUserInfo("access-token-one"),
     rawGetSsoUserInfo("access-token-two"),
   ]);
-  expect(fixture.fetcher).toHaveBeenCalledTimes(2);
+  expect(fixture.caller).toHaveBeenCalledTimes(2);
 });
 
 it("fails closed on SSO errors instead of using a previous successful identity", async () => {
   const { rawGetSsoUserInfo } = await import("@/services/sso-userinfo");
   await rawGetSsoUserInfo("private-access-token");
-  fixture.fetcher.mockRejectedValueOnce(new Error("SSO unavailable"));
+  fixture.caller.mockRejectedValueOnce(new Error("SSO unavailable"));
   await expect(rawGetSsoUserInfo("private-access-token")).rejects.toMatchObject({
     code: "unavailable",
   });
   await rawGetSsoUserInfo("private-access-token");
-  expect(fixture.fetcher).toHaveBeenCalledTimes(3);
+  expect(fixture.caller).toHaveBeenCalledTimes(3);
 });

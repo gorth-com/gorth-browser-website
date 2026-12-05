@@ -1,3 +1,4 @@
+import { BrowserBackupForm } from "@/components/form/browser-backup";
 import { useState } from "react";
 import { Archive } from "@gorth-com/primitive/cores/lucide";
 import { Spinner } from "@gorth-com/primitive/pattern/spinner";
@@ -9,10 +10,8 @@ import {
   EmptyMedia,
 } from "@gorth-com/primitive/default/empty";
 import { Link } from "@gorth-com/primitive/cores/tanstack/router";
-import { normalizeCallerError } from "@/utils/caller";
+import { normalizeFetcherError } from "@/utils/fetcher";
 import { Button } from "@gorth-com/primitive/custom/button";
-import { Input } from "@gorth-com/primitive/default/input";
-import { Label } from "@gorth-com/primitive/default/label";
 import {
   Card,
   CardContent,
@@ -36,71 +35,21 @@ export function SyncManager() {
           <CardTitle>Create a backup</CardTitle>
         </CardHeader>
         <CardContent>
-          <form
-            className="grid gap-4 sm:grid-cols-2"
-            onSubmit={async (event) => {
-              event.preventDefault();
-              const form = event.currentTarget;
-              const fields = new FormData(form);
-              const file = fields.get("file");
+          <BrowserBackupForm
+            pending={mutation.isPending}
+            onSubmit={async ({ name, deviceName, file }) => {
               setMessage("");
               try {
-                if (!(file instanceof File) || !file.size)
-                  throw new Error("Choose a Browser backup JSON file.");
                 const data = await readBackupFile(file);
-                await mutation.mutateAsync({
-                  action: "save",
-                  data: {
-                    ...data,
-                    name: String(fields.get("name") ?? ""),
-                    deviceName: String(fields.get("deviceName") ?? ""),
-                  },
-                });
+                await mutation.mutateAsync({ action: "save", data: { ...data, name, deviceName } });
                 setMessage("Your backup was saved.");
-                form.reset();
+                return true;
               } catch (error) {
-                setMessage(normalizeCallerError(error).message);
+                setMessage(normalizeFetcherError(error).message);
+                return false;
               }
             }}
-          >
-            <div className="space-y-2">
-              <Label htmlFor="backup-name">Backup name</Label>
-              <Input
-                id="backup-name"
-                name="name"
-                required
-                maxLength={80}
-                placeholder="My browser"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="backup-device">Device name</Label>
-              <Input
-                id="backup-device"
-                name="deviceName"
-                required
-                maxLength={80}
-                placeholder="My Mac"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="backup-file">Browser JSON export</Label>
-              <Input
-                id="backup-file"
-                name="file"
-                type="file"
-                accept=".json,application/json"
-                required
-              />
-            </div>
-            <Button
-              className="self-end"
-              type="submit"
-              disabled={mutation.isPending}
-            >
-              Save backup
-            </Button>
-          </form>
+          />
           <p aria-live="polite" className="mt-3 text-sm">
             {message}
           </p>

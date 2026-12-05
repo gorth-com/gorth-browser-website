@@ -1,16 +1,26 @@
 import "@tanstack/react-start/server-only";
 import { getSessionCookie } from "better-auth/cookies";
 import { oauthCookiePrefix } from "@/utils/environment";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { createAuthPolicy } from "@gorth-com/structure/modules/auth/server";
 import { authServer } from "@/lib/auth/server";
 import { getDatabase } from "@/database";
-import { userTable, accountTable } from "@/database/auth";
-import { rawIsSsoSessionRevoked } from "@/models/revocation";
+import { userTable } from "@/database/auth";
+import { rawGetGorthAccountByUserId } from "@/models/account";
+import { hasRevocationBySubjectOrSidUnexpired } from "@/models/revocation";
 import { rawGetSsoUserInfo } from "@/services/sso-userinfo";
-import type { AuthUser } from "@/utils/interface";
+import type { AuthUser } from "@/modules/utils/interface";
 
 const authPolicy = createAuthPolicy();
+
+export async function rawGetUserById(userId: string) {
+  const [user] = await getDatabase()
+    .select()
+    .from(userTable)
+    .where(eq(userTable.id, userId))
+    .limit(1);
+  return user;
+}
 
 // Authorization uses the native session and a DB-backed local policy check.
 // No fetch to our own app, no custom session token or OAuth refresh engine.
@@ -26,11 +36,7 @@ export async function rawGetUser(
     query: { disableCookieCache: true },
   });
   if (!session || !session.session.ssoSessionId) return null;
-  const [user] = await getDatabase()
-    .select()
-    .from(userTable)
-    .where(eq(userTable.id, session.user.id))
-    .limit(1);
+  let user = await rawGetUserById(session.user.id);
   if (
     !user ||
     user.status !== "active" ||
@@ -39,7 +45,7 @@ export async function rawGetUser(
   )
     return null;
   if (
-    await rawIsSsoSessionRevoked(
+    await hasRevocationBySubjectOrSidUnexpired(
       user.externalUserId,
       session.session.ssoSessionId ?? null,
     )
@@ -51,16 +57,7 @@ export async function rawGetUser(
   ) {
     // Live checks for sensitive writes and missed logout events. Better Auth
     // owns access-token refresh; this is application authorization policy.
-    const [account] = await getDatabase()
-      .select({ id: accountTable.id })
-      .from(accountTable)
-      .where(
-        and(
-          eq(accountTable.userId, user.id),
-          eq(accountTable.providerId, "gorth"),
-        ),
-      )
-      .limit(1);
+    const account = await rawGetGorthAccountByUserId(user.id);
     if (!account) return null;
     const tokens = await authServer.api.getAccessToken({
       headers: incoming,
@@ -87,17 +84,13 @@ export async function rawGetUser(
       current.session.id !== session.session.id ||
       current.user.id !== user.id ||
       current.session.ssoSessionId !== session.session.ssoSessionId ||
-      (await rawIsSsoSessionRevoked(
+      (await hasRevocationBySubjectOrSidUnexpired(
         user.externalUserId,
         session.session.ssoSessionId,
       ))
     )
       return null;
-    const [currentUser] = await getDatabase()
-      .select()
-      .from(userTable)
-      .where(eq(userTable.id, user.id))
-      .limit(1);
+    const currentUser = await rawGetUserById(user.id);
     if (
       !currentUser ||
       currentUser.status !== "active" ||
@@ -106,8 +99,10 @@ export async function rawGetUser(
         (!currentUser.banExpires || currentUser.banExpires > new Date()))
     )
       return null;
+    user = currentUser;
   }
   return {
+    role: user.role,
     id: user.id,
     name: user.name,
     email: user.email,

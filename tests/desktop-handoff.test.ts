@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import {
   desktopCallbackURL,
   startDesktopHandoff,
-} from "@/lib/auth/desktop-handoff";
+} from "@gorth-com/structure/modules/auth/client/desktop-handoff";
 import { electronScheme } from "@/lib/auth/contract";
 import { authClient } from "@/lib/auth/client";
 
@@ -15,7 +15,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 it("uses only the configured native scheme and the exact callback path/fragment", () => {
-  const url = new URL(desktopCallbackURL(code));
+  const url = new URL(desktopCallbackURL(code, electronScheme));
   expect(url.protocol).toBe(electronScheme + ":");
   expect(url.hostname + url.pathname).toBe("auth/callback");
   expect(url.search).toBe("");
@@ -29,7 +29,7 @@ it.each([
   ).toString("base64url"),
   "x".repeat(4097),
 ])("rejects malformed authorization without launching: %s", (value) => {
-  expect(() => desktopCallbackURL(value)).toThrow();
+  expect(() => desktopCallbackURL(value, electronScheme)).toThrow();
 });
 it("retains the native link after the official SDK cookie is cleared and an automatic launch is blocked", () => {
   vi.useFakeTimers();
@@ -49,6 +49,7 @@ it("retains the native link after the official SDK cookie is cleared and an auto
   });
   const error = vi.fn();
   const stop = startDesktopHandoff({
+    scheme: electronScheme,
     readCode: () => authClient.electron.getAuthorizationCode(),
     clearCode: () => {
       cookie = "";
@@ -61,14 +62,14 @@ it("retains the native link after the official SDK cookie is cleared and an auto
   });
   expect(cookie).toBe("");
   expect(authClient.electron.getAuthorizationCode()).toBeNull();
-  expect(link).toBe(desktopCallbackURL(code));
+  expect(link).toBe(desktopCallbackURL(code, electronScheme));
   expect(open).toHaveBeenCalledOnce();
   expect(error).toHaveBeenCalledWith(
     expect.stringContaining("Click Open desktop app"),
   );
   // A real anchor can still use this in-memory href in the click's user gesture.
   vi.advanceTimersByTime(10_000);
-  expect(link).toBe(desktopCallbackURL(code));
+  expect(link).toBe(desktopCallbackURL(code, electronScheme));
   vi.advanceTimersByTime(110_000);
   expect(link).toBe("");
   expect(error).toHaveBeenLastCalledWith(expect.stringContaining("expired"));
@@ -80,6 +81,7 @@ it("polls only until the ticket arrives and cleans all timers on unmount", () =>
   const ready = vi.fn();
   const open = vi.fn();
   const stop = startDesktopHandoff({
+    scheme: electronScheme,
     readCode,
     clearCode: vi.fn(),
     onReady: ready,
@@ -90,7 +92,7 @@ it("polls only until the ticket arrives and cleans all timers on unmount", () =>
   expect(open).not.toHaveBeenCalled();
   readCode.mockReturnValue(code);
   vi.advanceTimersByTime(100);
-  expect(ready).toHaveBeenCalledWith(desktopCallbackURL(code));
+  expect(ready).toHaveBeenCalledWith(desktopCallbackURL(code, electronScheme));
   expect(open).toHaveBeenCalledOnce();
   stop();
   vi.advanceTimersByTime(120_000);

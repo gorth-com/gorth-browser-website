@@ -1,5 +1,6 @@
 import "@tanstack/react-start/server-only";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
+import { QueryBuilder } from "drizzle-orm/pg-core";
 import { createRemoteJWKSet } from "@gorth-com/structure/cores/jose";
 import {
   AuthError,
@@ -24,7 +25,7 @@ export async function rawVerifyLogoutToken(token: string) {
       storage: {
         apply: rawEndSsoSessions,
         isRevoked: async ({ subject, sid }) =>
-          rawIsSsoSessionRevoked(subject, sid ?? null),
+          hasRevocationBySubjectOrSidUnexpired(subject, sid ?? null),
       },
     });
   }
@@ -37,8 +38,8 @@ export async function rawEndSsoSessions(logout: VerifiedLogout) {
   // Fail closed even if an internal caller bypasses the token verifier.
   if (!logout.sid && !logout.subject) throw new AuthError("rejected");
   const subject = logout.subject
-    ? sql`${sessionTable.userId} IN
-    (SELECT ${userTable.id} FROM ${userTable} WHERE ${userTable.externalUserId} = ${logout.subject})`
+    ? inArray(sessionTable.userId, new QueryBuilder().select({ id: userTable.id })
+      .from(userTable).where(eq(userTable.externalUserId, logout.subject)))
     : undefined;
   const filter = logout.sid
     ? and(eq(sessionTable.ssoSessionId, logout.sid), subject)
@@ -61,16 +62,24 @@ export async function rawEndSsoSessions(logout: VerifiedLogout) {
   });
 }
 
-export async function rawIsSsoSessionRevoked(subject: string, sid: string | null) {
+export async function hasRevocationBySubjectOrSidUnexpired(
+  subject: string,
+  sid: string | null,
+) {
   const [receipt] = await getDatabase()
     .select({ id: revocationTable.jti })
     .from(revocationTable)
     .where(
-      sql`
-    ${revocationTable.expiresAt} > NOW() AND (
-      (${revocationTable.sid} = ${sid} AND (${revocationTable.subject} IS NULL OR ${revocationTable.subject} = ${subject}))
-      OR (${revocationTable.sid} IS NULL AND ${revocationTable.subject} = ${subject})
-    )`,
+      and(
+        gt(revocationTable.expiresAt, sql`now()`),
+        or(
+          sid === null ? undefined : and(
+            eq(revocationTable.sid, sid),
+            or(isNull(revocationTable.subject), eq(revocationTable.subject, subject)),
+          ),
+          and(isNull(revocationTable.sid), eq(revocationTable.subject, subject)),
+        ),
+      ),
     )
     .limit(1);
   return Boolean(receipt);

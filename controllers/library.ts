@@ -1,12 +1,12 @@
 import "@tanstack/react-start/server-only";
-import type { ServerRequest } from "@/types/http";
+import type { Event } from "@/modules/utils/interface";
 import { libraryQuerySchema } from "@/schemas/library";
 import { rawGetLibrary as getLibraryServices } from "@/services/library-store";
-export async function actGetLibrary(event: ServerRequest) {
+export async function actGetLibrary(context: Event) {
   const query = libraryQuerySchema.parse(
-    Object.fromEntries(new URL(event.request.url).searchParams),
+    Object.fromEntries(new URL(context.req.raw.url).searchParams),
   );
-  const data = await getLibraryServices(event.context!.user!.id, query);
+  const data = await getLibraryServices(context.get("user").id, query);
   return Response.json(data, {
     status: 200,
     headers: { "Cache-Control": "private, no-store" },

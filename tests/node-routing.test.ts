@@ -13,10 +13,10 @@ it("keeps auth screens as SSR UI routes and callback routes as server handlers",
   }
   expect(isBackendPath("/auth/callback/gorth")).toBe(true);
   const handler = await readFile(
-    new URL("../routes/auth/$.ts", import.meta.url),
+    new URL("../routes/-auth.ts", import.meta.url),
     "utf8",
   );
-  expect(handler).toContain("authServer.handler(request)");
+  expect(handler).toContain("authServer.handler(context.req.raw)");
   const config = await readFile(
     new URL("../vite.config.ts", import.meta.url),
     "utf8",

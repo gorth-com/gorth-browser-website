@@ -1,9 +1,9 @@
 import "@tanstack/react-start/server-only";
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { getDatabase } from "@/database";
 import { browserSyncTable } from "@/database/schema";
 import { mergeSyncRecords, syncExchangeSchema, type SyncRecord } from "@/schemas/sync-state";
-import { RequestError } from "@/lib/http/request";
+import { RequestError } from "@gorth-com/principle/modules/http/hono";
 import { syncDataSchema, type SyncData } from "@/schemas/sync";
 
 export async function rawReadSyncState(userId: string) {
@@ -25,8 +25,7 @@ export async function rawExchangeSyncState(userId: string, incoming: SyncRecord[
     throw new RequestError(400, "Device clock is ahead. Correct your clock before syncing.");
   return getDatabase().transaction(async (database) => {
     await database.insert(browserSyncTable).values({ userId }).onConflictDoNothing();
-    await database.execute(sql`SELECT user_id FROM browser_sync WHERE user_id=${userId}::uuid FOR UPDATE`);
-    const [state] = await database.select().from(browserSyncTable).where(eq(browserSyncTable.userId, userId));
+    const [state] = await database.select().from(browserSyncTable).where(eq(browserSyncTable.userId, userId)).for("update");
     const current = syncExchangeSchema.parse({ records: state.records }).records;
     const records = mergeSyncRecords(current, incoming);
     rawSyncStateData(records); // Enforce the same per-kind bounds that desktop restore accepts.

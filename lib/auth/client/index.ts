@@ -4,6 +4,8 @@ import { electronProxyClient } from "@better-auth/electron/proxy";
 import { electronClientId, electronScheme } from "@/lib/auth/contract";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 import type { AuthServer } from "@/lib/auth/server";
+import { BetterFetchError } from "@gorth-com/structure/cores/better-fetch";
+import { createSessionRetry } from "@gorth-com/structure/modules/auth/client/session-retry";
 
 export const authClient = createAuthClient({
   basePath: "/auth",
@@ -17,3 +19,8 @@ export const authClient = createAuthClient({
     }),
   ],
 });
+
+export const sessionRetry = createSessionRetry(
+  () => authClient.getSession(),
+  (error) => error instanceof BetterFetchError ? error.status : undefined,
+);

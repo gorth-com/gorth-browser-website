@@ -1,21 +1,5 @@
+import type { Binding as HonoBinding } from "@gorth-com/principle/utils/interface";
+import type { AuthUser } from "@/modules/utils/interface";
 
-export interface AuthUser {
-  id: string;
-  name: string;
-  email: string;
-  username: string | null;
-  image: string | null;
-}
 
-export interface AuthMeResponse {
-  user: AuthUser | null;
-}
-
-export interface DownloadOption {
-  id: string;
-  platform: "macos" | "windows" | "linux";
-  architecture: "arm64" | "x64";
-  label: string;
-  description: string;
-  url: string | null;
-}
+export type Binding = HonoBinding<{ user: AuthUser }>;

@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { expect, it, vi } from "vitest";
-import { handleClientDisconnect } from "@/lib/http/disconnect";
+import { handleClientDisconnect } from "@gorth-com/principle/modules/http/hono";
 
 it("handles a disconnected auth POST before Better Call logs SERVER_ERROR", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});

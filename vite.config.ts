@@ -18,6 +18,9 @@ export default defineConfig({
       },
     }),
     nitro({
+      services: { ssr: { entry: "./app/server.ts" } },
+      // Hono and Better Auth clone native Response objects and their headers.
+      features: { fastResponse: false },
       plugins: ["./plugins/telemetry.ts"],
       traceDeps: ["react", "react-dom"],
     }),

@@ -1,5 +1,5 @@
 import { ArrowDownToLine } from "@gorth-com/primitive/cores/lucide";
-import { downloadPlatformIcons } from "@/utils/constant";
+
 import { Button } from "@gorth-com/primitive/custom/button";
 import { Badge } from "@gorth-com/primitive/custom/badge";
 import {
@@ -8,7 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@gorth-com/primitive/default/card";
-import type { DownloadOption } from "@/utils/interface";
+import type { DownloadOption } from "@/modules/utils/interface";
+import { downloadPlatformIcons } from "@/utils/renderer";
+
 
 export function DownloadList({ downloads }: { downloads: DownloadOption[] }) {
   return (

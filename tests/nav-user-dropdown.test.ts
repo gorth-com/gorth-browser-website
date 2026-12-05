@@ -29,6 +29,14 @@ function flatten(
   });
 }
 const main = [{ title: "Account", url: "/account", icon: UserRound }];
+it("renders the SSO account as a browser link", () => {
+  const link = "https://sso.example/settings";
+  const [item] = flatten(NavDropdownItem({ title: "Account", icon: UserRound, link }));
+  const render = (item.props as { render?: ReactElement<{ href: string }> }).render;
+  expect(render?.type).toBe("a");
+  expect(render?.props.href).toBe(link);
+});
+
 const secondary = [
   { title: "Sign In", url: "/auth/sign-in", icon: LogIn },
   { title: "Sign Up", url: "/auth/sign-up", icon: KeySquare },

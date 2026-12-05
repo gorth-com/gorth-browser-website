@@ -3,7 +3,7 @@ import { rawGetSnapshot, rawListSnapshots } from "@/models/browser-snapshot";
 import { syncDataSchema } from "@/schemas/sync";
 import type { LibraryQuery, LibraryResponse } from "@/schemas/library";
 import { projectLibrary } from "@/utils/library";
-import { RequestError } from "@/lib/http/request";
+import { RequestError } from "@gorth-com/principle/modules/http/hono";
 import { formatSnapshotSummary } from "@/utils/formatter";
 import { rawReadSyncState, rawSyncStateData } from "@/models/browser-sync";
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@gorth-com/primitive/custom/button";
-import { authClient } from "@/lib/auth/client";
-import { resetCallerAuthentication } from "@/lib/auth/client/retry";
+import { authClient, sessionRetry } from "@/lib/auth/client";
+
 import { login as signIn } from "@/queries/auth";
 export { login as signIn } from "@/queries/auth";
 
@@ -53,7 +53,7 @@ export function SignOutButton() {
           try {
             const result = await authClient.signOut();
             if (result.error) throw new Error("Sign out failed");
-            resetCallerAuthentication();
+            sessionRetry.reset();
             window.location.replace("/");
           } catch {
             setError(true);

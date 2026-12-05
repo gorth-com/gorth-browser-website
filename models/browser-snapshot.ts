@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { and, count, desc, eq, sql } from "drizzle-orm";
 import { getDatabase } from "@/database";
 import { browserSnapshotTable } from "@/database/schema";
-import { RequestError } from "@/lib/http/request";
+import { RequestError } from "@gorth-com/principle/modules/http/hono";
 import type { SnapshotInput } from "@/schemas/sync";
 import { snapshotSelection } from "@/schemas/sync-selection";
 export async function rawListSnapshots(userId: string) {
@@ -22,9 +22,7 @@ export async function rawSaveSnapshot(userId: string, input: SnapshotInput) {
   if (Buffer.byteLength(document) > 2 * 1024 * 1024)
     throw new RequestError(413, "Backup data must be smaller than 2 MB.");
   return getDatabase().transaction(async (database) => {
-    await database.execute(
-      sql`select pg_advisory_xact_lock(hashtext(${userId}))`,
-    );
+    await database.select({ lock: sql`pg_advisory_xact_lock(hashtext(${userId}))` }).from(sql`(values (1)) as lock_scope(value)`);
     const [total] = await database
       .select({ value: count() })
       .from(browserSnapshotTable)

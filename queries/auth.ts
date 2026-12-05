@@ -1,5 +1,5 @@
 import { authClient } from "@/lib/auth/client";
-import { resolveInternalPath } from "@/utils/formatter";
+import { resolveAccountReturnPath as resolveInternalPath } from "@gorth-com/structure/utils/formatter";
 
 export async function me() {
   const result = await authClient.getSession();

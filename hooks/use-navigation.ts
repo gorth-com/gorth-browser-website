@@ -1,5 +1,5 @@
 import { useNavigate } from "@gorth-com/primitive/cores/tanstack/router";
-import { resolveInternalPath } from "@/utils/formatter";
+import { resolveAccountReturnPath as resolveInternalPath } from "@gorth-com/structure/utils/formatter";
 
 import type {
   AuthSidebarProps,
@@ -7,8 +7,7 @@ import type {
 } from "@gorth-com/primitive/utils/interface";
 import { toast } from "@gorth-com/primitive/custom/toast";
 import { useAuthAccount } from "@/queries/auth";
-import { authClient } from "@/lib/auth/client";
-import { resetCallerAuthentication } from "@/lib/auth/client/retry";
+import { authClient, sessionRetry } from "@/lib/auth/client";
 
 export function useNavigation(): { user: UserProps; auth: AuthSidebarProps } {
   const navigate = useNavigate();
@@ -37,7 +36,7 @@ export function useNavigation(): { user: UserProps; auth: AuthSidebarProps } {
         try {
           const result = await authClient.signOut();
           if (result.error) throw new Error("Sign out failed");
-          resetCallerAuthentication();
+          sessionRetry.reset();
           window.location.replace("/");
         } catch {
           toast.add({

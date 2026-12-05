@@ -1,7 +1,10 @@
 import { access, readFile } from "node:fs/promises";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { dashboardNavigation, headerNavigation } from "@/utils/constant";
-import { resolveInternalPath } from "@/utils/formatter";
+import { tertiary } from "@/utils/settings-navigation";
+import { resolveAccountReturnPath as resolveInternalPath } from "@gorth-com/structure/utils/formatter";
+
+vi.mock("@/utils/client-environment", () => ({ authUrl: "https://sso.example/auth" }));
 
 it("serves every dashboard navigation item directly under the guarded account route", async () => {
   for (const { url } of dashboardNavigation) {
@@ -12,9 +15,10 @@ it("serves every dashboard navigation item directly under the guarded account ro
     );
     expect(page).not.toContain("redirect(");
   }
-  expect(
-    headerNavigation.main.every((item) => item.url.startsWith("/account")),
-  ).toBe(true);
+  expect(headerNavigation.main).toBe(tertiary);
+  expect(tertiary.map((item) => item.url)).toEqual([
+    "https://sso.example/settings", "/dashboard", "/settings",
+  ]);
   await expect(
     access(new URL("../pages/(dashboard)", import.meta.url)),
   ).rejects.toMatchObject({ code: "ENOENT" });

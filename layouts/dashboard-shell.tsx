@@ -13,37 +13,48 @@ import { useNavigation } from "@/hooks/use-navigation";
 import {
   dashboardNavigation,
   settingsNavigation,
-  dashboardSecondaryNavigation,
   headerNavigation,
-  navDropdown,
   navSignal,
   product,
 } from "@/utils/constant";
 import { Footer } from "@/layouts/website-footer";
 import { AppBrand } from "@/components/app-brand";
+import { Globe, Server } from "@gorth-com/primitive/cores/lucide";
+import { secondary, serviceSettingsNavigation, tertiary } from "@/utils/settings-navigation";
+import { usePlatformServices } from "@/queries/platform-service";
+import { platformServiceAdminPath } from "@/utils/platform-service";
 
 export function DashboardShell({
   children,
   section = "account",
 }: {
   children: ReactNode;
-  section?: "account" | "settings";
+  section?: "account" | "settings" | "admin";
 }) {
   const appearance = useAppearance();
   const pathname = useLocation({ select: (location) => location.pathname });
   const { user, auth } = useNavigation();
+  const services = usePlatformServices(section === "admin");
   const navMain = (
-    section === "settings" ? settingsNavigation : dashboardNavigation
+    section === "admin"
+      ? [
+          { title: "External origins", url: "/admin/external-origin", icon: Globe },
+          { title: "Services", url: "/admin/service", icon: Server },
+          ...(services.data ?? []).filter(({ enabled }) => enabled).map(({ name, endpoint }) => ({
+            title: name, url: platformServiceAdminPath(endpoint), icon: Server,
+          })),
+        ]
+      : section === "settings" ? [...settingsNavigation, ...serviceSettingsNavigation] : dashboardNavigation
   ).map((item) => ({
     ...item,
     isActive:
       pathname === item.url ||
-      (item.url !== "/account" && pathname.startsWith(item.url + "/")),
+      (item.url !== "/account" && item.url !== "/settings" && pathname.startsWith(item.url + "/")),
   }));
   const title =
-    (section === "settings" ? "Settings" : undefined) ??
     navMain.find((item) => item.isActive)?.title ??
-    dashboardSecondaryNavigation.find((item) => item.url === pathname)?.title ??
+    (section === "settings" ? "Settings" : undefined) ??
+    secondary.find((item) => item.url === pathname)?.title ??
     (pathname.startsWith("/group/")
       ? "Tab group"
       : pathname.startsWith("/workspace/")
@@ -56,8 +67,8 @@ export function DashboardShell({
           user,
           brand: { name: product.name, logo: "/icon.svg" },
           navMain,
-          navSecondary: dashboardSecondaryNavigation,
-          navDropdown,
+          navSecondary: secondary,
+          navDropdown: tertiary,
           navSignal,
           projects: [],
         }}

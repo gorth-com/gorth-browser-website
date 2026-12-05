@@ -1,12 +1,12 @@
+export { externalOriginTable } from "./external-origin";
 import { userTable } from "./auth";
 export {
+  userRole,
   userStatus,
   userTable,
   sessionTable,
   accountTable,
   rateLimitTable,
-  legacySessionTable,
-  legacyVerificationTable,
   verificationTable,
   revocationTable,
   proofTable,
@@ -83,3 +83,4 @@ export const browserSnapshotTable = pgTable(
     ),
   ],
 );
+export { platformServiceTable } from "./platform-service";

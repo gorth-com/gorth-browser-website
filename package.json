@@ -3,7 +3,7 @@
   "version": "0.0.2",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "prettier": "prettier . --write",
     "dev": "vite dev --port 5503",
@@ -21,26 +21,27 @@
     "db:migrate-auth": "bunx tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-better-auth.mjs"
   },
   "dependencies": {
-    "@better-auth/electron": "1.7.27",
-    "@gorth-com/primitive": "^0.0.0-alpha.12",
-    "@gorth-com/principle": "0.0.0-alpha.12",
-    "@gorth-com/structure": "0.0.0-alpha.12",
+    "@better-auth/electron": "1.7.29",
+    "@gorth-com/primitive": "^0.0.0-beta.2",
+    "@gorth-com/principle": "0.0.0-beta.2",
+    "@gorth-com/structure": "0.0.0-beta.2",
     "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.7",
+    "@tanstack/react-start": "^1.170.0",
     "@vercel/otel": "^2.3.0",
-    "better-auth": "1.7.27",
+    "better-auth": "1.7.29",
     "drizzle-orm": "1.0.0-rc.4",
+    "hono": "^4.13.23",
     "nitro": "3.0.261103-rc",
-    "postgres": "^4.1.1",
+    "postgres": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.39.5",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
@@ -48,13 +49,13 @@
     "drizzle-kit": "1.0.0-rc.4",
     "eslint": "^9.39.5",
     "globals": "^17.14.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vite": "^8.3.8",
-    "vitest": "5.1.1"
+    "vite": "^8.4.0",
+    "vitest": "5.1.2"
   },
   "bun": {
     "onlyBuiltDependencies": [

@@ -11,7 +11,7 @@ import {
   generateKeyPair,
   SignJWT,
 } from "@gorth-com/structure/cores/jose";
-import { gorthProvider, validateGorthUser } from "@/lib/auth/provider";
+import { gorthProvider, validateGorthUser } from "@gorth-com/structure/modules/auth/server/gorth-provider";
 
 const serverFixture = vi.hoisted(() => ({ server: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ get authServer() { return serverFixture.server(); } }));

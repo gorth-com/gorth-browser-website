@@ -1,5 +1,5 @@
 import { useQueryClient } from "@gorth-com/primitive/cores/tanstack/query";
-import { useCallerQuery, useCallerMutation } from "@/utils/caller";
+import { useFetcherQuery, useFetcherMutation } from "@/utils/fetcher";
 import {
   backupFileSchema,
   syncDataSchema,
@@ -8,7 +8,7 @@ import {
 } from "@/schemas/sync";
 const key = ["account", "sync"] as const;
 export function useSnapshots() {
-  return useCallerQuery<{ items: SnapshotSummary[] }>({
+  return useFetcherQuery<{ items: SnapshotSummary[] }>({
     url: "/sync",
     queryKey: key,
     queryOptions: { retry: false },
@@ -16,7 +16,7 @@ export function useSnapshots() {
 }
 export function useSnapshotMutation() {
   const queries = useQueryClient();
-  return useCallerMutation<
+  return useFetcherMutation<
     unknown,
     { action: "save"; data: SnapshotInput } | { action: "delete"; id: string }
   >({
@@ -25,7 +25,7 @@ export function useSnapshotMutation() {
       ...options,
       ...(input.action === "save"
         ? { url: "/sync", method: "POST", body: input.data }
-        : { url: "/sync", method: "DELETE", params: { id: input.id } }),
+        : { url: "/sync", method: "DELETE", query: { id: input.id } }),
     }),
     mutationOptions: {
       onSuccess: () => queries.invalidateQueries({ queryKey: key }),

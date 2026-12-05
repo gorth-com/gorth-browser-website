@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@gorth-com/primitive/custom/button";
 import { authClient } from "@/lib/auth/client";
-import { electronClientId } from "@/lib/auth/contract";
+import { electronClientId, electronScheme } from "@/lib/auth/contract";
 import { oauthCookiePrefix } from "@/utils/client-environment";
-import { startDesktopHandoff } from "@/lib/auth/desktop-handoff";
+import { startDesktopHandoff } from "@gorth-com/structure/modules/auth/client/desktop-handoff";
 
 export function DesktopSignIn({ complete = false }: { complete?: boolean }) {
   const started = useRef(false);
@@ -12,6 +12,7 @@ export function DesktopSignIn({ complete = false }: { complete?: boolean }) {
   useEffect(() => {
     if (complete) {
       return startDesktopHandoff({
+        scheme: electronScheme,
         readCode: () => authClient.electron.getAuthorizationCode(),
         clearCode: () => {
           document.cookie =

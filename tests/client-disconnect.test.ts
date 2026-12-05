@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createServerEntry } from "@tanstack/start-server-core/request-response";
-import { handleClientDisconnect } from "@/lib/http/disconnect";
+import { handleClientDisconnect } from "@gorth-com/principle/modules/http/hono";
 
 describe("incoming request cancellation", () => {
   it("catches cancellation before the real Start entry logs a fallback 500", async () => {

@@ -8,7 +8,7 @@ afterEach(() => {
   vi.resetModules();
 });
 
-it("uses TanStack Start to own SSR and Nitro only for deployment", () => {
+it("uses TanStack Start SSR and Nitro as the shared runtime", () => {
   expect(config.plugins?.length).toBeGreaterThan(0);
   expect(config).not.toHaveProperty("cacheDir");
   expect(config).not.toHaveProperty("environments.ssr");

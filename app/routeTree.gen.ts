@@ -11,35 +11,51 @@
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as IndexRouteImport } from './../routes/index'
 import { Route as AccountRouteRouteImport } from './../routes/account/route'
+import { Route as AdminRouteRouteImport } from './../routes/admin/route'
+import { Route as DashboardRouteImport } from './../routes/dashboard'
 import { Route as GroupRouteRouteImport } from './../routes/group/route'
-import { Route as RobotsDottxtRouteImport } from './../routes/robots[.]txt'
 import { Route as SettingsRouteRouteImport } from './../routes/settings/route'
-import { Route as SitemapDotxmlRouteImport } from './../routes/sitemap[.]xml'
+import { Route as UserRouteRouteImport } from './../routes/user/route'
+import { Route as ViceRouteRouteImport } from './../routes/vice/route'
 import { Route as WorkspaceRouteRouteImport } from './../routes/workspace/route'
 import { Route as AccountIndexRouteImport } from './../routes/account/index'
-import { Route as AuthIndexRouteImport } from './../routes/auth/index'
-import { Route as AuthSplatRouteImport } from './../routes/auth/$'
+import { Route as AdminIndexRouteImport } from './../routes/admin/index'
+import { Route as DemoIndexRouteImport } from './../routes/demo/index'
 import { Route as DownloadIndexRouteImport } from './../routes/download/index'
-import { Route as HealthIndexRouteImport } from './../routes/health/index'
 import { Route as SettingsIndexRouteImport } from './../routes/settings/index'
-import { Route as SyncIndexRouteImport } from './../routes/sync/index'
-import { Route as SyncSplatRouteImport } from './../routes/sync/$'
+import { Route as SettingsBillingRouteImport } from './../routes/settings/billing'
+import { Route as SettingsCommerceRouteImport } from './../routes/settings/commerce'
+import { Route as SettingsDiscoveryRouteImport } from './../routes/settings/discovery'
+import { Route as SettingsInsightRouteImport } from './../routes/settings/insight'
+import { Route as SettingsMediaRouteImport } from './../routes/settings/media'
+import { Route as SettingsNotificationRouteImport } from './../routes/settings/notification'
+import { Route as SettingsPaymentRouteImport } from './../routes/settings/payment'
+import { Route as SettingsResourceRouteImport } from './../routes/settings/resource'
+import { Route as UserIndexRouteImport } from './../routes/user/index'
+import { Route as ViceIndexRouteImport } from './../routes/vice/index'
 import { Route as AccountBookmarkIndexRouteImport } from './../routes/account/bookmark/index'
 import { Route as AccountGroupIndexRouteImport } from './../routes/account/group/index'
 import { Route as AccountSyncIndexRouteImport } from './../routes/account/sync/index'
 import { Route as AccountWorkspaceIndexRouteImport } from './../routes/account/workspace/index'
-import { Route as AuthBackchannelLogoutIndexRouteImport } from './../routes/auth/backchannel-logout/index'
+import { Route as AdminExternalOriginIndexRouteImport } from './../routes/admin/external-origin/index'
+import { Route as AdminServiceIndexRouteImport } from './../routes/admin/service/index'
+import { Route as AdminServiceBillingRouteImport } from './../routes/admin/service/billing'
+import { Route as AdminServiceCommerceRouteImport } from './../routes/admin/service/commerce'
+import { Route as AdminServiceDiscoveryRouteImport } from './../routes/admin/service/discovery'
+import { Route as AdminServiceInsightRouteImport } from './../routes/admin/service/insight'
+import { Route as AdminServiceMediaRouteImport } from './../routes/admin/service/media'
+import { Route as AdminServiceNotificationRouteImport } from './../routes/admin/service/notification'
+import { Route as AdminServicePaymentRouteImport } from './../routes/admin/service/payment'
+import { Route as AdminServiceResourceRouteImport } from './../routes/admin/service/resource'
 import { Route as AuthDesktopIndexRouteImport } from './../routes/auth/desktop/index'
 import { Route as AuthErrorIndexRouteImport } from './../routes/auth/error/index'
 import { Route as AuthSignInIndexRouteImport } from './../routes/auth/sign-in/index'
 import { Route as AuthSignUpIndexRouteImport } from './../routes/auth/sign-up/index'
-import { Route as DownloadCatalogIndexRouteImport } from './../routes/download/catalog/index'
 import { Route as GroupIdIndexRouteImport } from './../routes/group/$id/index'
-import { Route as SyncFileIndexRouteImport } from './../routes/sync/file/index'
-import { Route as SyncLibraryIndexRouteImport } from './../routes/sync/library/index'
-import { Route as SyncStateIndexRouteImport } from './../routes/sync/state/index'
 import { Route as WorkspaceIdIndexRouteImport } from './../routes/workspace/$id/index'
+import { Route as AdminExternalOriginCreateIndexRouteImport } from './../routes/admin/external-origin/create/index'
 import { Route as AuthDesktopCompleteIndexRouteImport } from './../routes/auth/desktop/complete/index'
+import { Route as AdminExternalOriginEditIdIndexRouteImport } from './../routes/admin/external-origin/edit/$id/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,14 +67,19 @@ const AccountRouteRoute = AccountRouteRouteImport.update({
   path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GroupRouteRoute = GroupRouteRouteImport.update({
   id: '/group',
   path: '/group',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRouteRoute = SettingsRouteRouteImport.update({
@@ -66,9 +87,14 @@ const SettingsRouteRoute = SettingsRouteRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const UserRouteRoute = UserRouteRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViceRouteRoute = ViceRouteRouteImport.update({
+  id: '/vice',
+  path: '/vice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceRouteRoute = WorkspaceRouteRouteImport.update({
@@ -81,14 +107,14 @@ const AccountIndexRoute = AccountIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AccountRouteRoute,
 } as any)
-const AuthIndexRoute = AuthIndexRouteImport.update({
-  id: '/auth/',
-  path: '/auth/',
-  getParentRoute: () => rootRouteImport,
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const AuthSplatRoute = AuthSplatRouteImport.update({
-  id: '/auth/$',
-  path: '/auth/$',
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/demo/',
+  path: '/demo/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DownloadIndexRoute = DownloadIndexRouteImport.update({
@@ -96,25 +122,60 @@ const DownloadIndexRoute = DownloadIndexRouteImport.update({
   path: '/download/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HealthIndexRoute = HealthIndexRouteImport.update({
-  id: '/health/',
-  path: '/health/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsIndexRoute = SettingsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SettingsRouteRoute,
 } as any)
-const SyncIndexRoute = SyncIndexRouteImport.update({
-  id: '/sync/',
-  path: '/sync/',
-  getParentRoute: () => rootRouteImport,
+const SettingsBillingRoute = SettingsBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => SettingsRouteRoute,
 } as any)
-const SyncSplatRoute = SyncSplatRouteImport.update({
-  id: '/sync/$',
-  path: '/sync/$',
-  getParentRoute: () => rootRouteImport,
+const SettingsCommerceRoute = SettingsCommerceRouteImport.update({
+  id: '/commerce',
+  path: '/commerce',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsDiscoveryRoute = SettingsDiscoveryRouteImport.update({
+  id: '/discovery',
+  path: '/discovery',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsInsightRoute = SettingsInsightRouteImport.update({
+  id: '/insight',
+  path: '/insight',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsMediaRoute = SettingsMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsNotificationRoute = SettingsNotificationRouteImport.update({
+  id: '/notification',
+  path: '/notification',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsPaymentRoute = SettingsPaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const SettingsResourceRoute = SettingsResourceRouteImport.update({
+  id: '/resource',
+  path: '/resource',
+  getParentRoute: () => SettingsRouteRoute,
+} as any)
+const UserIndexRoute = UserIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UserRouteRoute,
+} as any)
+const ViceIndexRoute = ViceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ViceRouteRoute,
 } as any)
 const AccountBookmarkIndexRoute = AccountBookmarkIndexRouteImport.update({
   id: '/bookmark/',
@@ -136,12 +197,58 @@ const AccountWorkspaceIndexRoute = AccountWorkspaceIndexRouteImport.update({
   path: '/workspace/',
   getParentRoute: () => AccountRouteRoute,
 } as any)
-const AuthBackchannelLogoutIndexRoute =
-  AuthBackchannelLogoutIndexRouteImport.update({
-    id: '/auth/backchannel-logout/',
-    path: '/auth/backchannel-logout/',
-    getParentRoute: () => rootRouteImport,
+const AdminExternalOriginIndexRoute =
+  AdminExternalOriginIndexRouteImport.update({
+    id: '/external-origin/',
+    path: '/external-origin/',
+    getParentRoute: () => AdminRouteRoute,
   } as any)
+const AdminServiceIndexRoute = AdminServiceIndexRouteImport.update({
+  id: '/service/',
+  path: '/service/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceBillingRoute = AdminServiceBillingRouteImport.update({
+  id: '/service/billing',
+  path: '/service/billing',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceCommerceRoute = AdminServiceCommerceRouteImport.update({
+  id: '/service/commerce',
+  path: '/service/commerce',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceDiscoveryRoute = AdminServiceDiscoveryRouteImport.update({
+  id: '/service/discovery',
+  path: '/service/discovery',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceInsightRoute = AdminServiceInsightRouteImport.update({
+  id: '/service/insight',
+  path: '/service/insight',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceMediaRoute = AdminServiceMediaRouteImport.update({
+  id: '/service/media',
+  path: '/service/media',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceNotificationRoute =
+  AdminServiceNotificationRouteImport.update({
+    id: '/service/notification',
+    path: '/service/notification',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminServicePaymentRoute = AdminServicePaymentRouteImport.update({
+  id: '/service/payment',
+  path: '/service/payment',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminServiceResourceRoute = AdminServiceResourceRouteImport.update({
+  id: '/service/resource',
+  path: '/service/resource',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AuthDesktopIndexRoute = AuthDesktopIndexRouteImport.update({
   id: '/auth/desktop/',
   path: '/auth/desktop/',
@@ -162,264 +269,339 @@ const AuthSignUpIndexRoute = AuthSignUpIndexRouteImport.update({
   path: '/auth/sign-up/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DownloadCatalogIndexRoute = DownloadCatalogIndexRouteImport.update({
-  id: '/download/catalog/',
-  path: '/download/catalog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GroupIdIndexRoute = GroupIdIndexRouteImport.update({
   id: '/$id/',
   path: '/$id/',
   getParentRoute: () => GroupRouteRoute,
-} as any)
-const SyncFileIndexRoute = SyncFileIndexRouteImport.update({
-  id: '/sync/file/',
-  path: '/sync/file/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SyncLibraryIndexRoute = SyncLibraryIndexRouteImport.update({
-  id: '/sync/library/',
-  path: '/sync/library/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SyncStateIndexRoute = SyncStateIndexRouteImport.update({
-  id: '/sync/state/',
-  path: '/sync/state/',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceIdIndexRoute = WorkspaceIdIndexRouteImport.update({
   id: '/$id/',
   path: '/$id/',
   getParentRoute: () => WorkspaceRouteRoute,
 } as any)
+const AdminExternalOriginCreateIndexRoute =
+  AdminExternalOriginCreateIndexRouteImport.update({
+    id: '/external-origin/create/',
+    path: '/external-origin/create/',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 const AuthDesktopCompleteIndexRoute =
   AuthDesktopCompleteIndexRouteImport.update({
     id: '/auth/desktop/complete/',
     path: '/auth/desktop/complete/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminExternalOriginEditIdIndexRoute =
+  AdminExternalOriginEditIdIndexRouteImport.update({
+    id: '/external-origin/edit/$id/',
+    path: '/external-origin/edit/$id/',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
   '/group': typeof GroupRouteRouteWithChildren
   '/settings': typeof SettingsRouteRouteWithChildren
+  '/user': typeof UserRouteRouteWithChildren
+  '/vice': typeof ViceRouteRouteWithChildren
   '/workspace': typeof WorkspaceRouteRouteWithChildren
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/auth/$': typeof AuthSplatRoute
-  '/sync/$': typeof SyncSplatRoute
+  '/dashboard': typeof DashboardRoute
+  '/settings/billing': typeof SettingsBillingRoute
+  '/settings/commerce': typeof SettingsCommerceRoute
+  '/settings/discovery': typeof SettingsDiscoveryRoute
+  '/settings/insight': typeof SettingsInsightRoute
+  '/settings/media': typeof SettingsMediaRoute
+  '/settings/notification': typeof SettingsNotificationRoute
+  '/settings/payment': typeof SettingsPaymentRoute
+  '/settings/resource': typeof SettingsResourceRoute
   '/account/': typeof AccountIndexRoute
-  '/auth/': typeof AuthIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/demo/': typeof DemoIndexRoute
   '/download/': typeof DownloadIndexRoute
-  '/health/': typeof HealthIndexRoute
   '/settings/': typeof SettingsIndexRoute
-  '/sync/': typeof SyncIndexRoute
+  '/user/': typeof UserIndexRoute
+  '/vice/': typeof ViceIndexRoute
+  '/admin/service/billing': typeof AdminServiceBillingRoute
+  '/admin/service/commerce': typeof AdminServiceCommerceRoute
+  '/admin/service/discovery': typeof AdminServiceDiscoveryRoute
+  '/admin/service/insight': typeof AdminServiceInsightRoute
+  '/admin/service/media': typeof AdminServiceMediaRoute
+  '/admin/service/notification': typeof AdminServiceNotificationRoute
+  '/admin/service/payment': typeof AdminServicePaymentRoute
+  '/admin/service/resource': typeof AdminServiceResourceRoute
   '/account/bookmark/': typeof AccountBookmarkIndexRoute
   '/account/group/': typeof AccountGroupIndexRoute
   '/account/sync/': typeof AccountSyncIndexRoute
   '/account/workspace/': typeof AccountWorkspaceIndexRoute
-  '/auth/backchannel-logout/': typeof AuthBackchannelLogoutIndexRoute
+  '/admin/external-origin/': typeof AdminExternalOriginIndexRoute
+  '/admin/service/': typeof AdminServiceIndexRoute
   '/auth/desktop/': typeof AuthDesktopIndexRoute
   '/auth/error/': typeof AuthErrorIndexRoute
   '/auth/sign-in/': typeof AuthSignInIndexRoute
   '/auth/sign-up/': typeof AuthSignUpIndexRoute
-  '/download/catalog/': typeof DownloadCatalogIndexRoute
   '/group/$id/': typeof GroupIdIndexRoute
-  '/sync/file/': typeof SyncFileIndexRoute
-  '/sync/library/': typeof SyncLibraryIndexRoute
-  '/sync/state/': typeof SyncStateIndexRoute
   '/workspace/$id/': typeof WorkspaceIdIndexRoute
+  '/admin/external-origin/create/': typeof AdminExternalOriginCreateIndexRoute
   '/auth/desktop/complete/': typeof AuthDesktopCompleteIndexRoute
+  '/admin/external-origin/edit/$id/': typeof AdminExternalOriginEditIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/group': typeof GroupRouteRouteWithChildren
   '/workspace': typeof WorkspaceRouteRouteWithChildren
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/auth/$': typeof AuthSplatRoute
-  '/sync/$': typeof SyncSplatRoute
+  '/dashboard': typeof DashboardRoute
+  '/settings/billing': typeof SettingsBillingRoute
+  '/settings/commerce': typeof SettingsCommerceRoute
+  '/settings/discovery': typeof SettingsDiscoveryRoute
+  '/settings/insight': typeof SettingsInsightRoute
+  '/settings/media': typeof SettingsMediaRoute
+  '/settings/notification': typeof SettingsNotificationRoute
+  '/settings/payment': typeof SettingsPaymentRoute
+  '/settings/resource': typeof SettingsResourceRoute
   '/account': typeof AccountIndexRoute
-  '/auth': typeof AuthIndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/demo': typeof DemoIndexRoute
   '/download': typeof DownloadIndexRoute
-  '/health': typeof HealthIndexRoute
   '/settings': typeof SettingsIndexRoute
-  '/sync': typeof SyncIndexRoute
+  '/user': typeof UserIndexRoute
+  '/vice': typeof ViceIndexRoute
+  '/admin/service/billing': typeof AdminServiceBillingRoute
+  '/admin/service/commerce': typeof AdminServiceCommerceRoute
+  '/admin/service/discovery': typeof AdminServiceDiscoveryRoute
+  '/admin/service/insight': typeof AdminServiceInsightRoute
+  '/admin/service/media': typeof AdminServiceMediaRoute
+  '/admin/service/notification': typeof AdminServiceNotificationRoute
+  '/admin/service/payment': typeof AdminServicePaymentRoute
+  '/admin/service/resource': typeof AdminServiceResourceRoute
   '/account/bookmark': typeof AccountBookmarkIndexRoute
   '/account/group': typeof AccountGroupIndexRoute
   '/account/sync': typeof AccountSyncIndexRoute
   '/account/workspace': typeof AccountWorkspaceIndexRoute
-  '/auth/backchannel-logout': typeof AuthBackchannelLogoutIndexRoute
+  '/admin/external-origin': typeof AdminExternalOriginIndexRoute
+  '/admin/service': typeof AdminServiceIndexRoute
   '/auth/desktop': typeof AuthDesktopIndexRoute
   '/auth/error': typeof AuthErrorIndexRoute
   '/auth/sign-in': typeof AuthSignInIndexRoute
   '/auth/sign-up': typeof AuthSignUpIndexRoute
-  '/download/catalog': typeof DownloadCatalogIndexRoute
   '/group/$id': typeof GroupIdIndexRoute
-  '/sync/file': typeof SyncFileIndexRoute
-  '/sync/library': typeof SyncLibraryIndexRoute
-  '/sync/state': typeof SyncStateIndexRoute
   '/workspace/$id': typeof WorkspaceIdIndexRoute
+  '/admin/external-origin/create': typeof AdminExternalOriginCreateIndexRoute
   '/auth/desktop/complete': typeof AuthDesktopCompleteIndexRoute
+  '/admin/external-origin/edit/$id': typeof AdminExternalOriginEditIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
   '/group': typeof GroupRouteRouteWithChildren
   '/settings': typeof SettingsRouteRouteWithChildren
+  '/user': typeof UserRouteRouteWithChildren
+  '/vice': typeof ViceRouteRouteWithChildren
   '/workspace': typeof WorkspaceRouteRouteWithChildren
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/auth/$': typeof AuthSplatRoute
-  '/sync/$': typeof SyncSplatRoute
+  '/dashboard': typeof DashboardRoute
+  '/settings/billing': typeof SettingsBillingRoute
+  '/settings/commerce': typeof SettingsCommerceRoute
+  '/settings/discovery': typeof SettingsDiscoveryRoute
+  '/settings/insight': typeof SettingsInsightRoute
+  '/settings/media': typeof SettingsMediaRoute
+  '/settings/notification': typeof SettingsNotificationRoute
+  '/settings/payment': typeof SettingsPaymentRoute
+  '/settings/resource': typeof SettingsResourceRoute
   '/account/': typeof AccountIndexRoute
-  '/auth/': typeof AuthIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/demo/': typeof DemoIndexRoute
   '/download/': typeof DownloadIndexRoute
-  '/health/': typeof HealthIndexRoute
   '/settings/': typeof SettingsIndexRoute
-  '/sync/': typeof SyncIndexRoute
+  '/user/': typeof UserIndexRoute
+  '/vice/': typeof ViceIndexRoute
+  '/admin/service/billing': typeof AdminServiceBillingRoute
+  '/admin/service/commerce': typeof AdminServiceCommerceRoute
+  '/admin/service/discovery': typeof AdminServiceDiscoveryRoute
+  '/admin/service/insight': typeof AdminServiceInsightRoute
+  '/admin/service/media': typeof AdminServiceMediaRoute
+  '/admin/service/notification': typeof AdminServiceNotificationRoute
+  '/admin/service/payment': typeof AdminServicePaymentRoute
+  '/admin/service/resource': typeof AdminServiceResourceRoute
   '/account/bookmark/': typeof AccountBookmarkIndexRoute
   '/account/group/': typeof AccountGroupIndexRoute
   '/account/sync/': typeof AccountSyncIndexRoute
   '/account/workspace/': typeof AccountWorkspaceIndexRoute
-  '/auth/backchannel-logout/': typeof AuthBackchannelLogoutIndexRoute
+  '/admin/external-origin/': typeof AdminExternalOriginIndexRoute
+  '/admin/service/': typeof AdminServiceIndexRoute
   '/auth/desktop/': typeof AuthDesktopIndexRoute
   '/auth/error/': typeof AuthErrorIndexRoute
   '/auth/sign-in/': typeof AuthSignInIndexRoute
   '/auth/sign-up/': typeof AuthSignUpIndexRoute
-  '/download/catalog/': typeof DownloadCatalogIndexRoute
   '/group/$id/': typeof GroupIdIndexRoute
-  '/sync/file/': typeof SyncFileIndexRoute
-  '/sync/library/': typeof SyncLibraryIndexRoute
-  '/sync/state/': typeof SyncStateIndexRoute
   '/workspace/$id/': typeof WorkspaceIdIndexRoute
+  '/admin/external-origin/create/': typeof AdminExternalOriginCreateIndexRoute
   '/auth/desktop/complete/': typeof AuthDesktopCompleteIndexRoute
+  '/admin/external-origin/edit/$id/': typeof AdminExternalOriginEditIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/account'
+    | '/admin'
     | '/group'
     | '/settings'
+    | '/user'
+    | '/vice'
     | '/workspace'
-    | '/robots.txt'
-    | '/sitemap.xml'
-    | '/auth/$'
-    | '/sync/$'
+    | '/dashboard'
+    | '/settings/billing'
+    | '/settings/commerce'
+    | '/settings/discovery'
+    | '/settings/insight'
+    | '/settings/media'
+    | '/settings/notification'
+    | '/settings/payment'
+    | '/settings/resource'
     | '/account/'
-    | '/auth/'
+    | '/admin/'
+    | '/demo/'
     | '/download/'
-    | '/health/'
     | '/settings/'
-    | '/sync/'
+    | '/user/'
+    | '/vice/'
+    | '/admin/service/billing'
+    | '/admin/service/commerce'
+    | '/admin/service/discovery'
+    | '/admin/service/insight'
+    | '/admin/service/media'
+    | '/admin/service/notification'
+    | '/admin/service/payment'
+    | '/admin/service/resource'
     | '/account/bookmark/'
     | '/account/group/'
     | '/account/sync/'
     | '/account/workspace/'
-    | '/auth/backchannel-logout/'
+    | '/admin/external-origin/'
+    | '/admin/service/'
     | '/auth/desktop/'
     | '/auth/error/'
     | '/auth/sign-in/'
     | '/auth/sign-up/'
-    | '/download/catalog/'
     | '/group/$id/'
-    | '/sync/file/'
-    | '/sync/library/'
-    | '/sync/state/'
     | '/workspace/$id/'
+    | '/admin/external-origin/create/'
     | '/auth/desktop/complete/'
+    | '/admin/external-origin/edit/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/group'
     | '/workspace'
-    | '/robots.txt'
-    | '/sitemap.xml'
-    | '/auth/$'
-    | '/sync/$'
+    | '/dashboard'
+    | '/settings/billing'
+    | '/settings/commerce'
+    | '/settings/discovery'
+    | '/settings/insight'
+    | '/settings/media'
+    | '/settings/notification'
+    | '/settings/payment'
+    | '/settings/resource'
     | '/account'
-    | '/auth'
+    | '/admin'
+    | '/demo'
     | '/download'
-    | '/health'
     | '/settings'
-    | '/sync'
+    | '/user'
+    | '/vice'
+    | '/admin/service/billing'
+    | '/admin/service/commerce'
+    | '/admin/service/discovery'
+    | '/admin/service/insight'
+    | '/admin/service/media'
+    | '/admin/service/notification'
+    | '/admin/service/payment'
+    | '/admin/service/resource'
     | '/account/bookmark'
     | '/account/group'
     | '/account/sync'
     | '/account/workspace'
-    | '/auth/backchannel-logout'
+    | '/admin/external-origin'
+    | '/admin/service'
     | '/auth/desktop'
     | '/auth/error'
     | '/auth/sign-in'
     | '/auth/sign-up'
-    | '/download/catalog'
     | '/group/$id'
-    | '/sync/file'
-    | '/sync/library'
-    | '/sync/state'
     | '/workspace/$id'
+    | '/admin/external-origin/create'
     | '/auth/desktop/complete'
+    | '/admin/external-origin/edit/$id'
   id:
     | '__root__'
     | '/'
     | '/account'
+    | '/admin'
     | '/group'
     | '/settings'
+    | '/user'
+    | '/vice'
     | '/workspace'
-    | '/robots.txt'
-    | '/sitemap.xml'
-    | '/auth/$'
-    | '/sync/$'
+    | '/dashboard'
+    | '/settings/billing'
+    | '/settings/commerce'
+    | '/settings/discovery'
+    | '/settings/insight'
+    | '/settings/media'
+    | '/settings/notification'
+    | '/settings/payment'
+    | '/settings/resource'
     | '/account/'
-    | '/auth/'
+    | '/admin/'
+    | '/demo/'
     | '/download/'
-    | '/health/'
     | '/settings/'
-    | '/sync/'
+    | '/user/'
+    | '/vice/'
+    | '/admin/service/billing'
+    | '/admin/service/commerce'
+    | '/admin/service/discovery'
+    | '/admin/service/insight'
+    | '/admin/service/media'
+    | '/admin/service/notification'
+    | '/admin/service/payment'
+    | '/admin/service/resource'
     | '/account/bookmark/'
     | '/account/group/'
     | '/account/sync/'
     | '/account/workspace/'
-    | '/auth/backchannel-logout/'
+    | '/admin/external-origin/'
+    | '/admin/service/'
     | '/auth/desktop/'
     | '/auth/error/'
     | '/auth/sign-in/'
     | '/auth/sign-up/'
-    | '/download/catalog/'
     | '/group/$id/'
-    | '/sync/file/'
-    | '/sync/library/'
-    | '/sync/state/'
     | '/workspace/$id/'
+    | '/admin/external-origin/create/'
     | '/auth/desktop/complete/'
+    | '/admin/external-origin/edit/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRouteRoute: typeof AccountRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   GroupRouteRoute: typeof GroupRouteRouteWithChildren
   SettingsRouteRoute: typeof SettingsRouteRouteWithChildren
+  UserRouteRoute: typeof UserRouteRouteWithChildren
+  ViceRouteRoute: typeof ViceRouteRouteWithChildren
   WorkspaceRouteRoute: typeof WorkspaceRouteRouteWithChildren
-  RobotsDottxtRoute: typeof RobotsDottxtRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  AuthSplatRoute: typeof AuthSplatRoute
-  SyncSplatRoute: typeof SyncSplatRoute
-  AuthIndexRoute: typeof AuthIndexRoute
+  DashboardRoute: typeof DashboardRoute
+  DemoIndexRoute: typeof DemoIndexRoute
   DownloadIndexRoute: typeof DownloadIndexRoute
-  HealthIndexRoute: typeof HealthIndexRoute
-  SyncIndexRoute: typeof SyncIndexRoute
-  AuthBackchannelLogoutIndexRoute: typeof AuthBackchannelLogoutIndexRoute
   AuthDesktopIndexRoute: typeof AuthDesktopIndexRoute
   AuthErrorIndexRoute: typeof AuthErrorIndexRoute
   AuthSignInIndexRoute: typeof AuthSignInIndexRoute
   AuthSignUpIndexRoute: typeof AuthSignUpIndexRoute
-  DownloadCatalogIndexRoute: typeof DownloadCatalogIndexRoute
-  SyncFileIndexRoute: typeof SyncFileIndexRoute
-  SyncLibraryIndexRoute: typeof SyncLibraryIndexRoute
-  SyncStateIndexRoute: typeof SyncStateIndexRoute
   AuthDesktopCompleteIndexRoute: typeof AuthDesktopCompleteIndexRoute
 }
 
@@ -439,18 +621,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/group': {
       id: '/group'
       path: '/group'
       fullPath: '/group'
       preLoaderRoute: typeof GroupRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -460,11 +649,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vice': {
+      id: '/vice'
+      path: '/vice'
+      fullPath: '/vice'
+      preLoaderRoute: typeof ViceRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace': {
@@ -481,18 +677,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountIndexRouteImport
       parentRoute: typeof AccountRouteRoute
     }
-    '/auth/': {
-      id: '/auth/'
-      path: '/auth'
-      fullPath: '/auth/'
-      preLoaderRoute: typeof AuthIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
-    '/auth/$': {
-      id: '/auth/$'
-      path: '/auth/$'
-      fullPath: '/auth/$'
-      preLoaderRoute: typeof AuthSplatRouteImport
+    '/demo/': {
+      id: '/demo/'
+      path: '/demo'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/download/': {
@@ -502,13 +698,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DownloadIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/health/': {
-      id: '/health/'
-      path: '/health'
-      fullPath: '/health/'
-      preLoaderRoute: typeof HealthIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings/': {
       id: '/settings/'
       path: '/'
@@ -516,19 +705,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsIndexRouteImport
       parentRoute: typeof SettingsRouteRoute
     }
-    '/sync/': {
-      id: '/sync/'
-      path: '/sync'
-      fullPath: '/sync/'
-      preLoaderRoute: typeof SyncIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/settings/billing': {
+      id: '/settings/billing'
+      path: '/billing'
+      fullPath: '/settings/billing'
+      preLoaderRoute: typeof SettingsBillingRouteImport
+      parentRoute: typeof SettingsRouteRoute
     }
-    '/sync/$': {
-      id: '/sync/$'
-      path: '/sync/$'
-      fullPath: '/sync/$'
-      preLoaderRoute: typeof SyncSplatRouteImport
-      parentRoute: typeof rootRouteImport
+    '/settings/commerce': {
+      id: '/settings/commerce'
+      path: '/commerce'
+      fullPath: '/settings/commerce'
+      preLoaderRoute: typeof SettingsCommerceRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/discovery': {
+      id: '/settings/discovery'
+      path: '/discovery'
+      fullPath: '/settings/discovery'
+      preLoaderRoute: typeof SettingsDiscoveryRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/insight': {
+      id: '/settings/insight'
+      path: '/insight'
+      fullPath: '/settings/insight'
+      preLoaderRoute: typeof SettingsInsightRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/media': {
+      id: '/settings/media'
+      path: '/media'
+      fullPath: '/settings/media'
+      preLoaderRoute: typeof SettingsMediaRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/notification': {
+      id: '/settings/notification'
+      path: '/notification'
+      fullPath: '/settings/notification'
+      preLoaderRoute: typeof SettingsNotificationRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/payment': {
+      id: '/settings/payment'
+      path: '/payment'
+      fullPath: '/settings/payment'
+      preLoaderRoute: typeof SettingsPaymentRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/settings/resource': {
+      id: '/settings/resource'
+      path: '/resource'
+      fullPath: '/settings/resource'
+      preLoaderRoute: typeof SettingsResourceRouteImport
+      parentRoute: typeof SettingsRouteRoute
+    }
+    '/user/': {
+      id: '/user/'
+      path: '/'
+      fullPath: '/user/'
+      preLoaderRoute: typeof UserIndexRouteImport
+      parentRoute: typeof UserRouteRoute
+    }
+    '/vice/': {
+      id: '/vice/'
+      path: '/'
+      fullPath: '/vice/'
+      preLoaderRoute: typeof ViceIndexRouteImport
+      parentRoute: typeof ViceRouteRoute
     }
     '/account/bookmark/': {
       id: '/account/bookmark/'
@@ -558,12 +803,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountWorkspaceIndexRouteImport
       parentRoute: typeof AccountRouteRoute
     }
-    '/auth/backchannel-logout/': {
-      id: '/auth/backchannel-logout/'
-      path: '/auth/backchannel-logout'
-      fullPath: '/auth/backchannel-logout/'
-      preLoaderRoute: typeof AuthBackchannelLogoutIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/external-origin/': {
+      id: '/admin/external-origin/'
+      path: '/external-origin'
+      fullPath: '/admin/external-origin/'
+      preLoaderRoute: typeof AdminExternalOriginIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/': {
+      id: '/admin/service/'
+      path: '/service'
+      fullPath: '/admin/service/'
+      preLoaderRoute: typeof AdminServiceIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/billing': {
+      id: '/admin/service/billing'
+      path: '/service/billing'
+      fullPath: '/admin/service/billing'
+      preLoaderRoute: typeof AdminServiceBillingRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/commerce': {
+      id: '/admin/service/commerce'
+      path: '/service/commerce'
+      fullPath: '/admin/service/commerce'
+      preLoaderRoute: typeof AdminServiceCommerceRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/discovery': {
+      id: '/admin/service/discovery'
+      path: '/service/discovery'
+      fullPath: '/admin/service/discovery'
+      preLoaderRoute: typeof AdminServiceDiscoveryRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/insight': {
+      id: '/admin/service/insight'
+      path: '/service/insight'
+      fullPath: '/admin/service/insight'
+      preLoaderRoute: typeof AdminServiceInsightRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/media': {
+      id: '/admin/service/media'
+      path: '/service/media'
+      fullPath: '/admin/service/media'
+      preLoaderRoute: typeof AdminServiceMediaRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/notification': {
+      id: '/admin/service/notification'
+      path: '/service/notification'
+      fullPath: '/admin/service/notification'
+      preLoaderRoute: typeof AdminServiceNotificationRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/payment': {
+      id: '/admin/service/payment'
+      path: '/service/payment'
+      fullPath: '/admin/service/payment'
+      preLoaderRoute: typeof AdminServicePaymentRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/service/resource': {
+      id: '/admin/service/resource'
+      path: '/service/resource'
+      fullPath: '/admin/service/resource'
+      preLoaderRoute: typeof AdminServiceResourceRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/auth/desktop/': {
       id: '/auth/desktop/'
@@ -593,40 +901,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignUpIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/download/catalog/': {
-      id: '/download/catalog/'
-      path: '/download/catalog'
-      fullPath: '/download/catalog/'
-      preLoaderRoute: typeof DownloadCatalogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/group/$id/': {
       id: '/group/$id/'
       path: '/$id'
       fullPath: '/group/$id/'
       preLoaderRoute: typeof GroupIdIndexRouteImport
       parentRoute: typeof GroupRouteRoute
-    }
-    '/sync/file/': {
-      id: '/sync/file/'
-      path: '/sync/file'
-      fullPath: '/sync/file/'
-      preLoaderRoute: typeof SyncFileIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sync/library/': {
-      id: '/sync/library/'
-      path: '/sync/library'
-      fullPath: '/sync/library/'
-      preLoaderRoute: typeof SyncLibraryIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sync/state/': {
-      id: '/sync/state/'
-      path: '/sync/state'
-      fullPath: '/sync/state/'
-      preLoaderRoute: typeof SyncStateIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/workspace/$id/': {
       id: '/workspace/$id/'
@@ -635,12 +915,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceIdIndexRouteImport
       parentRoute: typeof WorkspaceRouteRoute
     }
+    '/admin/external-origin/create/': {
+      id: '/admin/external-origin/create/'
+      path: '/external-origin/create'
+      fullPath: '/admin/external-origin/create/'
+      preLoaderRoute: typeof AdminExternalOriginCreateIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/auth/desktop/complete/': {
       id: '/auth/desktop/complete/'
       path: '/auth/desktop/complete'
       fullPath: '/auth/desktop/complete/'
       preLoaderRoute: typeof AuthDesktopCompleteIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/external-origin/edit/$id/': {
+      id: '/admin/external-origin/edit/$id/'
+      path: '/external-origin/edit/$id'
+      fullPath: '/admin/external-origin/edit/$id/'
+      preLoaderRoute: typeof AdminExternalOriginEditIdIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
   }
 }
@@ -665,6 +959,42 @@ const AccountRouteRouteWithChildren = AccountRouteRoute._addFileChildren(
   AccountRouteRouteChildren,
 )
 
+interface AdminRouteRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminServiceBillingRoute: typeof AdminServiceBillingRoute
+  AdminServiceCommerceRoute: typeof AdminServiceCommerceRoute
+  AdminServiceDiscoveryRoute: typeof AdminServiceDiscoveryRoute
+  AdminServiceInsightRoute: typeof AdminServiceInsightRoute
+  AdminServiceMediaRoute: typeof AdminServiceMediaRoute
+  AdminServiceNotificationRoute: typeof AdminServiceNotificationRoute
+  AdminServicePaymentRoute: typeof AdminServicePaymentRoute
+  AdminServiceResourceRoute: typeof AdminServiceResourceRoute
+  AdminExternalOriginIndexRoute: typeof AdminExternalOriginIndexRoute
+  AdminServiceIndexRoute: typeof AdminServiceIndexRoute
+  AdminExternalOriginCreateIndexRoute: typeof AdminExternalOriginCreateIndexRoute
+  AdminExternalOriginEditIdIndexRoute: typeof AdminExternalOriginEditIdIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+  AdminServiceBillingRoute: AdminServiceBillingRoute,
+  AdminServiceCommerceRoute: AdminServiceCommerceRoute,
+  AdminServiceDiscoveryRoute: AdminServiceDiscoveryRoute,
+  AdminServiceInsightRoute: AdminServiceInsightRoute,
+  AdminServiceMediaRoute: AdminServiceMediaRoute,
+  AdminServiceNotificationRoute: AdminServiceNotificationRoute,
+  AdminServicePaymentRoute: AdminServicePaymentRoute,
+  AdminServiceResourceRoute: AdminServiceResourceRoute,
+  AdminExternalOriginIndexRoute: AdminExternalOriginIndexRoute,
+  AdminServiceIndexRoute: AdminServiceIndexRoute,
+  AdminExternalOriginCreateIndexRoute: AdminExternalOriginCreateIndexRoute,
+  AdminExternalOriginEditIdIndexRoute: AdminExternalOriginEditIdIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 interface GroupRouteRouteChildren {
   GroupIdIndexRoute: typeof GroupIdIndexRoute
 }
@@ -678,15 +1008,55 @@ const GroupRouteRouteWithChildren = GroupRouteRoute._addFileChildren(
 )
 
 interface SettingsRouteRouteChildren {
+  SettingsBillingRoute: typeof SettingsBillingRoute
+  SettingsCommerceRoute: typeof SettingsCommerceRoute
+  SettingsDiscoveryRoute: typeof SettingsDiscoveryRoute
+  SettingsInsightRoute: typeof SettingsInsightRoute
+  SettingsMediaRoute: typeof SettingsMediaRoute
+  SettingsNotificationRoute: typeof SettingsNotificationRoute
+  SettingsPaymentRoute: typeof SettingsPaymentRoute
+  SettingsResourceRoute: typeof SettingsResourceRoute
   SettingsIndexRoute: typeof SettingsIndexRoute
 }
 
 const SettingsRouteRouteChildren: SettingsRouteRouteChildren = {
+  SettingsBillingRoute: SettingsBillingRoute,
+  SettingsCommerceRoute: SettingsCommerceRoute,
+  SettingsDiscoveryRoute: SettingsDiscoveryRoute,
+  SettingsInsightRoute: SettingsInsightRoute,
+  SettingsMediaRoute: SettingsMediaRoute,
+  SettingsNotificationRoute: SettingsNotificationRoute,
+  SettingsPaymentRoute: SettingsPaymentRoute,
+  SettingsResourceRoute: SettingsResourceRoute,
   SettingsIndexRoute: SettingsIndexRoute,
 }
 
 const SettingsRouteRouteWithChildren = SettingsRouteRoute._addFileChildren(
   SettingsRouteRouteChildren,
+)
+
+interface UserRouteRouteChildren {
+  UserIndexRoute: typeof UserIndexRoute
+}
+
+const UserRouteRouteChildren: UserRouteRouteChildren = {
+  UserIndexRoute: UserIndexRoute,
+}
+
+const UserRouteRouteWithChildren = UserRouteRoute._addFileChildren(
+  UserRouteRouteChildren,
+)
+
+interface ViceRouteRouteChildren {
+  ViceIndexRoute: typeof ViceIndexRoute
+}
+
+const ViceRouteRouteChildren: ViceRouteRouteChildren = {
+  ViceIndexRoute: ViceIndexRoute,
+}
+
+const ViceRouteRouteWithChildren = ViceRouteRoute._addFileChildren(
+  ViceRouteRouteChildren,
 )
 
 interface WorkspaceRouteRouteChildren {
@@ -704,26 +1074,19 @@ const WorkspaceRouteRouteWithChildren = WorkspaceRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRouteRoute: AccountRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   GroupRouteRoute: GroupRouteRouteWithChildren,
   SettingsRouteRoute: SettingsRouteRouteWithChildren,
+  UserRouteRoute: UserRouteRouteWithChildren,
+  ViceRouteRoute: ViceRouteRouteWithChildren,
   WorkspaceRouteRoute: WorkspaceRouteRouteWithChildren,
-  RobotsDottxtRoute: RobotsDottxtRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
-  AuthSplatRoute: AuthSplatRoute,
-  SyncSplatRoute: SyncSplatRoute,
-  AuthIndexRoute: AuthIndexRoute,
+  DashboardRoute: DashboardRoute,
+  DemoIndexRoute: DemoIndexRoute,
   DownloadIndexRoute: DownloadIndexRoute,
-  HealthIndexRoute: HealthIndexRoute,
-  SyncIndexRoute: SyncIndexRoute,
-  AuthBackchannelLogoutIndexRoute: AuthBackchannelLogoutIndexRoute,
   AuthDesktopIndexRoute: AuthDesktopIndexRoute,
   AuthErrorIndexRoute: AuthErrorIndexRoute,
   AuthSignInIndexRoute: AuthSignInIndexRoute,
   AuthSignUpIndexRoute: AuthSignUpIndexRoute,
-  DownloadCatalogIndexRoute: DownloadCatalogIndexRoute,
-  SyncFileIndexRoute: SyncFileIndexRoute,
-  SyncLibraryIndexRoute: SyncLibraryIndexRoute,
-  SyncStateIndexRoute: SyncStateIndexRoute,
   AuthDesktopCompleteIndexRoute: AuthDesktopCompleteIndexRoute,
 }
 export const routeTree = rootRouteImport
