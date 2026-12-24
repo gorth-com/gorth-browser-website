@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("@tanstack/react-start/server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ caller: vi.fn() }));
-vi.mock("@/utils/caller", () => ({ caller: fixture.caller }));
+vi.mock("@gorth-com/structure/utils/requester", () => ({ requester: fixture.caller }));
 vi.mock("@/lib/auth/config", () => ({
   getAuthConfig: () => ({ ssoOrigin: "https://sso.example.test" }),
 }));

@@ -1,4 +1,4 @@
-import { authClient } from "@/lib/auth/client";
+import { authClient, sessionRetry } from "@/lib/auth/client";
 import { resolveAccountReturnPath as resolveInternalPath } from "@gorth-com/structure/utils/formatter";
 
 export async function me() {
@@ -27,4 +27,11 @@ export async function login(returnTo: unknown = "/account") {
 
 export async function register(returnTo: unknown = "/account") {
   return login(returnTo);
+}
+
+export async function logout(returnTo = "/") {
+  const result = await authClient.signOut();
+  if (result.error) throw new Error("Sign out failed");
+  sessionRetry.reset();
+  window.location.replace(resolveInternalPath(returnTo));
 }

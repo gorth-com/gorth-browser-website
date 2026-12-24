@@ -1,9 +1,8 @@
 import { useState, useMemo } from "react";
 import { Link } from "@gorth-com/primitive/cores/tanstack/router";
-import { DataTable } from "@/components/custom/data-table";
+import { DataTable } from "@gorth-com/primitive/custom/data-table";
 import type { DataTableProps } from "@gorth-com/primitive/utils/interface";
 import { NavIdentity } from "@/components/dashboard/nav-user";
-import { Spinner } from "@gorth-com/primitive/pattern/spinner";
 import { Button } from "@gorth-com/primitive/custom/button";
 import {
   Select,
@@ -176,9 +175,6 @@ export function LibraryTable({
           },
         }}
         loading={query.isPending || query.isFetching}
-        loadingMessage={
-          <Spinner variant="infinite" className="mx-auto size-8" />
-        }
         onReload={() => void query.refetch()}
         onToggle={() => {}}
         emptyMessage={

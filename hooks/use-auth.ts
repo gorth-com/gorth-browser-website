@@ -1,9 +1,25 @@
 import { useCallback, useRef, useState } from "react";
 import {
   login as requestLogin,
+  logout,
+  me,
   register as requestRegister,
   useAuthAccount,
 } from "@/queries/auth";
+
+type AuthUser = NonNullable<Awaited<ReturnType<typeof me>>>;
+
+export interface AuthContextValue {
+  account: AuthUser | null;
+  loading: boolean;
+  signingIn: boolean;
+  error: Error | null;
+  authenticated: boolean;
+  refresh: () => Promise<AuthUser | null>;
+  login: (returnTo?: string) => void;
+  register: (returnTo?: string) => void;
+  logout: (returnTo?: string) => Promise<void>;
+}
 
 export function useAuth() {
   const { data, isPending, error: sessionError } = useAuthAccount();
@@ -40,8 +56,10 @@ export function useAuth() {
     authenticated: Boolean(data?.user),
     loading: isPending,
     signingIn,
-    error: actionError ?? sessionError,
+    error: actionError ?? sessionError ?? null,
+    refresh: me,
     login,
     register,
-  };
+    logout,
+  } satisfies AuthContextValue;
 }

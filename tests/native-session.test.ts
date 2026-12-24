@@ -20,7 +20,7 @@ vi.mock("@/database", () => ({
 vi.mock("@/models/revocation", () => ({
   hasRevocationBySubjectOrSidUnexpired: fixture.revoked,
 }));
-vi.mock("@/utils/caller", () => ({ caller: fixture.caller }));
+vi.mock("@gorth-com/structure/utils/requester", () => ({ requester: fixture.caller }));
 vi.mock("@/lib/auth/config", () => ({
   getAuthConfig: () => ({ ssoOrigin: "https://sso.example.test" }),
 }));

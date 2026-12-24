@@ -1,8 +1,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({
   social: vi.fn(),
+  signOut: vi.fn(),
+  reset: vi.fn(),
   data: null as { user: { id: string } } | null,
   isPending: false,
   error: null as Error | null,
@@ -10,8 +12,11 @@ const fixture = vi.hoisted(() => ({
 vi.mock("@/lib/auth/client", () => ({
   authClient: {
     signIn: { social: fixture.social },
+    signOut: fixture.signOut,
+    getSession: async () => ({ data: fixture.data, error: fixture.error }),
     useSession: () => fixture,
   },
+  sessionRetry: { reset: fixture.reset },
 }));
 import { useAuth } from "@/hooks/use-auth";
 
@@ -30,6 +35,24 @@ beforeEach(() => {
   fixture.isPending = false;
   fixture.error = null;
   fixture.social.mockResolvedValue({ error: null });
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+it("refreshes the account and signs out through the native session client", async () => {
+  const replace = vi.fn();
+  vi.stubGlobal("window", { location: { replace } });
+  fixture.data = { user: { id: "account-id" } };
+  fixture.signOut.mockResolvedValue({ error: null });
+
+  const auth = actions();
+  await expect(auth.refresh()).resolves.toEqual(fixture.data.user);
+  await auth.logout("https://external.example");
+
+  expect(fixture.signOut).toHaveBeenCalledOnce();
+  expect(fixture.reset).toHaveBeenCalledOnce();
+  expect(replace).toHaveBeenCalledWith("/account");
 });
 it("uses native session loading, account and errors", () => {
   fixture.isPending = true;
