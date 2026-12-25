@@ -37,12 +37,22 @@ import {
   NavMainItem,
 } from "@gorth-com/primitive/utils/interface";
 
+function menuLink(url: string) {
+  return url.startsWith("/admin/service?endpoint=")
+    ? { to: "/admin/service" as const, search: { endpoint: new URLSearchParams(url.split("?")[1]).get("endpoint") ?? undefined } }
+    : { to: url };
+}
+
 function isPathActive(pathname: string, url: string) {
   return url !== "#" && pathname === url;
 }
 
 function NavItems({ items, ...props }: NavCoreProps) {
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const pathname = useLocation({ select: (location) =>
+    location.pathname === "/admin/service" && typeof location.search.endpoint === "string"
+      ? `/admin/service?endpoint=${encodeURIComponent(location.search.endpoint)}`
+      : location.pathname,
+  });
   const { state, isMobile, setOpen, setOpenMobile } = useSidebar();
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
 
@@ -68,9 +78,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                 <SidebarMenuButton
                   tooltip={item.title}
                   isActive={directActive}
-                  render={item.url.startsWith("/admin/service?endpoint=")
-                    ? <Link to="/admin/service" search={{ endpoint: new URLSearchParams(item.url.split("?")[1]).get("endpoint") ?? undefined }} onClick={closeMobile} />
-                    : <Link to={item.url} onClick={closeMobile} />}
+                  render={<Link {...menuLink(item.url)} onClick={closeMobile} />}
                 >
                   {item.icon && <item.icon />}
                   <span>{item.title}</span>
@@ -112,7 +120,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                             key={`${child.title}-${child.url}-${childIndex}`}
                             render={
                               <Link
-                                to={child.url}
+                                {...menuLink(child.url)}
                                 onClick={closeMobile}
                                 className={cn(
                                   "w-full",
@@ -139,7 +147,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
             );
           }
 
-          const open = openItems[key] ?? childActive;
+          const open = openItems[key] ?? (childActive || item.isActive === true);
           const parentActive = directActive || (childActive && !open);
 
           return (
@@ -174,7 +182,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                       >
                         <SidebarMenuSubButton
                           isActive={active}
-                          render={<Link to={child.url} onClick={closeMobile} />}
+                          render={<Link {...menuLink(child.url)} onClick={closeMobile} />}
                         >
                           {active ? (
                             <CircleDot className="size-4 shrink-0 text-muted-foreground" />

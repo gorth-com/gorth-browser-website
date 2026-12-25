@@ -19,7 +19,7 @@ import {
 } from "@/utils/constant";
 import { Footer } from "@/layouts/website-footer";
 import { AppBrand } from "@/components/app-brand";
-import { Globe, Server } from "@gorth-com/primitive/cores/lucide";
+import { Globe, LayoutDashboard, Server } from "@gorth-com/primitive/cores/lucide";
 import { secondary, serviceSettingsNavigation, tertiary } from "@/utils/settings-navigation";
 import { usePlatformServices } from "@/queries/platform-service";
 import { platformServiceAdminPath } from "@/utils/platform-service";
@@ -38,11 +38,13 @@ export function DashboardShell({
   const navMain = (
     section === "admin"
       ? [
+          { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
           { title: "External origins", url: "/admin/external-origin", icon: Globe },
-          { title: "Services", url: "/admin/service", icon: Server },
-          ...(services.data ?? []).filter(({ enabled }) => enabled).map(({ name, endpoint }) => ({
-            title: name, url: platformServiceAdminPath(endpoint), icon: Server,
-          })),
+          { title: "Service", url: "/admin/service", icon: Server, items: [
+              { title: "All services", url: "/admin/service" },
+              ...(services.data ?? []).filter(({ enabled }) => enabled)
+                .map(({ name, endpoint }) => ({ title: name, url: platformServiceAdminPath(endpoint) })),
+            ] },
         ]
       : section === "settings" ? [...settingsNavigation, ...serviceSettingsNavigation] : dashboardNavigation
   ).map((item) => ({
